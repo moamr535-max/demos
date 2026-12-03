@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "saved": "2026-12-03T18:11:14.414Z",
+  "slug": "mo-amr",
+  "name": "Mo Amr",
+  "theme": "split",
+  "themeLabel": "كلاسيك (كروت)",
+  "data": {
+    "name": "Mo Amr",
+    "type": "clinic",
+    "city": "",
+    "phone": "1014525191",
+    "phoneText": "10 14525191",
+    "address": "",
+    "hours": "",
+    "slug": "mo-amr",
+    "theme": "split",
+    "color": "",
+    "font": "cairo",
+    "radius": "soft",
+    "h1": "",
+    "sub": "",
+    "cta": "",
+    "badge": "",
+    "photo": "",
+    "services": null,
+    "sections": {
+      "services": true,
+      "why": true,
+      "steps": true,
+      "reviews": true,
+      "band": true,
+      "faq": true
+    },
+    "real": true,
+    "demo": false
+  }
+}
