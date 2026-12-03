@@ -6,8 +6,7 @@
 <meta name="theme-color" content="#173B55">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--a:#173B55;--a2:#0F2A3D;--gold:#B08A4A;--bg:#F3F8FA;--card:#FFFFFF;--soft:#E9F0F1;--line:#D8E4E7;--ink:#12232E;--ink2:#4C606B;--mute:#7B8991;--foot:#0E2532;--footText:#A8BCC4;--r:18px}
+<style>:root{--a:#173B55;--a2:#0F2A3D;--gold:#D9C6A5;--bg:#FFFFFF;--card:#FFFFFF;--soft:#F3F8FA;--line:#E1EAEE;--ink:#12232E;--ink2:#4C606B;--mute:#7B8991;--foot:#102F45;--footText:#CBDCE5;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
@@ -29,89 +28,283 @@ h1,h2,h3{line-height:1.25;font-weight:800}
   .sticky .btn{flex:1}
   body{padding-bottom:72px}
 }
-.top{border-bottom:1px solid var(--line);text-align:center;font-size:.75rem;font-weight:700;color:var(--ink2);padding:8px 14px}
-header{border-bottom:1px solid var(--line);background:var(--bg)}
-.nav{display:flex;align-items:center;gap:16px;height:70px}
-.logo{font-weight:800;font-size:1rem}
-.logo small{display:block;font-size:.62rem;color:var(--mute);font-weight:600;letter-spacing:.06em}
-.nav .sp{flex:1}
-.nav a.lnk{font-size:.82rem;font-weight:700;color:var(--ink2)}
-.btn{border-radius:0;font-weight:700}
-.btn-p{background:var(--ink);color:var(--bg)}
-.btn-o{background:transparent;border-color:var(--ink);color:var(--ink)}
-.hero{padding:84px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
-.kick{font-size:.72rem;font-weight:800;letter-spacing:.18em;color:var(--gold);margin-bottom:22px}
-h1{font-size:clamp(2rem,4.4vw,3.15rem);font-weight:700;line-height:1.22;letter-spacing:-.015em}
-.sub{color:var(--ink2);font-size:1rem;max-width:560px;margin:20px 0 28px;line-height:1.9}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-side{border-top:2px solid var(--ink);padding-top:16px}
-.hero-side b{display:block;font-size:.72rem;letter-spacing:.14em;color:var(--mute);margin-bottom:8px;font-weight:800}
-.hero-side p{font-size:.86rem;color:var(--ink2);line-height:2}
-.hero-side .ph{margin-top:18px;aspect-ratio:4/3;border-radius:0}
-.ph{position:relative;overflow:hidden;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink2)}
-.ph:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.03) 0 8px,transparent 8px 16px)}
-.ph span{position:relative;z-index:1;font-size:1.5rem;font-weight:800;width:50px;height:50px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--bg)}
-.ph b,.ph small{position:relative;z-index:1;font-size:.84rem}
-.ph .tag{position:absolute;z-index:1;bottom:8px;inset-inline-start:10px;font-style:normal;font-size:.6rem;color:var(--mute)}
-.shot img{aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
-.head .eb{font-size:.7rem;font-weight:800;letter-spacing:.18em;color:var(--mute)}
-h2{font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:700}
-.table{width:100%;border-collapse:collapse}
-.table tr{border-top:1px solid var(--line)}
-.table tr:last-child{border-bottom:1px solid var(--line)}
-.table td{padding:20px 0;vertical-align:top;font-size:.9rem;color:var(--ink2)}
-.table td:first-child{width:34%;font-weight:800;color:var(--ink);font-size:1rem;padding-inline-end:26px}
-.table td:last-child{width:56px;text-align:end;color:var(--mute);font-size:.8rem;font-weight:700}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gallery div{aspect-ratio:1/1;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:.72rem;letter-spacing:.1em}
-.why{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
-.why .w{padding:18px 0;border-bottom:1px solid var(--line)}
-.why b{font-size:.96rem;display:block;margin-bottom:4px}
-.why p{font-size:.85rem;color:var(--mute)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.step .n{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
-.step h3{font-size:.92rem;margin-bottom:4px}.step p{font-size:.82rem;color:var(--mute)}
-.pull{max-width:760px}
-.pull blockquote{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:700;line-height:1.7;color:var(--ink)}
-.pull figcaption{margin-top:14px;font-size:.82rem;color:var(--mute)}
-.pricing{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
-.plan{padding:28px 24px;border-inline-start:1px solid var(--line)}
-.plan:first-child{border:0}
-.plan .pn{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--mute);margin-bottom:10px}
-.plan .pr{font-size:1.7rem;font-weight:800;line-height:1.2}
-.plan .pr small{font-size:.72rem;font-weight:600;color:var(--mute)}
-.plan ul{list-style:none;margin-top:14px}
-.plan li{font-size:.83rem;color:var(--ink2);padding:6px 0;border-top:1px dotted var(--line)}
-.band{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:44px 0}
-.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.band h2{max-width:560px}
-.faq{max-width:820px}
-footer{background:var(--foot);color:var(--footText);padding:38px 0 18px;margin-top:56px}
-footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
-footer b{color:#fff;display:block;margin-bottom:5px}
-footer p,footer a{font-size:.84rem;line-height:2}
-.copy{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.74rem;width:100%}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:32px}.hero-side{display:none}.gallery{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:1fr}.plan{border-inline-start:0;border-top:1px solid var(--line)}.plan:first-child{border-top:0}footer .wrap{flex-direction:column}}
-@media(max-width:600px){.hero{padding:52px 0 30px}h1{font-size:1.85rem}.steps{grid-template-columns:1fr}.table td:first-child{width:42%;padding-inline-end:14px}}
+.topbar{background:var(--a);color:#fff;font-size:.74rem}
+.topbar .in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;font-weight:600}
+.topbar a{color:#fff;opacity:.9}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 95%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mk{width:36px;height:36px;border-radius:10px;background:linear-gradient(150deg,var(--a),color-mix(in srgb,var(--a) 55%,var(--gold)));color:#fff;display:grid;place-items:center;font-weight:800}
+.brand b{display:block;font-size:.95rem;line-height:1.2}
+.brand small{display:block;font-size:.66rem;color:var(--mute)}
+.nlinks{display:flex;gap:22px;font-size:.84rem;font-weight:600;color:var(--ink2)}
+.nlinks a:hover{color:var(--a)}
+.nav .btn{padding:10px 18px;font-size:.82rem}
+.hero{padding:56px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-end:-12%;top:-18%;width:46%;height:80%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 26%,transparent),transparent 65%);pointer-events:none}
+.hg{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--a) 9%,var(--card));border:1px solid color-mix(in srgb,var(--a) 22%,var(--line));color:var(--a);font-size:.74rem;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--a);display:block}
+.hero h1{font-size:clamp(1.9rem,3.9vw,3rem);line-height:1.28;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero p.lead{color:var(--ink2);font-size:.98rem;margin:18px 0 26px;max-width:48ch;line-height:1.95}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hnote{font-size:.76rem;color:var(--mute);margin-top:16px}
+.hero-media{position:relative}
+.hero-media .shot{border-radius:calc(var(--r) * .8);overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -60px var(--a)}
+.hero-media img,.hero-media .ph{height:clamp(300px,40vw,430px)}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;min-height:280px;background:linear-gradient(155deg,color-mix(in srgb,var(--a) 85%,#fff),var(--a));color:#fff}
+.ph:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 20% 12%,rgba(255,255,255,.24),transparent 58%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 9px,transparent 9px 18px)}
+.ph span{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:1.7rem;font-weight:800}
+.ph b,.ph small{position:relative;z-index:1}
+.ph small{opacity:.8;font-size:.78rem}
+.ph .tag{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;font-style:normal;font-size:.62rem;background:rgba(0,0,0,.28);color:#fff;padding:3px 10px;border-radius:999px}
+.float{position:absolute;inset-inline-start:-16px;bottom:24px;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .6);padding:14px 18px;box-shadow:0 24px 50px -34px rgba(0,0,0,.4)}
+.float b{display:block;font-size:1.15rem;color:var(--a)}
+.float small{font-size:.7rem;color:var(--mute)}
+.icons-strip{border-block:1px solid var(--line);background:var(--card)}
+.icons-strip .in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.icons-strip .f4{background:none;border:0;border-inline-start:1px solid var(--line);border-radius:0;padding:26px 22px;display:flex;gap:12px;align-items:flex-start}
+.icons-strip .f4:first-child{border:0}
+.icons-strip .f4ic{width:34px;height:34px;border-radius:9px;flex:none;margin:0;background:color-mix(in srgb,var(--a) 10%,transparent);color:var(--a);display:grid;place-items:center}
+.icons-strip .f4ic svg{width:17px;height:17px}
+.icons-strip .f4 b{font-size:.86rem;margin-bottom:0;line-height:1.5}
+.icons-strip .f4 small{display:none}
+.icons-strip .f4 small{font-size:.76rem;line-height:1.7}
+section{padding:72px 0}
+.soft{background:var(--soft)}
+.shead{margin-bottom:34px;max-width:66ch}
+.shead .eb{font-size:.72rem;font-weight:800;color:var(--a);letter-spacing:.1em;margin-bottom:8px}
+.shead h2{font-size:clamp(1.55rem,2.8vw,2.15rem)}
+.shead p{color:var(--ink2);font-size:.92rem;margin-top:10px}
+.about{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+.about .shot{border-radius:calc(var(--r) * .8);overflow:hidden;border:1px solid var(--line)}
+.about .shot img,.about .shot .ph{height:390px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 26px}
+.chk{display:flex;gap:10px}
+.chk .tick{width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a);display:grid;place-items:center;font-size:.72rem;font-weight:800;flex:none;margin-top:3px}
+.chk b{display:block;font-size:.88rem}
+.chk p{font-size:.78rem;color:var(--mute);line-height:1.75}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.statrow .stat{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .5);padding:16px;text-align:center}
+.statrow b{display:block;font-size:1.35rem;color:var(--a)}
+.statrow small{font-size:.7rem;color:var(--mute)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .7);padding:26px 24px;display:flex;flex-direction:column;transition:.2s}
+.scard:hover{border-color:color-mix(in srgb,var(--a) 40%,var(--line));box-shadow:0 24px 50px -44px var(--a)}
+.scard .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--a) 10%,transparent);color:var(--a);display:grid;place-items:center;margin-bottom:16px}
+.scard .ic svg{width:21px;height:21px}
+.scard h3{font-size:1rem;margin-bottom:7px}
+.scard p{font-size:.83rem;color:var(--mute);line-height:1.85}
+.scard .svc-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px}
+.scard .svc-act .btn{width:100%}
+.whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wcard{border:1px solid var(--line);border-radius:calc(var(--r) * .6);padding:26px;background:var(--card)}
+.wcard .k{width:30px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:16px}
+.wcard b{display:block;font-size:.95rem;margin-bottom:6px}
+.wcard p{font-size:.83rem;color:var(--mute);line-height:1.85}
+.doctor{display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:center}
+.doctor .shot{border-radius:calc(var(--r) * .8);overflow:hidden;border:1px solid var(--line)}
+.doctor .shot img,.doctor .shot .ph{height:360px}
+.meta{display:grid;gap:8px;margin:16px 0 22px;font-size:.85rem;color:var(--ink2)}
+.meta span b{color:var(--ink)}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gtile{margin:0}
+.gph{height:210px;border-radius:calc(var(--r) * .6);border:1px solid var(--line);background:linear-gradient(150deg,var(--soft),color-mix(in srgb,var(--gold) 22%,var(--soft)));display:grid;place-items:center;color:var(--a);font-weight:800;font-size:1.4rem}
+.gtile figcaption{font-size:.78rem;color:var(--mute);margin-top:8px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .6);padding:26px}
+.rcard .stars{color:var(--gold);letter-spacing:.12em;font-size:.8rem;margin-bottom:12px}
+.rcard blockquote{font-size:.88rem;line-height:1.95;color:var(--ink2)}
+.rcard .who{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.78rem}
+.rcard .who span{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--a) 10%,transparent);color:var(--a);display:grid;place-items:center;font-weight:800}
+.rcard .who b{display:block;font-size:.82rem}
+.rcard .who small{color:var(--mute);font-size:.72rem}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .8);padding:30px;box-shadow:0 40px 80px -70px var(--a)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.72rem;color:var(--mute);margin-bottom:18px}
+.legend i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-inline-end:5px}
+.legend .l1 i{background:var(--a)}
+.legend .l2 i{background:var(--gold)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:.74rem;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:calc(var(--r) * .35);background:var(--bg);font-family:inherit;font-size:.86rem;color:var(--ink)}
+.field textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.slot{position:relative}
+.field .slot input{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.slot span{display:block;padding:9px 14px;border:1px solid var(--line);border-radius:calc(var(--r) * .4);font-size:.8rem;cursor:pointer;background:var(--bg)}
+.slot input:checked+span{background:var(--a);color:#fff;border-color:var(--a)}
+.panel .btn{width:100%;margin-top:4px}
+.panel .note{font-size:.72rem;color:var(--mute);margin-top:12px;line-height:1.8}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .6);padding:22px}
+.cbox b{display:block;font-size:.72rem;letter-spacing:.08em;color:var(--mute);margin-bottom:6px}
+.cbox span{font-size:.88rem;font-weight:700}
+.map{border:1px dashed color-mix(in srgb,var(--a) 30%,var(--line));border-radius:calc(var(--r) * .7);padding:36px;text-align:center;color:var(--mute);font-size:.8rem;background:repeating-linear-gradient(45deg,transparent,transparent 12px,color-mix(in srgb,var(--a) 4%,transparent) 12px,color-mix(in srgb,var(--a) 4%,transparent) 24px)}
+.ctaband{background:var(--a);color:#fff;padding:56px 0}
+.ctaband .in{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.ctaband h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+.ctaband p{font-size:.9rem;opacity:.85;margin-top:8px;max-width:52ch}
+.ctaband .btn{background:#fff;color:var(--a)}
+footer{background:var(--foot);color:var(--footText);padding:52px 0 24px}
+footer .top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer b{color:#fff}
+footer p{font-size:.83rem;line-height:2;margin-top:8px}
+footer .copy{text-align:center;font-size:.73rem;padding-top:18px;opacity:.7}
+@media(max-width:980px){
+ .nlinks{display:none}
+ .hg,.about,.doctor,.book{grid-template-columns:1fr;gap:30px}
+ .icons-strip .in{grid-template-columns:1fr 1fr}
+ .icons-strip .f4:nth-child(3){border-inline-start:0}
+ .sgrid,.whygrid,.rgrid,.cgrid,.ggrid{grid-template-columns:1fr 1fr}
+ .checks{grid-template-columns:1fr}
+ .statrow{grid-template-columns:1fr 1fr}
+ footer .top{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ section{padding:48px 0}
+ .sgrid,.whygrid,.rgrid,.cgrid,.ggrid,.two{grid-template-columns:1fr}
+ .hero{padding-top:34px}
+ .hero h1{font-size:1.75rem}
+ .float{inset-inline-start:8px;bottom:10px;padding:10px 14px}
+ .ph .tag{display:none}
+ .topbar .in span:nth-child(2){display:none}
+ .panel,.scard,.wcard,.rcard{padding:20px}
+}
 </style></head><body>
-<div class="top">عيادة في طنطا — عيادة د. سارة منصور</div>
-<header><div class="wrap nav"><a href="#top" class="logo">عيادة د. سارة منصور<small>طنطا</small></a><span class="sp"></span><a class="lnk" href="#services">التخصصات والخدمات</a><a class="btn btn-p" style="padding:10px 18px;font-size:.82rem" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D9%85%D9%86%D8%B5%D9%88%D8%B1">احجز ميعادك</a></div></header>
-<div class="hero" id="top"><div class="wrap">
-  <div><div class="kick">عيادة في طنطا</div><h1>عيادة د. سارة منصور — رعاية طبية تبدأ بالاستماع</h1><p class="sub">فريق طبي متخصص، مواعيد منظمة، ومتابعة بعد الزيارة. احجز ميعادك في دقيقة على الواتساب.</p>
-  <div class="cta"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D9%85%D9%86%D8%B5%D9%88%D8%B1">احجز ميعادك</a><a class="btn btn-o" href="#services">شوف التخصصات</a></div></div>
-  <div class="hero-side"><b>طنطا</b><p>المواعيد: السبت–الخميس ٤ م – ١٠ م<br>واتساب 010 0000 0000</p><div class="ph"><span>ع</span><b>عيادة د. سارة منصور</b><small>طنطا</small><em class="tag">صورة النشاط</em></div></div>
-</div></div>
-<section id="services"><div class="wrap"><div class="head"><h2>التخصصات والخدمات</h2><div class="eb">الخدمات</div></div><table class="table"><tr><td>فحص وتشخيص</td><td>فحص شامل وتشخيص دقيق، مع خطة علاج واضحة مكتوبة لك.</td><td>01</td></tr><tr><td>علاج ومتابعة</td><td>جلسات علاج ومتابعة دورية، وتقرير بكل زيارة يوصلك على الواتساب.</td><td>02</td></tr><tr><td>استشارة سريعة</td><td>استشارة قصيرة للحالات البسيطة، بدون انتظار وبدون حجز مسبق.</td><td>03</td></tr></table></div></section>
-<section><div class="wrap"><div class="head"><h2>ليه المرضى بيثقوا فينا</h2><div class="eb">ليه إحنا</div></div><div class="why"><div class="w"><b>وقت محترم للميعاد</b><p>المواعيد بتلتزم — متوسط الانتظار أقل من ١٠ دقايق.</p></div><div class="w"><b>شرح واضح قبل العلاج</b><p>بنشرح التشخيص والخطة والتكلفة قبل ما تبدأ أي خطوة.</p></div><div class="w"><b>متابعة بعد الزيارة</b><p>بنتابع معاك بعد الزيارة، وبنرد على استفساراتك على الواتساب.</p></div></div></div></section>
-<section><div class="wrap"><div class="head"><h2>زيارتك خطوة بخطوة</h2><div class="eb">الخطوات</div></div><div class="steps"><div class="step"><div class="n">01</div><h3>احجز على الواتساب</h3><p>ابعت اسمك والخدمة اللي محتاجها، وبنأكدلك الميعاد.</p></div><div class="step"><div class="n">02</div><h3>تأكيد قبل الزيارة</h3><p>بنفكرك قبل الميعاد بيوم، وبنقولك تجهيزات الزيارة.</p></div><div class="step"><div class="n">03</div><h3>الزيارة والخطة</h3><p>الكشف والشرح والتكلفة قبل أي إجراء.</p></div><div class="step"><div class="n">04</div><h3>متابعة بعد الزيارة</h3><p>تقرير ومتابعة على الواتساب.</p></div></div></div></section>
-<section><div class="wrap"><div class="head"><h2>من شغلنا</h2><div class="eb">معرض</div></div><div class="gallery"><div>صورة ١</div><div>صورة ٢</div><div>صورة ٣</div></div></div></section>
-<section><div class="wrap"><figure class="pull"><blockquote>«دخلت العيادة والانتظار كان ٥ دقايق بس، والدكتور شرحلي كل حاجة قبل ما يكتب العلاج.»</blockquote><figcaption>سارة م. — زيارة الشهر اللي فات</figcaption></figure></div></section>
-<section><div class="wrap"><div class="head"><h2>الأسعار</h2><div class="eb">باقات</div></div><div class="pricing"><div class="plan"><div class="pn">الأساسي</div><div class="pr">٥٠٠ <small>جنيه / شهر</small></div><ul><li>الخدمة الأساسية</li><li>متابعة على الواتساب</li></ul></div><div class="plan"><div class="pn">المتوسط</div><div class="pr">٩٠٠ <small>جنيه / شهر</small></div><ul><li>كل الخدمات</li><li>أولوية في المواعيد</li><li>تقرير شهري</li></ul></div><div class="plan"><div class="pn">الكامل</div><div class="pr">١٤٠٠ <small>جنيه / شهر</small></div><ul><li>كل حاجة</li><li>متابعة أسبوعية</li><li>دعم مباشر</li></ul></div></div></div></section>
-<div class="band"><div class="wrap"><h2>احجز ميعادك دلوقتي</h2><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D9%85%D9%86%D8%B5%D9%88%D8%B1">احجز ميعادك</a></div></div>
-<section><div class="wrap"><div class="head"><h2>أسئلة بتتكرر</h2><div class="eb">أسئلة</div></div><div class="faq"><details><summary>محتاج أحجز قبلها؟</summary><p>الحجز على الواتساب أفضل عشان تضمن ميعادك، بس بنستقبل حالات بدون حجز لو فيه مكان.</p></details><details><summary>بتقبلوا تأمين؟</summary><p>بنقبل عدد من شركات التأمين — كلمنا على الواتساب وهنقولك لو شركتك ضمنهم.</p></details><details><summary>العيادة فين؟</summary><p>العيادة في طنطا — العنوان بالتفصيل بيتبعتلك مع تأكيد الميعاد.</p></details></div></div></section>
-<footer><div class="wrap"><div><b>عيادة د. سارة منصور</b><p>طنطا — شارع الجيش، طنطا<br>المواعيد: السبت–الخميس ٤ م – ١٠ م<br>واتساب: 010 0000 0000</p></div><div><b>تواصل</b><p><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85">واتساب</a></p></div><div class="copy">© 2026 عيادة د. سارة منصور — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div></div></footer>
+<div class="topbar"><div class="wrap in"><span>عيادة في طنطا</span><span>واتساب: <span dir="ltr">010 0000 0000</span></span><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85">تواصل معنا</a></div></div>
+<header class="nav"><div class="wrap in">
+  <a class="brand" href="#top"><span class="mk">ع</span><span><b>عيادة د. سارة منصور</b><small>طنطا</small></span></a>
+  <nav class="nlinks"><a href="#about">عن العيادة</a><a href="#services">خدماتنا</a><a href="#doctor">الفريق</a><a href="#gallery">المعرض</a><a href="#faq">أسئلة</a></nav>
+  <a class="btn btn-p" href="#booking">احجز ميعادك</a>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+  <div class="hg">
+    <div>
+      <span class="pill"><i></i>عيادة في طنطا</span>
+      <h1>رعاية طبية تبدأ بالاستماع <em>طنطا</em></h1>
+      <p class="lead">فريق طبي متخصص، مواعيد منظمة، ومتابعة بعد الزيارة. احجز ميعادك في دقيقة على الواتساب.</p>
+      <div class="hbtns"><a class="btn btn-p" href="#booking">احجز ميعادك</a><a class="btn btn-o" href="#services">شوف التخصصات</a></div>
+      <div class="hnote">صفحة تجريبية للعرض — الأسماء والأسعار توضيحية.</div>
+    </div>
+    <div class="hero-media"><div class="shot"><div class="ph"><span>ع</span><b>عيادة د. سارة منصور</b><small>طنطا</small><em class="tag">صورة النشاط</em></div></div><div class="float"><b>★ ٤.٩</b><small>تقييم توضيحي للعرض</small></div></div>
+  </div>
+</div></section>
+<div class="icons-strip"><div class="wrap in"><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><b>وقت محترم للميعاد</b><small>المواعيد بتلتزم — متوسط الانتظار أقل من ١٠ دقايق.</small></div><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-2.4 5 5 0 0 0-8.8 2.4c0 4.3 5.6 8.4 8.8 10.4 3.2-2 8.8-6.1 8.8-10.4Z"/></svg></div><b>شرح واضح قبل العلاج</b><small>بنشرح التشخيص والخطة والتكلفة قبل ما تبدأ أي خطوة.</small></div><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>متابعة بعد الزيارة</b><small>بنتابع معاك بعد الزيارة، وبنرد على استفساراتك على الواتساب.</small></div><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><b>رد سريع على الواتساب</b><small>بنرد على استفسارك في نفس يوم التواصل.</small></div></div></div>
+<section id="about"><div class="wrap">
+  <div class="about">
+    <div class="shot"><div class="ph"><span>ع</span><b>عيادة د. سارة منصور</b><small>طنطا</small><em class="tag">صورة النشاط</em></div></div>
+    <div>
+      <div class="shead" style="margin-bottom:16px"><div class="eb">عن العيادة</div><h2>ليه المرضى بيثقوا فينا</h2><p>ابعتلنا اسمك والخدمة اللي محتاجها على الواتساب، وهنرد عليك بمواعيد متاحة في نفس اليوم.</p></div>
+      <div class="checks"><div class="chk"><span class="tick">✓</span><div><b>وقت محترم للميعاد</b><p>المواعيد بتلتزم — متوسط الانتظار أقل من ١٠ دقايق.</p></div></div><div class="chk"><span class="tick">✓</span><div><b>شرح واضح قبل العلاج</b><p>بنشرح التشخيص والخطة والتكلفة قبل ما تبدأ أي خطوة.</p></div></div><div class="chk"><span class="tick">✓</span><div><b>متابعة بعد الزيارة</b><p>بنتابع معاك بعد الزيارة، وبنرد على استفساراتك على الواتساب.</p></div></div></div>
+      <div class="statrow"><div class="stat"><b>٤٧</b><small>عميل هذا الشهر</small></div><div class="stat"><b>٩٢٪</b><small>رجعوا تاني</small></div><div class="stat"><b>٦</b><small>سنين خبرة</small></div><div class="stat"><b>٢٤س</b><small>رد على الواتساب</small></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="services" class="soft"><div class="wrap">
+  <div class="shead"><div class="eb">الخدمات</div><h2>التخصصات والخدمات</h2><p>خدمات توضيحية للعرض — تُستبدل بخدمات النشاط الفعلية قبل النشر.</p></div>
+  <div class="sgrid"><article class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><h3>فحص وتشخيص</h3><p>فحص شامل وتشخيص دقيق، مع خطة علاج واضحة مكتوبة لك.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="0">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D8%AD%D8%B5%20%D9%88%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5">اطلب</a></div></article><article class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-2.4 5 5 0 0 0-8.8 2.4c0 4.3 5.6 8.4 8.8 10.4 3.2-2 8.8-6.1 8.8-10.4Z"/></svg></div><h3>علاج ومتابعة</h3><p>جلسات علاج ومتابعة دورية، وتقرير بكل زيارة يوصلك على الواتساب.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="1">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B9%D9%84%D8%A7%D8%AC%20%D9%88%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9">اطلب</a></div></article><article class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>استشارة سريعة</h3><p>استشارة قصيرة للحالات البسيطة، بدون انتظار وبدون حجز مسبق.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="2">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9">اطلب</a></div></article></div>
+</div></section>
+<section><div class="wrap">
+  <div class="shead"><div class="eb">أسلوبنا في الرعاية</div><h2>ليه تختارنا؟</h2></div>
+  <div class="whygrid"><div class="wcard"><div class="k"></div><b>وقت محترم للميعاد</b><p>المواعيد بتلتزم — متوسط الانتظار أقل من ١٠ دقايق.</p></div><div class="wcard"><div class="k"></div><b>شرح واضح قبل العلاج</b><p>بنشرح التشخيص والخطة والتكلفة قبل ما تبدأ أي خطوة.</p></div><div class="wcard"><div class="k"></div><b>متابعة بعد الزيارة</b><p>بنتابع معاك بعد الزيارة، وبنرد على استفساراتك على الواتساب.</p></div></div>
+</div></section>
+<section id="doctor" class="soft"><div class="wrap">
+  <div class="doctor">
+    <div class="shot"><div class="ph"><span>ع</span><b>عيادة د. سارة منصور</b><small>طنطا</small><em class="tag">صورة النشاط</em></div></div>
+    <div>
+      <div class="shead" style="margin-bottom:14px"><div class="eb">الفريق</div><h2>رعاية تبدأ بالثقة</h2></div>
+      <div class="meta"><span><b>الاسم:</b> عيادة د. سارة منصور — المسؤول</span><span><b>التخصص:</b> يُضاف التخصص الفعلي</span><span><b>سنوات الخبرة:</b> تُضاف بعد التحقق</span></div>
+      <p style="font-size:.88rem;color:var(--mute);line-height:1.95">السيرة المهنية والنهج في التعامل مع الحالات تُكتب هنا قبل النشر — النص الحالي توضيحي.</p>
+      <div style="margin-top:22px"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D8%B4%D9%8A%D8%B1%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D9%85%D9%86%D8%B5%D9%88%D8%B1">احجز استشارتك</a></div>
+    </div>
+  </div>
+</div></section>
+<section id="gallery"><div class="wrap">
+  <div class="shead"><div class="eb">المعرض</div><h2>صور من المكان</h2><p>صور توضيحية للعرض.</p></div>
+  <div class="ggrid"><figure class="gtile"><div class="gph">01</div><figcaption>صورة توضيحية للمكان</figcaption></figure><figure class="gtile"><div class="gph">02</div><figcaption>صورة توضيحية للتجهيزات</figcaption></figure><figure class="gtile"><div class="gph">03</div><figcaption>صورة توضيحية للفريق</figcaption></figure></div>
+</div></section>
+<section class="soft"><div class="wrap">
+  <div class="shead"><div class="eb">تجارب العملاء</div><h2>كلام من تعامل معانا</h2><p>مراجعات توضيحية — لا تُنشر إلا بموافقة أصحابها.</p></div>
+  <div class="rgrid"><figure class="rev"><div class="q">★★★★★</div><blockquote>دخلت العيادة والانتظار كان ٥ دقايق بس، والدكتور شرحلي كل حاجة قبل ما يكتب العلاج.</blockquote><figcaption><span class="av">س</span><div><b>سارة م.</b><small>زيارة الشهر اللي فات</small></div></figcaption></figure><figure class="rev"><div class="q">★★★★★</div><blockquote>أحسن حاجة إنهم بيتابعوا بعد الزيارة. كلموني بعد ٣ أيام أتأكد إن الحالة أحسن.</blockquote><figcaption><span class="av">أ</span><div><b>أحمد ع.</b><small>متابعة علاج</small></div></figcaption></figure></div>
+</div></section>
+<section id="booking"><div class="wrap">
+  <div class="book">
+    <div>
+      <div class="shead" style="margin-bottom:12px"><div class="eb">طلب موعد</div><h2>احجز ميعادك دلوقتي</h2><p>ابعتلنا اسمك والخدمة اللي محتاجها على الواتساب، وهنرد عليك بمواعيد متاحة في نفس اليوم.</p></div>
+      <p style="font-size:.78rem;color:var(--mute);line-height:1.9">إرسال الطلب لا يعني تأكيد الموعد — الفريق بيكلمك لتأكيد الوقت.</p>
+    </div>
+    <form class="panel" id="bf">
+      <div class="legend"><span class="l1"><i></i>مطلوب</span><span class="l2"><i></i>اختياري</span></div>
+      <div class="field"><label>الخدمة المطلوبة</label><select name="s"><option>فحص وتشخيص</option><option>علاج ومتابعة</option><option>استشارة سريعة</option><option>استفسار عن خدمة أخرى</option></select></div>
+      <div class="two">
+        <div class="field"><label>الاسم</label><input name="n" placeholder="اسمك" required></div>
+        <div class="field"><label>رقم الهاتف</label><input name="p" placeholder="01xxxxxxxxx" inputmode="tel"></div>
+      </div>
+      <div class="field"><label>الموعد المفضل</label><div class="slots"><label class="slot"><input type="radio" name="slot"><span>١١:٠٠ ص</span></label><label class="slot"><input type="radio" name="slot" checked><span>١٢:٣٠ م</span></label><label class="slot"><input type="radio" name="slot"><span>٢:٠٠ م</span></label><label class="slot"><input type="radio" name="slot"><span>٤:٣٠ م</span></label><label class="slot"><input type="radio" name="slot"><span>٦:٠٠ م</span></label><label class="slot"><input type="radio" name="slot"><span>٨:٠٠ م</span></label></div></div>
+      <div class="field"><label>رسالة إضافية (اختياري)</label><textarea name="m" placeholder="أي تفاصيل تحب تضيفها"></textarea></div>
+      <button class="btn btn-p" type="submit">إرسال طلب الحجز</button>
+      <div class="note">الزر بيفتح واتساب برسالة مجهزة فيها اسمك والخدمة — مفيش بيانات بتتخزن على الصفحة.</div>
+    </form>
+  </div>
+</div></section>
+<section class="soft" id="contact"><div class="wrap">
+  <div class="shead"><div class="eb">تواصل</div><h2>موقعنا.. أقرب إليك</h2></div>
+  <div class="cgrid">
+    <div class="cbox"><b>العنوان</b><span>طنطا — شارع الجيش، طنطا</span></div>
+    <div class="cbox"><b>واتساب</b><span dir="ltr">010 0000 0000</span></div>
+    <div class="cbox"><b>المواعيد</b><span>السبت–الخميس ٤ م – ١٠ م</span></div>
+  </div>
+  <div class="map">الخريطة توضيحية للعرض — تُضاف بعد تحديد العنوان الفعلي.</div>
+</div></section>
+<section id="faq"><div class="wrap">
+  <div class="shead"><div class="eb">الأسئلة الشائعة</div><h2>أسئلة بنسمعها كتير</h2></div>
+  <div class="faq"><details><summary>محتاج أحجز قبلها؟</summary><p>الحجز على الواتساب أفضل عشان تضمن ميعادك، بس بنستقبل حالات بدون حجز لو فيه مكان.</p></details><details><summary>بتقبلوا تأمين؟</summary><p>بنقبل عدد من شركات التأمين — كلمنا على الواتساب وهنقولك لو شركتك ضمنهم.</p></details><details><summary>العيادة فين؟</summary><p>العيادة في طنطا — العنوان بالتفصيل بيتبعتلك مع تأكيد الميعاد.</p></details></div>
+</div></section>
+<div class="ctaband"><div class="wrap in"><div><h2>خطوتك الجاية تبدأ من هنا</h2><p>ابعتلنا اسمك والخدمة اللي محتاجها على الواتساب، وهنرد عليك بمواعيد متاحة في نفس اليوم.</p></div><a class="btn" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D9%85%D9%86%D8%B5%D9%88%D8%B1">تواصل معنا عبر واتساب</a></div></div>
+<footer><div class="wrap">
+  <div class="top">
+    <div><b>عيادة د. سارة منصور</b><p>فريق طبي متخصص، مواعيد منظمة، ومتابعة بعد الزيارة. احجز ميعادك في دقيقة على الواتساب.</p></div>
+    <div><b>روابط سريعة</b><p><a href="#about">عن العيادة</a><br><a href="#services">خدماتنا</a><br><a href="#booking">احجز موعدك</a></p></div>
+    <div><b>التواصل</b><p><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85">واتساب</a><br>طنطا — شارع الجيش، طنطا</p></div>
+  </div>
+  <div class="copy">© 2026 عيادة د. سارة منصور — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div>
+</div></footer>
 <div class="sticky"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D9%85%D9%86%D8%B5%D9%88%D8%B1">احجز ميعادك</a></div>
+<script>
+document.getElementById('bf').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;var sl=f.querySelector('.slot input:checked');
+  var msg='السلام عليكم، أنا '+f.n.value+' — عايز أحجز: '+f.s.value+(sl?' الساعة '+sl.parentNode.textContent.trim():'')+(f.m.value?' — '+f.m.value:'');
+  window.open('https://wa.me/201000000000?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+<div id="svcDlg" class="svc-dlg" aria-hidden="true"><div class="svc-box" role="dialog" aria-modal="true"><button type="button" class="svc-x" aria-label="إغلاق">×</button><div class="svc-eb">تفاصيل الخدمة</div><h3 id="svcT"></h3><p id="svcX"></p><a id="svcWa" class="btn btn-p" href="#">اطلب على واتساب</a></div></div>
+<script>
+window.__SVC=[{"t":"فحص وتشخيص","x":"فحص شامل وتشخيص دقيق، مع خطة علاج واضحة مكتوبة لك."},{"t":"علاج ومتابعة","x":"جلسات علاج ومتابعة دورية، وتقرير بكل زيارة يوصلك على الواتساب."},{"t":"استشارة سريعة","x":"استشارة قصيرة للحالات البسيطة، بدون انتظار وبدون حجز مسبق."}];
+window.__WA="201000000000";
+(function(){
+  var d=document.getElementById('svcDlg'), t=document.getElementById('svcT'), x=document.getElementById('svcX'), w=document.getElementById('svcWa');
+  function close(){ d.classList.remove('on'); d.setAttribute('aria-hidden','true'); }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-svc]');
+    if(b){ var s=window.__SVC[+b.dataset.svc]||{}; t.textContent=s.t||''; x.textContent=s.x||'';
+      w.href='https://wa.me/'+window.__WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب '+(s.t||''));
+      d.classList.add('on'); d.setAttribute('aria-hidden','false'); return; }
+    if(e.target.closest('.svc-x') || e.target===d){ close(); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<style>.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.svc-dlg.on{display:flex}
+.svc-box{background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;max-width:460px;width:100%;padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.svc-box .svc-eb{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--a,#0F6B5C);margin-bottom:8px}
+.svc-box h3{font-size:1.2rem;margin-bottom:8px}
+.svc-box p{font-size:.92rem;color:var(--ink2,#555);line-height:1.9;margin-bottom:18px}
+.svc-box .btn{width:100%}
+.svc-x{position:absolute;top:12px;inset-inline-start:14px;border:0;background:transparent;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--mute,#888)}
+.svc-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-sm{padding:9px 14px;font-size:.82rem;border-radius:calc(var(--r,14px) * .5)}</style>
 </body></html>
