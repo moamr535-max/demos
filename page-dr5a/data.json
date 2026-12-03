@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "saved": "2026-12-03T10:47:35.828Z",
+  "slug": "page-dr5a",
+  "name": "اختبار التوست",
+  "theme": "split",
+  "themeLabel": "كلاسيك (كروت)",
+  "data": {
+    "name": "اختبار التوست",
+    "type": "clinic",
+    "city": "القاهرة",
+    "phone": "201000000000",
+    "phoneText": "201000000000",
+    "address": "",
+    "hours": "",
+    "slug": "page-dr5a",
+    "theme": "split",
+    "color": "",
+    "font": "cairo",
+    "radius": "soft",
+    "h1": "",
+    "sub": "",
+    "cta": "",
+    "badge": "",
+    "photo": "",
+    "services": null,
+    "sections": {
+      "services": true,
+      "why": true,
+      "steps": true,
+      "reviews": true,
+      "band": true,
+      "faq": true
+    },
+    "real": true,
+    "demo": false
+  }
+}
