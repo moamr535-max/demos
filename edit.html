@@ -359,6 +359,13 @@ async function loadPage() {
   if (!idToken && (!KEY || KEY.length < 16)) return showGate();
   const r = await api('/api/get', authBody()).catch(() => ({ status: 0, body: {} }));
   if (r.status === 200 && r.body.list) return showPick(r.body.list);
+  /* the page has a client email registered: the key still opens the page, but the
+     only way in is sign-in, so a forwarded old link cannot edit anything */
+  if (r.status === 200 && r.body.needsSignin) {
+    record = r.body.record || null;
+    if (record && record.slug && !SLUG) history.replaceState(null, '', `${location.pathname}?p=${record.slug}`);
+    return showGate('الصفحة دي محمية بتسجيل الدخول. سجّل دخولك بنفس الإيميل المسجّل عليها.');
+  }
   if (r.status === 401) { keepToken(''); return showGate('انتهت الجلسة. سجّل الدخول تاني.'); }
   if (r.status === 403 && r.body.error === 'not-allowed') {
     keepToken('');
