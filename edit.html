@@ -198,7 +198,7 @@ const KEY = q.get('k') || '';
    decided by the Worker from the signed-in email, never from the URL */
 const SLUG = (q.get('p') || '').trim().toLowerCase();
 /* public OAuth client id. Empty = sign-in not configured yet: keyed links still work. */
-const GOOGLE_CLIENT_ID = 'GOOGLE_CLIENT_ID_HERE';
+const GOOGLE_CLIENT_ID = '458480413277-mnvoplofoau1aagphdscei0tdljr4ldp.apps.googleusercontent.com';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let record = null, dirty = false, saving = false, renderSite = null;
