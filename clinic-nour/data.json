@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "saved": "2026-12-03T08:08:16.557Z",
+  "slug": "clinic-nour",
+  "name": "عيادة د. سارة منصور",
+  "theme": "refclinic",
+  "themeLabel": "عيادة (كلينيك)",
+  "data": {
+    "name": "عيادة د. سارة منصور",
+    "type": "clinic",
+    "city": "طنطا",
+    "phone": "201000000000",
+    "phoneText": "010 0000 0000",
+    "address": "شارع الجيش، طنطا",
+    "hours": "السبت–الخميس ٤ م – ١٠ م",
+    "theme": "refclinic"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "saved": "2026-12-03T08:08:16.524Z",
+  "slug": "t6-refclinic",
+  "name": "مركز نور",
+  "theme": "refclinic",
+  "themeLabel": "عيادة (كلينيك)",
+  "data": {
+    "name": "مركز نور",
+    "type": "service",
+    "city": "المحلة الكبرى",
+    "phone": "201000000000",
+    "phoneText": "010 0000 0000",
+    "address": "شارع البحر، المحلة الكبرى",
+    "hours": "يومياً من ١٠ ص لـ ١١ م",
+    "badge": "عرض الافتتاح — خصم ٢٠٪",
+    "theme": "refclinic"
+  }
+}
