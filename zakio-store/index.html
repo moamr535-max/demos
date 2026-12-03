@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAKIO — صفحات خدمة لنشاطك | تصميم صفحة واحدة بتحجز لك عميل</title>
+<meta name="description" content="بنصمم صفحة خدمة واحدة لنشاطك: عيادة، جيم، مطعم، صالون، مركز أو ورشة. أسعارك ومواعيدك وزر واتساب في صفحة مرتبة وسريعة، مع لينك تعديل تكتب فيه بنفسك بعد التسليم. تبدأ من ٤٩٩ جنيه.">
+<meta property="og:title" content="ZAKIO — صفحات خدمة لنشاطك">
+<meta property="og:description" content="صفحة خدمة واحدة، مرتبة وسريعة، بأسعارك ومواعيدك وزر واتساب. تبدأ من ٤٩٩ جنيه.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#041E42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041E42'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23C8A15A' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#041E42; --ink-soft:#0A2F63; --gold:#C8A15A; --gold-light:#E6CD94;
+  --paper:#F6F1E7; --paper-2:#FFFCF6; --muted:#5B6B82;
+  --line:rgba(4,30,66,.14); --line-strong:rgba(4,30,66,.28);
+  --r:16px; --r-lg:24px;
+  --shadow:0 18px 50px -28px rgba(4,30,66,.45);
+  --max:1180px;
+  --pad:clamp(20px,5vw,40px);
+  --sec:clamp(64px,8vw,116px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:400;line-height:1.75;font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;font-weight:600;letter-spacing:.22em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:block}
+.sec-label{
+  display:flex;align-items:baseline;gap:14px;margin-bottom:26px;
+  font-size:.72rem;letter-spacing:.2em;color:var(--muted);font-weight:600;
+}
+.sec-label span:first-child{color:var(--gold);font-variant-numeric:tabular-nums}
+h2.sec-title{font-size:clamp(1.7rem,3.4vw,2.7rem);margin-bottom:14px}
+.sec-sub{color:var(--muted);max-width:56ch;font-size:clamp(.95rem,1.1vw,1.05rem)}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,241,231,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .25s,background .25s;
+}
+header.stuck{border-bottom-color:var(--line);background:rgba(246,241,231,.95)}
+.bar{display:flex;align-items:center;gap:24px;height:74px}
+.brand{display:flex;flex-direction:column;line-height:1.1;margin-inline-end:auto}
+.brand b{font-family:Georgia,'Times New Roman',serif;font-size:1.42rem;letter-spacing:.02em;font-weight:700}
+.brand b i{color:var(--gold);font-style:normal}
+.brand small{font-size:.6rem;letter-spacing:.24em;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+nav a{position:relative;padding-block:6px;color:var(--ink-soft);transition:color .2s}
+nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .28s}
+nav a:hover{color:var(--ink)}
+nav a:hover::after{transform:scaleX(1)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-weight:600;font-size:.94rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:var(--paper-2);box-shadow:0 10px 26px -16px rgba(4,30,66,.8)}
+.btn-primary:hover{background:var(--ink-soft)}
+.btn-gold{background:var(--gold);color:#20160A;box-shadow:0 10px 26px -14px rgba(200,161,90,.9)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:rgba(4,30,66,.05)}
+.btn .wa{width:17px;height:17px;flex:0 0 auto}
+.head-cta{display:inline-flex}
+@media(max-width:900px){nav{display:none}}
+@media(max-width:520px){
+  .bar{height:64px;gap:12px}
+  .brand b{font-size:1.2rem}
+  .brand small{display:none}
+  .head-cta{padding:10px 16px;font-size:.86rem}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,76px) clamp(56px,7vw,96px)}
+.hero::before{
+  content:"";position:absolute;inset-inline-start:-10%;top:-30%;width:70vw;height:70vw;
+  background:radial-gradient(circle at 30% 30%,rgba(200,161,90,.20),rgba(200,161,90,0) 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:.98fr 1.02fr;gap:clamp(26px,3.6vw,48px);align-items:center;position:relative}
+h1{font-size:clamp(2rem,4.6vw,3.55rem);line-height:1.14;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p.lede{margin-top:22px;font-size:clamp(1rem,1.35vw,1.16rem);color:var(--ink-soft);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-notes{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:.84rem;color:var(--muted)}
+.hero-notes span{display:inline-flex;align-items:center;gap:7px}
+.hero-notes span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+.hero-art{position:relative;padding-bottom:8%;padding-inline-start:6%}
+.shot{
+  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff;
+  box-shadow:var(--shadow);
+}
+.shot img{width:100%;height:auto}
+.shot-main{transform:rotate(-1.1deg)}
+.shot-sub{
+  position:absolute;inset-inline-start:0;bottom:0;width:46%;
+  transform:rotate(2.2deg);box-shadow:0 24px 60px -30px rgba(4,30,66,.55);
+  border-color:rgba(200,161,90,.5);
+}
+.badge-live{
+  position:absolute;inset-inline-end:12px;top:12px;z-index:2;
+  background:rgba(4,30,66,.92);color:var(--paper-2);font-size:.7rem;font-weight:600;
+  padding:6px 12px;border-radius:999px;letter-spacing:.04em;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.badge-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#5BD48A;display:block}
+@media(max-width:940px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-art{max-width:560px;margin-inline:auto;padding-bottom:13%}
+  .shot-sub{width:42%}
+}
+
+/* ---------- ticker ---------- */
+.ticker{border-block:1px solid var(--line);background:var(--paper-2);overflow:hidden;padding-block:14px}
+.ticker-track{display:flex;gap:0;width:max-content;animation:slide 42s linear infinite}
+.ticker-track div{display:flex;align-items:center;gap:34px;padding-inline:17px;font-size:.86rem;color:var(--ink-soft);white-space:nowrap}
+.ticker-track i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;flex:0 0 auto}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* ---------- sections ---------- */
+section.block{padding-block:var(--sec)}
+.block.ivory{background:var(--paper-2);border-block:1px solid var(--line)}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);margin-top:clamp(34px,4vw,52px)}
+.card{
+  position:relative;display:flex;flex-direction:column;gap:18px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(24px,2.4vw,32px);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card::before{content:"";position:absolute;inset-inline:24px;top:0;height:2px;background:var(--gold);opacity:.55}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(200,161,90,.55)}
+.card.feat{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
+.card.feat .card-desc,.card.feat li{color:rgba(255,252,246,.78)}
+.card.feat .price small{color:rgba(255,252,246,.6)}
+.tag{
+  position:absolute;inset-inline-end:20px;top:-12px;background:var(--gold);color:#20160A;
+  font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.02em;
+}
+.card h3{font-size:1.22rem}
+.card-desc{color:var(--muted);font-size:.92rem;min-height:3.4em}
+.card ul{display:grid;gap:9px;font-size:.9rem;color:var(--ink-soft)}
+.card li{display:flex;gap:9px;align-items:flex-start;line-height:1.6}
+.card li::before{
+  content:"";flex:0 0 auto;width:14px;height:14px;margin-top:6px;border-radius:50%;
+  background:rgba(200,161,90,.18);border:1px solid rgba(200,161,90,.6);
+  background-image:linear-gradient(var(--gold),var(--gold));
+  background-size:5px 5px;background-repeat:no-repeat;background-position:center;
+  clip-path:circle(50%);
+}
+.card .price{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
+.card.feat .price{border-top-color:rgba(255,252,246,.18)}
+.price small{font-size:.78rem;color:var(--muted)}
+.price b{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.price span{font-size:.85rem;color:var(--muted)}
+.card.feat .price span{color:rgba(255,252,246,.7)}
+.card .btn{width:100%;margin-top:4px}
+@media(max-width:900px){.cards{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.2vw,26px);margin-top:clamp(34px,4vw,52px)}
+.work{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#fff;display:block}
+.work .frame{aspect-ratio:16/9.4;overflow:hidden;background:#e9e4d9}
+.work img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s ease}
+.work:hover img{transform:scale(1.035)}
+.work .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+.work .meta b{font-size:.98rem}
+.work .meta small{color:var(--muted);font-size:.78rem}
+.work .open{font-size:.8rem;color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.work:hover .open{text-decoration:underline}
+.work-note{margin-top:18px;font-size:.8rem;color:var(--muted);max-width:70ch}
+@media(max-width:760px){.work-grid{grid-template-columns:1fr}}
+
+/* why */
+.why{display:grid;gap:0;margin-top:clamp(30px,4vw,46px);border-top:1px solid var(--line)}
+.why-row{
+  display:grid;grid-template-columns:64px 1fr 1.1fr;gap:clamp(14px,3vw,44px);
+  padding-block:clamp(22px,2.6vw,32px);border-bottom:1px solid var(--line);align-items:start;
+}
+.why-row .n{font-family:Georgia,serif;font-size:1rem;color:var(--gold);letter-spacing:.06em;padding-top:5px}
+.why-row h3{font-size:clamp(1.05rem,1.7vw,1.32rem);font-weight:600}
+.why-row p{color:var(--muted);font-size:.94rem}
+@media(max-width:760px){
+  .why-row{grid-template-columns:44px 1fr;gap:10px 14px}
+  .why-row p{grid-column:2}
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(34px,4vw,52px);counter-reset:s}
+.step{position:relative;padding-top:26px;border-top:2px solid var(--line)}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;top:-2px;inset-inline-start:0;transform:translateY(-50%);
+  background:var(--paper-2);padding-inline-end:10px;
+  font-family:Georgia,serif;font-size:.9rem;color:var(--gold);letter-spacing:.06em;
+}
+.step h3{font-size:1.02rem;margin-bottom:8px}
+.step p{font-size:.88rem;color:var(--muted)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:34px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* edit-link feature */
+.feature{display:grid;grid-template-columns:1fr .82fr;gap:clamp(28px,5vw,64px);align-items:center}
+.feature h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:16px}
+.feature p{color:var(--muted);max-width:46ch}
+.feature ul{display:grid;gap:12px;margin-top:26px;font-size:.94rem}
+.feature li{display:flex;gap:11px;align-items:flex-start}
+.feature li svg{flex:0 0 auto;width:18px;height:18px;margin-top:5px;color:var(--gold)}
+.phone-wrap{position:relative;display:flex;justify-content:center}
+.phone{
+  width:min(300px,94%);border-radius:32px;border:9px solid var(--ink);background:var(--ink);
+  box-shadow:0 30px 70px -34px rgba(4,30,66,.7);overflow:hidden;position:relative;
+}
+.phone img{width:100%;height:auto}
+.pill-save{
+  position:absolute;bottom:22px;inset-inline-start:50%;transform:translateX(50%);
+  background:var(--paper-2);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;box-shadow:0 12px 30px -18px rgba(4,30,66,.7);
+  white-space:nowrap;
+}
+.pill-save i{width:7px;height:7px;border-radius:50%;background:#2FBF71;display:block}
+@media(max-width:880px){.feature{grid-template-columns:1fr;gap:44px}.phone-wrap{order:-1}}
+
+/* faq */
+.faq{max-width:860px;margin-top:clamp(28px,3.4vw,44px);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding-block:22px;cursor:pointer;list-style:none;font-weight:600;font-size:1.02rem;
+}
+summary::-webkit-details-marker{display:none}
+summary .ic{flex:0 0 auto;width:22px;height:22px;position:relative}
+summary .ic::before,summary .ic::after{
+  content:"";position:absolute;inset-inline:3px;top:50%;height:1.5px;background:var(--gold);
+  transition:transform .25s;
+}
+summary .ic::after{transform:rotate(90deg)}
+details[open] summary .ic::after{transform:rotate(0)}
+details p{padding-bottom:24px;color:var(--muted);max-width:68ch;font-size:.95rem;margin-top:-6px}
+
+/* final cta */
+.final{background:var(--ink);color:var(--paper-2);position:relative;overflow:hidden}
+.final::after{
+  content:"";position:absolute;inset-inline-end:-8%;bottom:-40%;width:52vw;height:52vw;
+  background:radial-gradient(circle at 50% 50%,rgba(200,161,90,.22),rgba(200,161,90,0) 60%);
+}
+.final .wrap{position:relative;z-index:1;text-align:center;padding-block:clamp(64px,8vw,104px)}
+.final h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:18px}
+.final p{color:rgba(255,252,246,.74);max-width:52ch;margin:0 auto 32px}
+.final .btn-gold{padding:16px 34px;font-size:1rem}
+.final .num{margin-top:22px;font-size:.9rem;color:rgba(255,252,246,.62);letter-spacing:.04em}
+
+/* footer */
+footer{background:var(--paper);border-top:1px solid var(--line);padding-block:clamp(48px,6vw,72px) 32px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(24px,4vw,56px)}
+.foot-brand b{font-family:Georgia,serif;font-size:1.5rem}
+.foot-brand b i{color:var(--gold);font-style:normal}
+.foot-brand p{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:38ch}
+footer h4{font-size:.74rem;letter-spacing:.2em;color:var(--muted);font-weight:600;margin-bottom:16px;text-transform:uppercase}
+footer li{margin-bottom:10px;font-size:.92rem;color:var(--ink-soft)}
+footer a:hover{color:var(--gold)}
+.foot-bottom{
+  margin-top:clamp(34px,4vw,52px);padding-top:22px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  font-size:.8rem;color:var(--muted);
+}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="ZAKIO — الرئيسية">
+      <b>ZAKIO<i>.</i></b>
+      <small>صفحات خدمة لنشاطك</small>
+    </a>
+    <nav aria-label="التنقل الرئيسي">
+      <a href="#services">الخدمات</a>
+      <a href="#work">أعمالنا</a>
+      <a href="#why">ليه زاكيو</a>
+      <a href="#steps">خطوات العمل</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="https://wa.me/201014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A" target="_blank" rel="noopener">
+      <svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm5.76 14.02c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.78-.12-.4-.12-.92-.3-1.58-.58-2.78-1.2-4.6-4-4.74-4.2-.14-.18-1.14-1.5-1.14-2.86 0-1.36.72-2.02.98-2.3.24-.26.54-.32.72-.32l.52.01c.16 0 .4-.06.62.48l.84 2.04c.06.16.1.34-.02.54-.12.2-.18.32-.36.5l-.28.32c-.12.14-.24.28-.1.54.14.26.62 1.06 1.32 1.72.9.84 1.66 1.1 1.9 1.22.24.12.38.1.52-.06l.74-.86c.18-.24.34-.18.56-.1l1.9.9c.22.1.38.16.44.26.06.1.06.58-.18 1.26Z"/></svg>
+      اطلب صفحتك
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Design &amp; Service Pages</span>
+        <h1>صفحة خدمة واحدة بتخلي العميل <em>يحجز</em> من غير ما يسأل</h1>
+        <p class="lede">
+          بنصمم صفحة لنشاطك — عيادة، جيم، مطعم، صالون، مركز أو ورشة — تحكي اللي بتقدمه،
+          بأسعارك ومواعيدك، وزر واتساب يوصل العميل ليك على طول. صفحة واحدة مرتبة وسريعة،
+          مفيش متاجر ومفيش تعقيد.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://wa.me/201014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A" target="_blank" rel="noopener">اطلب صفحتك على واتساب</a>
+          <a class="btn btn-ghost" href="#work">شوف نماذج حقيقية</a>
+        </div>
+        <div class="hero-notes">
+          <span>تسليم في الوقت المتفق عليه</span>
+          <span>تعدّل بنفسك بعد التسليم</span>
+          <span>متوافقة مع الموبايل</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="badge-live">نموذج حقيقي</span>
+        <div class="shot shot-main"><img src="assets/gym.jpg" alt="نموذج صفحة جيم بتصميم داكن وصورة تدريب" loading="eager" width="1100" height="568"></div>
+        <div class="shot shot-sub"><img src="assets/clinic.jpg" alt="نموذج صفحة عيادة بتصميم أزرق هادي" loading="lazy" width="1100" height="568"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div>
+        <span>عيادات أسنان</span><i></i><span>جيمات</span><i></i><span>مطاعم وكافيهات</span><i></i>
+        <span>صالونات</span><i></i><span>مراكز تعليمية</span><i></i><span>عيادات بيطرية</span><i></i>
+        <span>ورش وصيانة</span><i></i><span>مراكز تجميل</span><i></i>
+      </div>
+      <div>
+        <span>عيادات أسنان</span><i></i><span>جيمات</span><i></i><span>مطاعم وكافيهات</span><i></i>
+        <span>صالونات</span><i></i><span>مراكز تعليمية</span><i></i><span>عيادات بيطرية</span><i></i>
+        <span>ورش وصيانة</span><i></i><span>مراكز تجميل</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="sec-label"><span>01</span><span>الخدمات</span></div>
+      <h2 class="sec-title">اختار الخدمة المناسبة لاحتياجك</h2>
+      <p class="sec-sub">سواء عندك صفحة بالفعل ومحتاجة تتحسن، أو بتبدأ من الصفر — كل باقة بتتسلّم كاملة وجاهزة للنشر.</p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>تحسين صفحة موجودة</h3>
+          <p class="card-desc">عندك صفحة بالفعل؟ بنعيد ترتيبها وتصميمها وتجربة استخدامها، عشان تعرض شغلك بشكل أوضح وتخلي العميل يتواصل أسرع.</p>
+          <ul>
+            <li>إعادة تصميم وترتيب الأقسام</li>
+            <li>تحسين العناوين والمحتوى</li>
+            <li>تحسين تجربة الموبايل</li>
+            <li>إضافة عناصر تعزز الحجز والتواصل</li>
+            <li>تحليل الصفحة واقتراحات تطوير</li>
+          </ul>
+          <div class="price"><small>يبدأ من</small><b>499</b><span>جنيه</span></div>
+          <a class="btn btn-ghost" href="https://wa.me/201014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب الخدمة</a>
+        </article>
+
+        <article class="card feat">
+          <span class="tag">الأكثر طلبًا</span>
+          <h3>إنشاء صفحة خدمة كاملة</h3>
+          <p class="card-desc">صفحة واحدة مصممة من الصفر لنشاطك، جاهزة للنشر، بكل اللي العميل محتاج يعرفه قبل ما يحجز.</p>
+          <ul>
+            <li>تصميم صفحة خدمة متكاملة</li>
+            <li>تصميم أقسام احترافية</li>
+            <li>تنسيق الصور والعناصر</li>
+            <li>تحسين تجربة الموبايل</li>
+            <li>تجهيز الصفحة لاستقبال الطلبات والحجوزات</li>
+          </ul>
+          <div class="price"><small>يبدأ من</small><b>999</b><span>جنيه</span></div>
+          <a class="btn btn-gold" href="https://wa.me/201014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener">اطلب الخدمة</a>
+        </article>
+
+        <article class="card">
+          <h3>أكتر من صفحة</h3>
+          <p class="card-desc">عندك أكتر من خدمة أو فرع؟ بنعمل لك صفحات مترابطة بنفس الهوية والتصميم، وكل صفحة بتبقى قابلة للتعديل لوحدها.</p>
+          <ul>
+            <li>هوية واحدة على كل الصفحات</li>
+            <li>تنقل واضح بين الخدمات والفروع</li>
+            <li>صفحة مستقلة لكل خدمة</li>
+            <li>لينك تعديل لكل صفحة</li>
+          </ul>
+          <div class="price"><small>السعر</small><b>حسب عدد الصفحات</b></div>
+          <a class="btn btn-ghost" href="https://wa.me/201014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A3%D9%83%D8%AA%D8%B1%20%D9%85%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1" target="_blank" rel="noopener">كلّمنا</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="block ivory" id="work">
+    <div class="wrap">
+      <div class="sec-label"><span>02</span><span>أعمالنا</span></div>
+      <h2 class="sec-title">نماذج شغالة — افتحها بنفسك</h2>
+      <p class="sec-sub">كل نموذج تحت صفحة حقيقية منشورة، مش صورة. دوس على أي واحدة وشوفها على تليفونك أو الكمبيوتر.</p>
+
+      <div class="work-grid">
+        <a class="work" href="https://zakio-demos.pages.dev/sample-gym/" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/gym.jpg" alt="نموذج صفحة جيم" loading="lazy" width="1100" height="568"></div>
+          <div class="meta"><div><b>صفحة جيم</b><br><small>جيم · برامج وأسعار ومواعيد</small></div><span class="open">افتح النموذج ↗</span></div>
+        </a>
+        <a class="work" href="https://zakio-demos.pages.dev/clinic-nour/" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/clinic.jpg" alt="نموذج صفحة عيادة" loading="lazy" width="1100" height="568"></div>
+          <div class="meta"><div><b>صفحة عيادة</b><br><small>عيادة · تخصصات وحجز</small></div><span class="open">افتح النموذج ↗</span></div>
+        </a>
+        <a class="work" href="https://zakio-demos.pages.dev/t1-split/" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/center.jpg" alt="نموذج صفحة مركز خدمة" loading="lazy" width="1100" height="568"></div>
+          <div class="meta"><div><b>صفحة مركز خدمة</b><br><small>مركز · خدمات وعرض سعر</small></div><span class="open">افتح النموذج ↗</span></div>
+        </a>
+        <a class="work" href="https://zakio-demos.pages.dev/t3-editorial/" target="_blank" rel="noopener">
+          <div class="frame"><img src="assets/edit.jpg" alt="نموذج صفحة بتصميم تحريري" loading="lazy" width="1100" height="568"></div>
+          <div class="meta"><div><b>صفحة تحريرية</b><br><small>نفس النشاط · تصميم أهدى وأفخم</small></div><span class="open">افتح النموذج ↗</span></div>
+        </a>
+      </div>
+      <p class="work-note">النماذج دي صفحات توضيحية بأسماء وأرقام تجريبية، بتوريك شكل الشغل ومستواه. صفحتك بتتبني على بياناتك انت.</p>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="sec-label"><span>03</span><span>ليه زاكيو</span></div>
+      <h2 class="sec-title">نهتم بالتفاصيل اللي بتفرق</h2>
+
+      <div class="why">
+        <div class="why-row">
+          <div class="n">01</div>
+          <h3>تصميم لنشاطك انت، مش قالب جاهز</h3>
+          <p>كل صفحة بتتبني على اللي بتبيعه انت: خدماتك، أسعارك، وطريقة شغلك. مفيش قالب واحد بيتملي على كل العملاء.</p>
+        </div>
+        <div class="why-row">
+          <div class="n">02</div>
+          <h3>كل حاجة بتودّي العميل للحجز</h3>
+          <p>الصفحة متقسمة بحيث العميل يمشي خطوة خطوة لحد ما يدوس واتساب أو يتصل — مش بس يشوف ويخرج.</p>
+        </div>
+        <div class="why-row">
+          <div class="n">03</div>
+          <h3>جاهزة للموبايل من أول يوم</h3>
+          <p>أغلب اللي هيفتح صفحتك هيكون على تليفونه. بنصمم على الموبايل الأول، وبعدين نوسّع للكمبيوتر.</p>
+        </div>
+        <div class="why-row">
+          <div class="n">04</div>
+          <h3>تسليم في الوقت المتفق عليه</h3>
+          <p>بنحدد نطاق الشغل والموعد قبل ما نبدأ، وبتعرف انت هتستلم إيه وامتى.</p>
+        </div>
+        <div class="why-row">
+          <div class="n">05</div>
+          <h3>تعدّل بنفسك بعد التسليم</h3>
+          <p>بتاخد لينك تعديل خاص بصفحتك تكتب فيه الأسعار والمواعيد والخدمات من غير ما تحتاج حد. لو غيّرت سعر، غيّره في دقيقة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDIT LINK FEATURE ================= -->
+  <section class="block ivory" id="edit">
+    <div class="wrap feature">
+      <div>
+        <div class="sec-label"><span>04</span><span>بعد التسليم</span></div>
+        <h2>لينك تعديل خاص بصفحتك</h2>
+        <p>مع كل صفحة بتاخد لينك تعديل سري، بيفتح لك شاشة بسيطة بالعربي: تغيّر اسم النشاط، الأرقام، المواعيد، الخدمات والأسعار، وتشيل الصورة أو تحط غيرها — والتعديل بيظهر على الصفحة على طول.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> مفيش لوحة تحكم معقدة ولا كلمات إنجليزي</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> التصميم والألوان مش بيتغيروا بالغلط — بتعدّل الكلام والصور بس</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> اللينك لصفحتك انت بس، ولو ضاع بنعملك واحد جديد</li>
+        </ul>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <img src="assets/gym-mobile.jpg" alt="شكل صفحة الجيم على الموبايل" loading="lazy" width="390" height="844">
+        </div>
+        <span class="pill-save"><i></i> تم حفظ التعديل</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEPS ================= -->
+  <section class="block" id="steps">
+    <div class="wrap">
+      <div class="sec-label"><span>05</span><span>خطوات العمل</span></div>
+      <h2 class="sec-title">كيف نبدأ العمل معًا؟</h2>
+      <p class="sec-sub">أربع خطوات واضحة من أول رسالة لحد ما صفحتك تبقى شغالة.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>اختار الخدمة</h3>
+          <p>حدد الباقة المناسبة لاحتياج نشاطك، أو كلّمنا لو مش متأكد.</p>
+        </div>
+        <div class="step">
+          <h3>ابعت تفاصيل نشاطك</h3>
+          <p>الخدمات، الأسعار، المواعيد، وصورة أو اتنين — أي حاجة متاحة عندك.</p>
+        </div>
+        <div class="step">
+          <h3>نبدأ التصميم</h3>
+          <p>بنصمم الصفحة وفق الخدمة المتفق عليها، وبنبعتلك تشوفها قبل النشر.</p>
+        </div>
+        <div class="step">
+          <h3>استلم صفحتك</h3>
+          <p>بنراجع معاك الملاحظات، وبنسلّمك الصفحة منشورة مع لينك التعديل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block ivory" id="faq">
+    <div class="wrap">
+      <div class="sec-label"><span>06</span><span>الأسئلة الشائعة</span></div>
+      <h2 class="sec-title">لديك سؤال؟</h2>
+
+      <div class="faq">
+        <details open>
+          <summary>هل محتاج أعرف برمجة أو تصميم؟<span class="ic" aria-hidden="true"></span></summary>
+          <p>لا. إحنا بنجهز الصفحة كاملة من أولها لآخرها. وبتستلم معاها لينك تعديل بسيط تكتب فيه انت الأسعار والمواعيد بعد كده.</p>
+        </details>
+        <details>
+          <summary>هل الصفحة متوافقة مع الموبايل؟<span class="ic" aria-hidden="true"></span></summary>
+          <p>نعم، نراعي أن تكون الصفحة سهلة التصفح والاستخدام على الهواتف والأجهزة المختلفة، وبنختبرها على الموبايل قبل التسليم.</p>
+        </details>
+        <details>
+          <summary>عندي صفحة بالفعل، ينفع تحسنوها؟<span class="ic" aria-hidden="true"></span></summary>
+          <p>نعم، اختار خدمة «تحسين صفحة موجودة»، ويتم تحديد نطاق التعديلات وفقًا لاحتياجك.</p>
+        </details>
+        <details>
+          <summary>إزاي أطلب الخدمة؟<span class="ic" aria-hidden="true"></span></summary>
+          <p>اختار الباقة المناسبة واضغط زر الطلب، وهتفتح لك محادثة واتساب ترسل فيها تفاصيل نشاطك.</p>
+        </details>
+        <details>
+          <summary>هل الأسعار ثابتة؟<span class="ic" aria-hidden="true"></span></summary>
+          <p>الأسعار الموضحة هي أسعار تبدأ منها الخدمة، وقد تختلف التكلفة حسب تفاصيل ومتطلبات المشروع.</p>
+        </details>
+        <details>
+          <summary>فين بتتنشر الصفحة؟<span class="ic" aria-hidden="true"></span></summary>
+          <p>بننشر الصفحة على استضافة سريعة وبتفتح على أي جهاز. ولو عندك دومين خاص بنشاطك، بنربطه بالصفحة عشان تفتح باسمك انت.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final" id="contact">
+    <div class="wrap">
+      <h2>جاهز تبدأ صفحتك؟</h2>
+      <p>ابعت لنا نشاطك في رسالة واحدة، ونجهز لك صفحة تشرح شغلك وتخلي العميل يتواصل معاك.</p>
+      <a class="btn btn-gold" href="https://wa.me/201014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A" target="_blank" rel="noopener">
+        <svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm5.76 14.02c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.78-.12-.4-.12-.92-.3-1.58-.58-2.78-1.2-4.6-4-4.74-4.2-.14-.18-1.14-1.5-1.14-2.86 0-1.36.72-2.02.98-2.3.24-.26.54-.32.72-.32l.52.01c.16 0 .4-.06.62.48l.84 2.04c.06.16.1.34-.02.54-.12.2-.18.32-.36.5l-.28.32c-.12.14-.24.28-.1.54.14.26.62 1.06 1.32 1.72.9.84 1.66 1.1 1.9 1.22.24.12.38.1.52-.06l.74-.86c.18-.24.34-.18.56-.1l1.9.9c.22.1.38.16.44.26.06.1.06.58-.18 1.26Z"/></svg>
+        تواصل معنا على واتساب
+      </a>
+      <div class="num">010 1452 5191</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>ZAKIO<i>.</i></b>
+        <p>بنصمم صفحات خدمة لنشاطك: صفحة واحدة مرتبة، بأسعارك ومواعيدك، وزر واتساب يوصّل العميل ليك.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#work">أعمالنا</a></li>
+          <li><a href="#why">ليه زاكيو</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الخدمات</h4>
+        <ul>
+          <li>تحسين صفحة موجودة</li>
+          <li>إنشاء صفحة خدمة كاملة</li>
+          <li>أكتر من صفحة</li>
+          <li><a href="https://wa.me/201014525191" target="_blank" rel="noopener">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> ZAKIO. جميع الحقوق محفوظة.</span>
+      <span>صفحات خدمة · تصميم وتنفيذ</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var h=document.getElementById('hdr');
+  var onScroll=function(){ h.classList.toggle('stuck', window.scrollY>8); };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
