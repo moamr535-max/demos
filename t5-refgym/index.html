@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مركز نور | المحلة الكبرى</title>
+<meta name="description" content="فريق متخصص، سعر واضح من الأول، وضمان على الشغل. اطلب معاينة أو عرض سعر في دقيقة على الواتساب.">
+<meta name="theme-color" content="#FF6B2C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--a:#FF6B2C;--a2:#E4551A;--gold:#FFB48F;--bg:#0B0B0B;--card:#151515;--soft:#111111;--line:#262626;--ink:#F7F7F7;--ink2:#C6C6C6;--mute:#8A8A8A;--foot:#050505;--footText:#9A9A9A;--r:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.25;font-weight:800}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:calc(var(--r) * .6);font-weight:700;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-p{background:var(--a);color:#0A0F0C}
+.btn-o{background:var(--card);border-color:var(--line);color:var(--a)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .7);padding:15px 18px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:.93rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-weight:700;font-size:1.2rem;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq details p{font-size:.87rem;color:var(--mute);line-height:1.9;padding-top:8px}
+.sticky{display:none}
+@media(max-width:600px){
+  .sticky{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:60;background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--line);padding:10px 14px;gap:10px;backdrop-filter:blur(8px)}
+  .sticky .btn{flex:1}
+  body{padding-bottom:72px}
+}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand .mk{width:34px;height:34px;display:grid;place-items:center;background:var(--a);color:#0B0B0B;border-radius:5px;font-weight:800}
+.brand b{font-size:.95rem;display:block;line-height:1.2}
+.brand small{font-size:.6rem;letter-spacing:.24em;color:var(--mute);font-weight:700;display:block}
+.nlinks{display:flex;gap:24px;font-size:.83rem;font-weight:700;color:var(--ink2)}
+.nlinks a:hover{color:var(--a)}
+.nav .btn{padding:10px 18px;font-size:.82rem}
+.hero{position:relative;padding:64px 0 0;overflow:hidden}
+.hero:before{content:"";position:absolute;inset-inline-start:-10%;top:-30%;width:70%;height:120%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--a) 22%,transparent),transparent 62%);pointer-events:none}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;position:relative}
+.eyebrow{font-size:.66rem;letter-spacing:.32em;font-weight:800;color:var(--a);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--a)}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);line-height:1.06;letter-spacing:-.02em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero p{color:var(--ink2);font-size:1.02rem;margin:22px 0 30px;max-width:46ch;line-height:1.9}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-media{position:relative}
+.hero-media .shot{border-radius:calc(var(--r) * .4);overflow:hidden;border:1px solid var(--line)}
+.hero-media img,.hero-media .ph{height:clamp(300px,44vw,470px)}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;min-height:280px;background:linear-gradient(160deg,#1E1E1E,#0B0B0B);color:#EDEDED}
+.ph:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 22% 14%,color-mix(in srgb,var(--a) 26%,transparent),transparent 62%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 10px,transparent 10px 20px)}
+.ph span{position:relative;z-index:1;width:58px;height:58px;border-radius:6px;background:var(--a);color:#140800;display:grid;place-items:center;font-size:1.7rem;font-weight:800}
+.ph b,.ph small{position:relative;z-index:1}
+.ph small{color:#AFAFAF;font-size:.78rem}
+.ph .tag{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;font-style:normal;font-size:.62rem;background:rgba(0,0,0,.45);color:#fff;padding:3px 10px;border-radius:999px}
+.hbadge{position:absolute;bottom:18px;inset-inline-start:-14px;background:var(--a);color:#0B0B0B;padding:12px 18px;border-radius:calc(var(--r) * .4);font-weight:800;font-size:.8rem;letter-spacing:.04em;box-shadow:0 20px 40px -20px #000}
+.strip{border-block:1px solid var(--line);margin-top:60px;background:var(--soft)}
+.strip .in{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .s{padding:24px 20px;border-inline-start:1px solid var(--line);text-align:center}
+.strip .s:first-child{border:0}
+.strip b{display:block;font-size:1.6rem;color:var(--a);letter-spacing:-.01em}
+.strip small{font-size:.72rem;color:var(--mute);font-weight:700;letter-spacing:.06em}
+section{padding:78px 0}
+.shead{margin-bottom:38px}
+.shead .eb{font-size:.66rem;letter-spacing:.32em;font-weight:800;color:var(--a);text-transform:uppercase;margin-bottom:10px}
+.shead h2{font-size:clamp(1.7rem,3.2vw,2.5rem);letter-spacing:-.01em}
+.shead p{color:var(--ink2);margin-top:10px;font-size:.95rem;max-width:60ch}
+.about{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:center}
+.about .shot{border-radius:calc(var(--r) * .4);overflow:hidden;border:1px solid var(--line)}
+.about .shot img,.about .shot .ph{height:380px}
+.ticks{display:grid;gap:16px;margin-top:24px}
+.tick-row{display:flex;gap:12px;align-items:flex-start}
+.tick-row .k{width:26px;height:26px;flex:none;border-radius:4px;background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:4px}
+.tick-row b{display:block;font-size:.95rem}
+.tick-row p{font-size:.86rem;color:var(--mute);line-height:1.8}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .5);padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.pcard.hot{border-color:var(--a);box-shadow:0 30px 70px -50px var(--a);background:color-mix(in srgb,var(--a) 7%,var(--card))}
+.ptag{position:absolute;top:-11px;inset-inline-start:26px;background:var(--a);color:#0B0B0B;font-size:.64rem;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:3px}
+.pname{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.pnum{font-size:2.5rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px;display:flex;align-items:baseline;gap:8px}
+.pnum small{font-size:.74rem;color:var(--mute);font-weight:700;letter-spacing:.04em}
+.pcard ul{list-style:none;margin:18px 0 26px;display:grid;gap:9px}
+.pcard li{font-size:.86rem;color:var(--ink2);padding-inline-start:20px;position:relative}
+.pcard li:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:9px;height:2px;background:var(--a)}
+.pcard .btn{margin-top:auto;width:100%}
+.srows{display:grid;gap:0;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.srow .sn{font-size:.8rem;font-weight:800;color:var(--a);letter-spacing:.1em}
+.srow b{display:block;font-size:1.02rem;margin-bottom:5px}
+.srow p{font-size:.85rem;color:var(--mute);line-height:1.85;max-width:70ch}
+.srow .svc-act{margin-top:12px}
+.f4grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.f4{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .45);padding:26px 22px}
+.f4ic{width:40px;height:40px;border-radius:6px;background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a);display:grid;place-items:center;margin-bottom:16px}
+.f4ic svg{width:20px;height:20px}
+.f4 b{display:block;font-size:.95rem;margin-bottom:6px}
+.f4 small{font-size:.82rem;color:var(--mute);line-height:1.8;display:block}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .45);overflow:hidden}
+.tph{height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 26%,var(--soft)),var(--soft));color:var(--a);font-size:2.4rem;font-weight:800}
+.tph em{font-style:normal;font-size:.66rem;font-weight:700;color:var(--mute);letter-spacing:.06em}
+.tb{padding:18px 20px 22px}
+.tb b{display:block;font-size:1rem}
+.tb small{display:block;color:var(--mute);font-size:.78rem;letter-spacing:.08em;margin-bottom:10px}
+.tb a{font-size:.8rem;font-weight:700;color:var(--a);border-bottom:1px solid color-mix(in srgb,var(--a) 40%,transparent);padding-bottom:2px}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gtile{margin:0}
+.gph{height:180px;border-radius:calc(var(--r) * .35);background:linear-gradient(150deg,var(--soft),color-mix(in srgb,var(--a) 12%,var(--soft)));display:grid;place-items:center;border:1px solid var(--line)}
+.gph span{font-size:1.5rem;font-weight:800;color:color-mix(in srgb,var(--a) 60%,var(--mute))}
+.gtile figcaption{font-size:.76rem;color:var(--mute);margin-top:9px;font-weight:700}
+.band{background:var(--a);color:#0B0B0B;border-radius:calc(var(--r) * .5);padding:52px 44px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.band h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.01em}
+.band p{font-size:.92rem;opacity:.82;margin-top:8px;max-width:52ch}
+.band .btn{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .45);padding:30px}
+.vc .stars{color:var(--a);font-size:.8rem;letter-spacing:.16em;margin-bottom:14px}
+.vc blockquote{font-size:1rem;line-height:1.95;color:var(--ink)}
+.vc .who{display:flex;align-items:center;gap:10px;margin-top:20px}
+.vc .who span{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.vc .who b{display:block;font-size:.84rem}
+.vc .who small{color:var(--mute);font-size:.72rem}
+.faq details{background:var(--card)}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.cinfo{display:grid;gap:14px;margin-top:22px}
+.cinfo div{border:1px solid var(--line);border-radius:calc(var(--r) * .35);padding:14px 16px;background:var(--card)}
+.cinfo b{display:block;font-size:.7rem;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.cinfo span{font-size:.9rem;font-weight:700}
+.form{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .5);padding:30px}
+.form h3{font-size:1.1rem;margin-bottom:6px}
+.form p.hint{font-size:.78rem;color:var(--mute);margin-bottom:18px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:.72rem;font-weight:700;color:var(--mute);margin-bottom:6px;letter-spacing:.06em}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:calc(var(--r) * .3);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.88rem}
+.field textarea{min-height:84px;resize:vertical}
+.form .btn{width:100%;margin-top:6px}
+footer{background:var(--foot);color:var(--footText);padding:52px 0 26px;margin-top:0}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer b{color:#fff;font-size:1rem}
+footer p{font-size:.84rem;line-height:2;margin-top:8px}
+footer .copy{text-align:center;font-size:.74rem;padding-top:20px;opacity:.7}
+@media(max-width:980px){
+ .nlinks{display:none}
+ .hg,.about,.contact{grid-template-columns:1fr;gap:30px}
+ .strip .in{grid-template-columns:1fr 1fr}
+ .strip .s:nth-child(3){border-inline-start:0}
+ .plans,.f4grid,.tgrid{grid-template-columns:1fr 1fr}
+ .ggrid{grid-template-columns:1fr 1fr}
+ .voices{grid-template-columns:1fr}
+ footer .top{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ section{padding:52px 0}
+ .plans,.f4grid,.tgrid{grid-template-columns:1fr}
+ .band{padding:34px 24px}
+ .hero{padding-top:38px}
+ .hero h1{font-size:2.3rem}
+ .hbadge{inset-inline-start:8px;bottom:8px;font-size:.72rem;padding:9px 13px}
+ .ph .tag{display:none}
+ .form,.vc,.pcard{padding:22px}
+}
+</style></head><body>
+<header class="nav"><div class="wrap in">
+  <a class="brand" href="#top"><span class="mk">م</span><span><b>مركز نور</b><small>FITNESS HOUSE</small></span></a>
+  <nav class="nlinks"><a href="#about">عن الجيم</a><a href="#plans">الاشتراكات</a><a href="#team">المدربون</a><a href="#contact">تواصل معنا</a></nav>
+  <a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%86%D9%88%D8%B1">ابدأ رحلتك</a>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+  <div class="hg">
+    <div>
+      <div class="eyebrow">YOUR FITNESS. YOUR POWER.</div>
+      <h1>شغل بيتعمل مرة واحدة، صح<br><em>المحلة الكبرى</em></h1>
+      <p>فريق متخصص، سعر واضح من الأول، وضمان على الشغل. اطلب معاينة أو عرض سعر في دقيقة على الواتساب.</p>
+      <div class="hbtns"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%86%D9%88%D8%B1">اطلب عرض سعر</a><a class="btn btn-o" href="#plans">شوف خدماتنا</a></div>
+    </div>
+    <div class="hero-media"><div class="shot"><div class="ph"><span>م</span><b>مركز نور</b><small>المحلة الكبرى</small><em class="tag">صورة النشاط</em></div></div><span class="hbadge">أول حصة على حسابنا</span></div>
+  </div>
+</div>
+<div class="strip"><div class="wrap in"><div class="stat"><b>٤٧</b><small>عميل هذا الشهر</small></div><div class="stat"><b>٩٢٪</b><small>رجعوا تاني</small></div><div class="stat"><b>٦</b><small>سنين خبرة</small></div><div class="stat"><b>٢٤س</b><small>رد على الواتساب</small></div></div></div>
+</section>
+<section id="about"><div class="wrap">
+  <div class="about">
+    <div class="shot"><div class="ph"><span>م</span><b>مركز نور</b><small>المحلة الكبرى</small><em class="tag">صورة النشاط</em></div></div>
+    <div>
+      <div class="shead" style="margin-bottom:20px"><div class="eb">THE HOUSE</div><h2>مركز نور في المحلة الكبرى</h2><p>ابعتلنا تفاصيل الخدمة على الواتساب، وهنرد عليك بعرض سعر في نفس اليوم.</p></div>
+      <div class="ticks"><div class="tick-row"><span class="k">✓</span><div><b>سعر واضح من الأول</b><p>عرض سعر مكتوب قبل بدء الشغل، بدون إضافات بعد كده.</p></div></div><div class="tick-row"><span class="k">✓</span><div><b>مواعيد بتلتزم</b><p>بنحدد ميعاد ونلتزم بيه، وبنبلغك لو حصل أي تغيير.</p></div></div><div class="tick-row"><span class="k">✓</span><div><b>ضمان على الشغل</b><p>ضمان مكتوب، وخدمة ما بعد التنفيذ.</p></div></div></div>
+      <div style="margin-top:26px"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83">اعرف تفاصيل الاشتراك</a></div>
+    </div>
+  </div>
+</div></section>
+<section id="plans" style="background:var(--soft)"><div class="wrap">
+  <div class="shead"><div class="eb">MEMBERSHIP</div><h2>خدماتنا</h2><p>معاينة وتقييم · تنفيذ بفريق متخصص · ضمان وصيانة</p></div>
+  <div class="plans"><article class="pcard"><b class="pname">الباقة الأساسية</b><div class="pnum">٥٠٠<small>جنيه / شهر</small></div><ul><li>الخدمة الأساسية</li><li>متابعة على الواتساب</li><li>مواعيد مرنة</li></ul><a class="btn btn-o" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9">اشترك الآن</a></article><article class="pcard hot"><span class="ptag">الأكثر طلباً</span><b class="pname">الباقة الكاملة</b><div class="pnum">٩٠٠<small>جنيه / شهر</small></div><ul><li>كل الخدمات</li><li>أولوية في المواعيد</li><li>تقرير شهري</li><li>دعم مباشر</li></ul><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9">اشترك الآن</a></article><article class="pcard"><b class="pname">باقة العائلة</b><div class="pnum">١٤٠٠<small>جنيه / شهر</small></div><ul><li>حتى ٣ أفراد</li><li>كل المزايا</li><li>متابعة أسبوعية</li></ul><a class="btn btn-o" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D8%A9">اشترك الآن</a></article></div>
+</div></section>
+<section><div class="wrap">
+  <div class="shead"><div class="eb">SERVICES</div><h2>خدماتنا</h2><p>كل خدمة ليها تفاصيلها — دوس «عرض الخدمة» تشوف الشرح، أو «اطلب» تكلمنا على واتساب.</p></div>
+  <div class="srows"><div class="srow"><div class="sn">01</div><div><b>معاينة وتقييم</b><p>بنزور المكان أو نراجع التفاصيل، وبنطلعلك عرض سعر مكتوب.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="0">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%88%D8%AA%D9%82%D9%8A%D9%8A%D9%85">اطلب</a></div></div></div><div class="srow"><div class="sn">02</div><div><b>تنفيذ بفريق متخصص</b><p>فريق ثابت، مواعيد متفق عليها، ونضافة بعد الشغل.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="1">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%A8%D9%81%D8%B1%D9%8A%D9%82%20%D9%85%D8%AA%D8%AE%D8%B5%D8%B5">اطلب</a></div></div></div><div class="srow"><div class="sn">03</div><div><b>ضمان وصيانة</b><p>ضمان على الشغل، وصيانة سريعة لو حصل أي مشكلة.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="2">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B6%D9%85%D8%A7%D9%86%20%D9%88%D8%B5%D9%8A%D8%A7%D9%86%D8%A9">اطلب</a></div></div></div></div>
+</div></section>
+<section style="background:var(--soft)"><div class="wrap">
+  <div class="shead"><div class="eb">BUILT FOR YOU</div><h2>ليه بتختارنا</h2></div>
+  <div class="f4grid"><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a4 4 0 0 0-3.4 6.1L4 17.7 6.3 20l7.6-7.6A4 4 0 1 0 15 4Z"/></svg></div><b>سعر واضح من الأول</b><small>عرض سعر مكتوب قبل بدء الشغل، بدون إضافات بعد كده.</small></div><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6l7-3Z"/></svg></div><b>مواعيد بتلتزم</b><small>بنحدد ميعاد ونلتزم بيه، وبنبلغك لو حصل أي تغيير.</small></div><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></svg></div><b>ضمان على الشغل</b><small>ضمان مكتوب، وخدمة ما بعد التنفيذ.</small></div><div class="f4"><div class="f4ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a4 4 0 0 0-3.4 6.1L4 17.7 6.3 20l7.6-7.6A4 4 0 1 0 15 4Z"/></svg></div><b>رد سريع على الواتساب</b><small>بنرد على استفسارك في نفس يوم التواصل.</small></div></div>
+</div></section>
+<section id="team" style="background:var(--soft)"><div class="wrap">
+  <div class="shead"><div class="eb">THE PEOPLE</div><h2>الفريق اللي هيمشي معاك</h2><p>أسماء توضيحية — تُستبدل بفريق النشاط الفعلي.</p></div>
+  <div class="tgrid"><article class="tcard"><div class="tph"><span>أ</span><em>صورة توضيحية</em></div><div class="tb"><b>أحمد سامي</b><small>المؤسس والمسؤول</small><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%B3%D8%A7%D9%85%D9%8A">كلم الفريق</a></div></article><article class="tcard"><div class="tph"><span>م</span><em>صورة توضيحية</em></div><div class="tb"><b>منة الله حسن</b><small>استشاري أول</small><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%20%D9%85%D9%86%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%AD%D8%B3%D9%86">كلم الفريق</a></div></article><article class="tcard"><div class="tph"><span>ك</span><em>صورة توضيحية</em></div><div class="tb"><b>كريم فؤاد</b><small>مسؤول المتابعة</small><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%20%D9%83%D8%B1%D9%8A%D9%85%20%D9%81%D8%A4%D8%A7%D8%AF">كلم الفريق</a></div></article></div>
+</div></section>
+<section id="gallery"><div class="wrap">
+  <div class="shead"><div class="eb">INSIDE THE HOUSE</div><h2>من جوه المكان</h2></div>
+  <div class="ggrid"><figure class="gtile"><div class="gph"><span>01</span></div><figcaption>داخل المكان</figcaption></figure><figure class="gtile"><div class="gph"><span>02</span></div><figcaption>التجهيزات</figcaption></figure><figure class="gtile"><div class="gph"><span>03</span></div><figcaption>فريق العمل</figcaption></figure><figure class="gtile"><div class="gph"><span>04</span></div><figcaption>تفاصيل من الشغل</figcaption></figure></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="band"><div><h2>جاهز تبدأ رحلتك؟</h2><p>ابعتلنا تفاصيل الخدمة على الواتساب، وهنرد عليك بعرض سعر في نفس اليوم.</p></div><a class="btn" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%86%D9%88%D8%B1">اطلب عرض سعر</a></div></div></section>
+<section style="background:var(--soft)"><div class="wrap">
+  <div class="shead"><div class="eb">MEMBER VOICES</div><h2>كلام الأعضاء</h2></div>
+  <div class="voices"><figure class="rev"><div class="q">★★★★★</div><blockquote>عرض السعر كان واضح من الأول، والشغل خلص في الميعاد بالظبط.</blockquote><figcaption><span class="av">ه</span><div><b>هدى ك.</b><small>عميلة</small></div></figcaption></figure><figure class="rev"><div class="q">★★★★★</div><blockquote>اتأخروا يوم واحد وبلغوني قبلها. الشغل نفسه ممتاز.</blockquote><figcaption><span class="av">ك</span><div><b>كريم ش.</b><small>عميل</small></div></figcaption></figure></div>
+</div></section>
+<section id="faq"><div class="wrap">
+  <div class="shead"><div class="eb">GOOD TO KNOW</div><h2>أسئلة بتتكرر</h2></div>
+  <div class="faq"><details><summary>بتشتغلوا فين؟</summary><p>بنشتغل في المحلة الكبرى والمناطق اللي حواليها.</p></details><details><summary>الدفع إزاي؟</summary><p>دفعة مقدمة بسيطة والباقي بعد التسليم.</p></details><details><summary>فيه ضمان؟</summary><p>أيوه، ضمان مكتوب على الشغل.</p></details></div>
+</div></section>
+<section id="contact" style="background:var(--soft)"><div class="wrap">
+  <div class="contact">
+    <div>
+      <div class="shead" style="margin-bottom:16px"><div class="eb">FIND YOUR HOUSE</div><h2>تعالى شوف المكان</h2></div>
+      <div class="cinfo">
+        <div><b>العنوان</b><span>المحلة الكبرى — شارع البحر، المحلة الكبرى</span></div>
+        <div><b>واتساب</b><span dir="ltr">010 0000 0000</span></div>
+        <div><b>المواعيد</b><span>يومياً من ١٠ ص لـ ١١ م</span></div>
+      </div>
+    </div>
+    <form class="form" id="gf">
+      <h3>احجز حصتك التجريبية</h3>
+      <p class="hint">النموذج بيجهز رسالة واتساب للجيم — مش بيسجل حجز لوحده.</p>
+      <div class="field"><label>الاسم</label><input name="n" placeholder="اسمك" required></div>
+      <div class="field"><label>الخدمة المطلوبة</label><select name="s"><option>معاينة وتقييم</option><option>تنفيذ بفريق متخصص</option><option>ضمان وصيانة</option></select></div>
+      <div class="field"><label>رسالة</label><textarea name="m" placeholder="الوقت اللي يناسبك"></textarea></div>
+      <button class="btn btn-p" type="submit">ابعت على واتساب</button>
+    </form>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <div class="top">
+    <div><b>مركز نور</b><p>فريق متخصص، سعر واضح من الأول، وضمان على الشغل. اطلب معاينة أو عرض سعر في دقيقة على الواتساب.</p></div>
+    <div><b>روابط</b><p><a href="#about">عن الجيم</a><br><a href="#plans">الاشتراكات</a><br><a href="#team">المدربون</a></p></div>
+    <div><b>تواصل</b><p><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85">واتساب</a><br>المحلة الكبرى — شارع البحر، المحلة الكبرى</p></div>
+  </div>
+  <div class="copy">© 2026 مركز نور — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div>
+</div></footer>
+<div class="sticky"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%86%D9%88%D8%B1">اطلب عرض سعر</a></div>
+<script>
+document.getElementById('gf').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;
+  var msg='السلام عليكم، أنا '+f.n.value+' — عايز أحجز: '+f.s.value+(f.m.value?' — '+f.m.value:'');
+  window.open('https://wa.me/201000000000?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+<div id="svcDlg" class="svc-dlg" aria-hidden="true"><div class="svc-box" role="dialog" aria-modal="true"><button type="button" class="svc-x" aria-label="إغلاق">×</button><div class="svc-eb">تفاصيل الخدمة</div><h3 id="svcT"></h3><p id="svcX"></p><a id="svcWa" class="btn btn-p" href="#">اطلب على واتساب</a></div></div>
+<script>
+window.__SVC=[{"t":"معاينة وتقييم","x":"بنزور المكان أو نراجع التفاصيل، وبنطلعلك عرض سعر مكتوب."},{"t":"تنفيذ بفريق متخصص","x":"فريق ثابت، مواعيد متفق عليها، ونضافة بعد الشغل."},{"t":"ضمان وصيانة","x":"ضمان على الشغل، وصيانة سريعة لو حصل أي مشكلة."}];
+window.__WA="201000000000";
+(function(){
+  var d=document.getElementById('svcDlg'), t=document.getElementById('svcT'), x=document.getElementById('svcX'), w=document.getElementById('svcWa');
+  function close(){ d.classList.remove('on'); d.setAttribute('aria-hidden','true'); }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-svc]');
+    if(b){ var s=window.__SVC[+b.dataset.svc]||{}; t.textContent=s.t||''; x.textContent=s.x||'';
+      w.href='https://wa.me/'+window.__WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب '+(s.t||''));
+      d.classList.add('on'); d.setAttribute('aria-hidden','false'); return; }
+    if(e.target.closest('.svc-x') || e.target===d){ close(); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<style>.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.svc-dlg.on{display:flex}
+.svc-box{background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;max-width:460px;width:100%;padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.svc-box .svc-eb{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--a,#0F6B5C);margin-bottom:8px}
+.svc-box h3{font-size:1.2rem;margin-bottom:8px}
+.svc-box p{font-size:.92rem;color:var(--ink2,#555);line-height:1.9;margin-bottom:18px}
+.svc-box .btn{width:100%}
+.svc-x{position:absolute;top:12px;inset-inline-start:14px;border:0;background:transparent;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--mute,#888)}
+.svc-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-sm{padding:9px 14px;font-size:.82rem;border-radius:calc(var(--r,14px) * .5)}</style>
+</body></html>
