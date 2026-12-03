@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جيم أطلس | المحلة الكبرى</title>
+<meta name="description" content="أجهزة جديدة، كوتش معاك في التمرين، وبرنامج شهر كامل على مقاسك. أول حصة تجريبية مجانية.">
+<meta name="theme-color" content="#0F6B5C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#0F6B5C;--a2:#0A4A40;--gold:#E0A32E;--bg:#FBFCFC;--card:#FFFFFF;--soft:#F1F6F5;--line:#E3ECEA;--ink:#16202B;--ink2:#4B5A68;--mute:#7C8A97;--foot:#12212B;--footText:#9DB0BD;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.25;font-weight:800}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:calc(var(--r) * .6);font-weight:700;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-p{background:var(--a);color:#fff}
+.btn-o{background:var(--card);border-color:var(--line);color:var(--a)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .7);padding:15px 18px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:.93rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-weight:700;font-size:1.2rem;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq details p{font-size:.87rem;color:var(--mute);line-height:1.9;padding-top:8px}
+.sticky{display:none}
+@media(max-width:600px){
+  .sticky{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:60;background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--line);padding:10px 14px;gap:10px;backdrop-filter:blur(8px)}
+  .sticky .btn{flex:1}
+  body{padding-bottom:72px}
+}
+.top{background:var(--a);color:#fff;text-align:center;font-size:.78rem;font-weight:700;padding:8px 14px}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo i{width:40px;height:40px;border-radius:calc(var(--r)*.6);background:var(--a);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.logo small{display:block;font-size:.66rem;color:var(--mute);font-weight:600}
+.nav .sp{flex:1}
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:.8rem;font-weight:700;color:var(--a);margin-bottom:16px}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--a)}
+h1{font-size:clamp(1.85rem,3.6vw,2.75rem);letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:1.02rem;max-width:470px;margin:15px 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.shot img{border-radius:var(--r);width:100%;aspect-ratio:4/3.6;object-fit:cover}
+.ph{position:relative;overflow:hidden;aspect-ratio:4/3.4;border-radius:var(--r);background:linear-gradient(155deg,var(--a),var(--a2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.ph:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 18% 10%,rgba(255,255,255,.22),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 9px,transparent 9px 18px)}
+.ph span{position:relative;z-index:1;width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.9rem;font-weight:800;background:rgba(255,255,255,.1)}
+.ph b,.ph small{position:relative;z-index:1}
+.ph .tag{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;font-style:normal;font-size:.64rem;background:rgba(0,0,0,.34);color:#fff;padding:3px 10px;border-radius:999px}
+section{padding:60px 0}
+.head{text-align:center;max-width:600px;margin:0 auto 34px}
+.head .eb{color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.06em;margin-bottom:6px}
+h2{font-size:clamp(1.4rem,2.6vw,1.95rem)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card .ic{width:44px;height:44px;border-radius:calc(var(--r)*.55);background:var(--soft);color:var(--a);display:grid;place-items:center;margin-bottom:13px}
+.card .ic svg{width:21px;height:21px}
+.card h3{font-size:1.02rem;margin-bottom:6px}
+.card p{font-size:.86rem;color:var(--mute)}
+.whys{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;gap:12px}
+.why .tick{width:27px;height:27px;border-radius:50%;background:var(--soft);color:var(--a);display:grid;place-items:center;font-weight:800;flex:none;font-size:.8rem}
+.why b{font-size:.95rem;display:block;margin-bottom:3px}
+.why p{font-size:.83rem;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step .n{width:29px;height:29px;border-radius:calc(var(--r)*.5);background:var(--a);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;margin-bottom:10px}
+.step h3{font-size:.93rem;margin-bottom:4px}.step p{font-size:.82rem;color:var(--mute)}
+.revs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.rev .q{color:var(--gold);letter-spacing:2px;font-size:.85rem;margin-bottom:8px}
+.rev blockquote{font-size:.9rem;color:var(--ink2);line-height:1.9}
+.rev figcaption{display:flex;align-items:center;gap:10px;margin-top:13px}
+.rev .av{width:35px;height:35px;border-radius:50%;background:var(--soft);color:var(--a);display:grid;place-items:center;font-weight:800;font-size:.82rem;flex:none}
+.rev b{font-size:.85rem;display:block}.rev small{color:var(--mute);font-size:.74rem}
+.band{background:linear-gradient(150deg,var(--a),var(--a2));border-radius:calc(var(--r)*1.3);padding:42px;text-align:center;color:#fff}
+.band h2{color:inherit;margin-bottom:10px}.band p{opacity:.86;max-width:520px;margin:0 auto 20px;font-size:.94rem}
+.band .btn{background:#fff;color:#0F6B5C;padding:14px 30px}
+.faq{max-width:760px;margin:0 auto}
+footer{background:var(--foot);color:var(--footText);padding:42px 0 20px;margin-top:60px}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+footer b{color:#fff;display:block;margin-bottom:5px}
+footer p,footer a{font-size:.85rem;line-height:2}
+.copy{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.76rem;width:100%}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:26px}.grid3,.whys{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.revs{grid-template-columns:1fr}.band{padding:30px 20px}footer .wrap{flex-direction:column}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.hero{padding:30px 0 40px}section{padding:42px 0}h1{font-size:1.6rem}}
+</style></head><body>
+<div class="top">خصم ٢٠٪ على أول ٥٠ مشترك</div>
+<header><div class="wrap nav"><a href="#top" class="logo"><i>ج</i><span>جيم أطلس<small>المحلة الكبرى</small></span></a><span class="sp"></span><a class="btn btn-p" style="padding:10px 18px;font-size:.85rem" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%8A%D9%85%20%D8%A3%D8%B7%D9%84%D8%B3">احجز حصة تجريبية</a></div></header>
+<div class="hero" id="top"><div class="wrap"><div>
+  <span class="kick"><i></i>جيم في المحلة الكبرى</span>
+  <h1>جيم أطلس — ابدأ من بكرة، مش من يوم الاتنين</h1><p class="sub">أجهزة جديدة، كوتش معاك في التمرين، وبرنامج شهر كامل على مقاسك. أول حصة تجريبية مجانية.</p>
+  <div class="cta"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%AC%D9%8A%D9%85%20%D8%A3%D8%B7%D9%84%D8%B3">احجز حصة تجريبية</a><a class="btn btn-o" href="#services">شوف البرامج</a></div>
+</div><div class="shot"><div class="ph"><span>ج</span><b>جيم أطلس</b><small>المحلة الكبرى</small><em class="tag">صورة النشاط</em></div></div></div></div>
+<section id="services"><div class="wrap"><div class="head"><div class="eb">الخدمات</div><h2>البرامج والاشتراكات</h2></div><div class="grid3"><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></div><h3>تمرين فردي مع كوتش</h3><p>برنامج مخصص لهدفك، ومتابعة أسبوعية للوزن والقياسات.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.6 6.9 19.2 8 13.7 4 9.8l5.6-.7L12 4Z"/></svg></div><h3>حصص جماعية</h3><p>حصص ساعة كاملة: حديد، كارديو، وتمارين وظيفية في مجموعات صغيرة.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>تغذية ومتابعة</h3><p>خطة أكل بسيطة تناسب يومك، مع تعديل كل أسبوعين.</p></article></div></div></section>
+<section><div class="wrap"><div class="head"><div class="eb">ليه إحنا</div><h2>ليه الناس بتكمل معانا</h2></div><div class="whys"><div class="why"><span class="tick">✓</span><div><b>مفيش زحمة</b><p>الجيم بيتقفل على عدد محدود، فمفيش انتظار على الأجهزة.</p></div></div><div class="why"><span class="tick">✓</span><div><b>كوتش بيعرف اسمك</b><p>كل عضو معاه كوتش مسؤول، بيشوفه في كل تمرين.</p></div></div><div class="why"><span class="tick">✓</span><div><b>متابعة بالقياسات</b><p>قياسات ووزن كل أسبوعين، وتقرير بيوصلك على الواتساب.</p></div></div></div></div></section>
+<section><div class="wrap"><div class="head"><div class="eb">الخطوات</div><h2>أول أسبوع معاك</h2></div><div class="steps"><div class="step"><div class="n">01</div><h3>حصة تجريبية مجانية</h3><p>تعالى جرّب يوم كامل، من غير أي التزام.</p></div><div class="step"><div class="n">02</div><h3>قياسات وهدف</h3><p>بنقيس ونحدد هدف واقعي في ٤ أسابيع.</p></div><div class="step"><div class="n">03</div><h3>برنامج على مقاسك</h3><p>تمارين وأكل مناسبين ليومك ومستواك.</p></div><div class="step"><div class="n">04</div><h3>متابعة كل أسبوعين</h3><p>تقرير تقدم وتعديل البرنامج.</p></div></div></div></section>
+<section><div class="wrap"><div class="head"><div class="eb">آراء العملاء</div><h2>كلام من اللي جرّبوا</h2></div><div class="revs"><figure class="rev"><div class="q">★★★★★</div><blockquote>كنت بجدد الاشتراك كل سنة وبحضر شهرين. هنا الكوتش بيسأل عليّ لو غبت، وكملت ٤ شهور متواصلة.</blockquote><figcaption><span class="av">م</span><div><b>محمود ر.</b><small>عضو من ٤ شهور</small></div></figcaption></figure><figure class="rev"><div class="q">★★★★★</div><blockquote>الأجهزة نضيفة والزحمة مش موجودة، وده اللي خلاني التزم.</blockquote><figcaption><span class="av">م</span><div><b>منة ص.</b><small>عضو من ٧ شهور</small></div></figcaption></figure></div></div></section>
+<section><div class="wrap"><div class="band"><h2>احجز حصتك التجريبية</h2><p>ابعتلنا اسمك والوقت اللي يناسبك، وأول حصة على حسابنا.</p><a class="btn" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%AC%D9%8A%D9%85%20%D8%A3%D8%B7%D9%84%D8%B3">كلمنا على واتساب</a></div></div></section>
+<section><div class="wrap"><div class="head"><div class="eb">أسئلة متكررة</div><h2>أسئلة بتتكرر</h2></div><div class="faq"><details><summary>الحصة التجريبية بفلوس؟</summary><p>لأ، مجانية تماماً ومن غير أي التزام.</p></details><details><summary>فيه كوتش للسيدات؟</summary><p>أيوه، فيه كوتشات سيدات وفترات مخصصة للسيدات.</p></details><details><summary>الاشتراك بيبدأ إمتى؟</summary><p>من أول يوم تدخل فيه الجيم، مش من يوم الدفع.</p></details></div></div></section>
+<footer><div class="wrap"><div><b>جيم أطلس</b><p>المحلة الكبرى — شارع البحر، المحلة الكبرى<br>المواعيد: يومياً من ١٠ ص لـ ١١ م<br>واتساب: 010 0000 0000</p></div><div><b>تواصل</b><p><a href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85">واتساب</a></p></div><div class="copy">© 2026 جيم أطلس — صفحة تجريبية للعرض، الأسماء والأسعار توضيحية.</div></div></footer>
+<div class="sticky"><a class="btn btn-p" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D8%AC%D9%8A%D9%85%20%D8%A3%D8%B7%D9%84%D8%B3">احجز حصة تجريبية</a></div>
+</body></html>
