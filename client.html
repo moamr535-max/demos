@@ -166,6 +166,9 @@ const WORKER_BASE = 'https://client-editor.moamr535.workers.dev';
 /* the edit page sits at /demos/client.html on GitHub Pages and at /client.html on
    the Cloudflare Pages host, so the live page is under the same prefix either way */
 const PAGE_BASE = location.pathname.indexOf('/demos/') === 0 ? '/demos' : '';
+/* the renderer lives in the generator repo, which is a different host from this page
+   once the edit screen is served from Cloudflare; GitHub Pages sends CORS * for it */
+const ENGINE = 'https://moamr535-max.github.io/generator/engine.js';
 const CONTACT_WA = '201014525191';           /* the user's WhatsApp, for "need something else" */
 const CONTACT_MSG = 'السلام عليكم، عندي استفسار عن صفحتي';
 
@@ -191,7 +194,7 @@ function markDirty() {
 /* ---------- preview: same renderer the published page uses ---------- */
 async function loadRenderer() {
   if (renderSite) return renderSite;
-  const m = await import('/generator/engine.js');
+  const m = await import(ENGINE);
   renderSite = m.renderSite;
   return renderSite;
 }
@@ -260,7 +263,7 @@ async function fillForm(rec) {
     /* a page built on the profile defaults has no services of its own yet: show
        him those defaults so he can edit them instead of starting from nothing */
     try {
-      const m = await import('/generator/engine.js');
+      const m = await import(ENGINE);
       const p = (m.PROFILES || {})[rec.data.type] || (m.PROFILES || {}).service;
       svcs = ((p && p.services) || []).map(x => ({ t: x[0], x: x[1], price: '' }));
     } catch (e) {}
