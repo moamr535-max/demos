@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "saved": "2026-12-03T18:09:08.729Z",
+  "slug": "qa-stats",
+  "name": "جيم الاختبار",
+  "theme": "refgym",
+  "themeLabel": "جيم داكن (IRON HOUSE)",
+  "data": {
+    "name": "جيم الاختبار",
+    "type": "gym",
+    "city": "طنطا",
+    "phone": "201000000000",
+    "phoneText": "010 0000 0000",
+    "address": "شارع الجيش، طنطا",
+    "hours": "يومياً من ٩ ص لـ ١٠ م",
+    "theme": "refgym",
+    "slug": "qa-stats",
+    "services": [
+      {
+        "t": "تدريب شخصي",
+        "x": "برنامج ومتابعة أسبوعية.",
+        "price": "٦٠٠ جنيه / شهر"
+      }
+    ],
+    "photo": "",
+    "demo": false,
+    "sections": {
+      "services": true,
+      "why": true,
+      "steps": true,
+      "reviews": true,
+      "band": true,
+      "faq": true
+    }
+  }
+}
