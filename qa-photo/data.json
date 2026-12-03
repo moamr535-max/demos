@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "saved": "2026-12-03T08:15:18.933Z",
+  "slug": "qa-photo",
+  "name": "اختبار الصورة",
+  "theme": "split",
+  "themeLabel": "كلاسيك (كروت)",
+  "data": {
+    "name": "اختبار الصورة",
+    "type": "clinic",
+    "city": "طنطا",
+    "phone": "201012345678",
+    "phoneText": "201012345678",
+    "address": "",
+    "hours": "",
+    "slug": "qa-photo",
+    "theme": "split",
+    "color": "",
+    "font": "cairo",
+    "radius": "soft",
+    "h1": "",
+    "sub": "",
+    "cta": "",
+    "badge": "",
+    "photo": "",
+    "services": null,
+    "sections": {
+      "services": true,
+      "why": true,
+      "steps": true,
+      "reviews": true,
+      "band": true,
+      "faq": true
+    }
+  },
+  "photoDropped": true
+}
