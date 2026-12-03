@@ -163,6 +163,9 @@ input:focus,textarea:focus{outline:2px solid var(--a-soft);border-color:var(--a)
 <script type="module">
 /* one line to repoint everything at a custom domain later */
 const WORKER_BASE = 'https://client-editor.moamr535.workers.dev';
+/* the edit page sits at /demos/client.html on GitHub Pages and at /client.html on
+   the Cloudflare Pages host, so the live page is under the same prefix either way */
+const PAGE_BASE = location.pathname.indexOf('/demos/') === 0 ? '/demos' : '';
 const CONTACT_WA = '201014525191';           /* the user's WhatsApp, for "need something else" */
 const CONTACT_MSG = 'السلام عليكم، عندي استفسار عن صفحتي';
 
@@ -290,7 +293,7 @@ async function api(path, body) {
   await fillForm(record);
   $('boot').hidden = true; $('app').hidden = false; $('savebar').hidden = false;
   $('save').disabled = true;
-  $('openLive').onclick = () => window.open(`/demos/${record.slug}/`, '_blank');
+  $('openLive').onclick = () => window.open(`${PAGE_BASE}/${record.slug}/`, '_blank');
   preview();
 })();
 
