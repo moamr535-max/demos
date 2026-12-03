@@ -245,14 +245,24 @@ function paintPhoto() {
   const pv = $('pv');
   pv.innerHTML = photo ? `<img src="${esc(photo)}" alt="">` : '<span>📷</span>';
 }
-function fillForm(rec) {
+async function fillForm(rec) {
   $('name').value = rec.data.name || '';
   $('phone').value = rec.data.phone || '';
   $('phoneText').value = rec.data.phoneText || '';
   $('hours').value = rec.data.hours || '';
   photo = rec.data.photo || ''; photoDirty = false; paintPhoto();
   const box = $('svcs'); box.innerHTML = '';
-  (rec.data.services || []).slice(0, 6).forEach(s => box.appendChild(svcRow(s)));
+  let svcs = (rec.data.services || []).slice(0, 6);
+  if (!svcs.length) {
+    /* a page built on the profile defaults has no services of its own yet: show
+       him those defaults so he can edit them instead of starting from nothing */
+    try {
+      const m = await import('/generator/engine.js');
+      const p = (m.PROFILES || {})[rec.data.type] || (m.PROFILES || {}).service;
+      svcs = ((p && p.services) || []).map(x => ({ t: x[0], x: x[1], price: '' }));
+    } catch (e) {}
+  }
+  svcs.forEach(s => box.appendChild(svcRow(s)));
   renumber();
   $('topName').textContent = rec.data.name || 'تعديل بيانات الصفحة';
   document.title = 'تعديل ' + (rec.data.name || 'الصفحة');
@@ -277,7 +287,7 @@ async function api(path, body) {
   if (r.status === 403 || r.status === 404) return dead();
   if (r.status !== 200 || !r.body.record) return dead('مش قادرين نوصل للسيرفر دلوقتي. جرّب تحدّث الصفحة بعد شوية.');
   record = r.body.record;
-  fillForm(record);
+  await fillForm(record);
   $('boot').hidden = true; $('app').hidden = false; $('savebar').hidden = false;
   $('save').disabled = true;
   $('openLive').onclick = () => window.open(`/demos/${record.slug}/`, '_blank');
