@@ -321,6 +321,7 @@ async function api(path, body) {
 }
 
 /* ---------- boot ---------- */
+let gisReady = false;
 function showGate(msg) {
   $('boot').hidden = true; $('dead').hidden = true; $('app').hidden = true;
   $('savebar').hidden = true; $('gate').hidden = false;
@@ -332,8 +333,15 @@ function showGate(msg) {
   }
   const g = window.google && window.google.accounts && window.google.accounts.id;
   if (!g) return;                                  /* script still loading */
-  g.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onCredential, auto_select: true });
-  g.renderButton($('gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'ar' });
+  /* initialize once: a second initialize replaces the callback and the credential
+     posted back from the Google popup then never reaches onCredential */
+  if (!gisReady) {
+    g.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onCredential, auto_select: true });
+    gisReady = true;
+  }
+  if (!$('gbtn').firstChild) {
+    g.renderButton($('gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'ar' });
+  }
 }
 
 async function onCredential(res) {
