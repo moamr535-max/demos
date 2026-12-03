@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "saved": "2026-12-03T17:57:14.773Z",
+  "slug": "qa-client2",
+  "name": "جيم الاختبار",
+  "theme": "iron",
+  "themeLabel": "حديدي",
+  "data": {
+    "name": "جيم الاختبار",
+    "type": "service",
+    "city": "المنصورة",
+    "phone": "201000000000",
+    "phoneText": "010 0000 0000",
+    "address": "شارع البحر، المحلة الكبرى",
+    "hours": "يومياً من ١٠ ص لـ ١١ م",
+    "badge": "عرض الافتتاح — خصم ٢٠٪",
+    "theme": "iron",
+    "slug": "qa-client2",
+    "services": null,
+    "photo": ""
+  }
+}
