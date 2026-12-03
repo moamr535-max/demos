@@ -244,6 +244,10 @@ async function preview() {
     return;                                   /* preview is optional; saving is not */
   }
   const f = $('pvFrame');
+  /* the preview renders the page's own HTML, so relative asset paths (photo.jpg)
+     must resolve against the page's folder, not /edit */
+  const slugNow = (SLUG || rec.slug || '').trim();
+  if (slugNow) html = html.replace(/<head([^>]*)>/i, `<head$1><base href="${location.origin}/${slugNow}/">`);
   f.srcdoc = html;
 }
 
