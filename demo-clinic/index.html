@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة الأسنان | رعاية لابتسامتك</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#173B55;--teal:#58B7AE;--ice:#F3F8FA;--ink:#26343D;--muted:#7B8991;--champagne:#D9C6A5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font-family:Cairo,sans-serif;color:var(--ink);overflow-x:hidden}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.site-shell{width:100%;overflow:hidden}.content-width{width:min(100% - 48px,1240px);margin-inline:auto}.section-pad{padding-block:112px}.section-pad:nth-child(even){background:linear-gradient(180deg,#fff 0%,#f8fbfc 100%)}
+.canva-text{letter-spacing:-.012em}.body-copy{font-size:15px;line-height:2.05;max-width:66ch}.title{letter-spacing:-.045em}.hero .title{font-size:clamp(2.7rem,5vw,5rem);line-height:1.18;max-width:12ch}.hero .body-copy{font-size:17px;max-width:52ch}.hero .btn{min-height:54px;padding-inline:28px;border-radius:14px}.hero .btn-primary{box-shadow:0 14px 30px rgba(23,59,85,.18)}
+.site-shell .hero{padding:104px 0 118px;background:radial-gradient(circle at 75% 20%,rgba(88,183,174,.12),transparent 30%),linear-gradient(135deg,#fff 42%,#f3f8fa 100%)}
+.hero-image-wrap{padding:0 0 38px 38px}.hero-image-wrap:before{inset:28px 0 0 58px;border-color:rgba(217,198,165,.8);border-width:2px}.hero-photo{height:590px;border-radius:150px 24px 105px 24px;box-shadow:0 32px 72px rgba(23,59,85,.18)}
+.floating-note{bottom:8px;right:-22px;padding:17px 22px;border:1px solid #edf2f3;border-radius:16px}.service-card{border-color:#e4edef;border-radius:22px;box-shadow:0 14px 35px rgba(23,59,85,.06)}.service-card:hover{transform:translateY(-9px);box-shadow:0 24px 52px rgba(23,59,85,.14)}.service-photo{height:205px;filter:saturate(.92)}.service-card .p-6{padding:24px 25px 26px}.service-card h3{font-size:1.2rem!important}.service-card .body-copy{font-size:14px;line-height:1.9}.service-arrow{padding-top:6px;color:#277b75}.soft-section{background:linear-gradient(135deg,#f3f8fa 0%,#edf6f6 100%)}
+.btn{border-radius:14px}.btn-outline{box-shadow:0 5px 16px rgba(23,59,85,.05)}
+.section-pad > .content-width > h2,.section-pad > .content-width > .title{margin-bottom:2.5rem}
+.header-wrap{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(23,59,85,.07)}
+.nav-link{color:var(--navy);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;transition:color .2s}.nav-link:hover{color:#328d87}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;color:white;background:var(--navy);flex:none}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 24px;border-radius:12px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(23,59,85,.16)}.btn-primary{background:var(--navy);color:white}.btn-outline{border-color:#cbdde2;color:var(--navy);background:white}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#398f89;font-size:12px;font-weight:800;letter-spacing:.05em}.eyebrow:before{content:"";height:1px;width:25px;background:var(--teal)}
+.title{color:var(--navy);font-weight:800;line-height:1.35;letter-spacing:-.035em}.body-copy{line-height:2;color:#60737d}
+.hero{position:relative;background:linear-gradient(135deg,#fff 48%,#f3f8fa 100%);padding:72px 0 90px}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #d9e7e9;border-radius:50%;left:-160px;bottom:-100px;pointer-events:none}
+.hero-image-wrap{position:relative;padding:0 0 28px 30px}.hero-image-wrap:before{content:"";position:absolute;inset:35px 0 0 45px;border:1px solid var(--champagne);border-radius:130px 16px 85px 16px}
+.hero-photo{height:510px;border-radius:120px 18px 80px 18px;object-fit:cover;position:relative;box-shadow:0 28px 60px rgba(23,59,85,.13)}
+.floating-note{position:absolute;bottom:0;right:-15px;background:white;padding:15px 19px;border-radius:14px;box-shadow:0 18px 35px rgba(23,59,85,.13)}
+.stat + .stat{border-right:1px solid #dae6e9}.soft-section{background:var(--ice)}
+.photo-rounded{border-radius:95px 18px 80px 18px;object-fit:cover;box-shadow:0 25px 55px rgba(23,59,85,.1)}
+.service-card{display:grid;grid-template-columns:220px 1fr;align-items:stretch;background:white;border:1px solid #e9f0f1;border-radius:19px;overflow:hidden;box-shadow:0 10px 28px rgba(23,59,85,.045);transition:transform .3s,box-shadow .3s}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 20px 45px rgba(23,59,85,.12)}
+@media(min-width:768px){.services-carousel-wrap{max-width:100%;overflow:hidden}.services-carousel-wrap #services-track{display:flex;max-width:none;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:8px 3px 22px}.services-carousel-wrap #services-track::-webkit-scrollbar{display:none}.services-carousel-wrap .service-card{flex:0 0 calc((100% - 48px)/3)}}
+.service-photo{height:100%;min-height:190px;width:100%;object-fit:cover}.service-arrow{display:inline-flex;align-items:center;gap:7px;color:var(--navy);font-weight:800;text-decoration:none;border:0;background:none;cursor:pointer;padding:0}
+.feature-icon{width:51px;height:51px;border-radius:15px;background:#e6f3f1;color:#277b75;display:grid;place-items:center}
+.gallery-button{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in;overflow:hidden;border-radius:17px}
+.gallery-button img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gallery-button:hover img{transform:scale(1.05)}
+.gallery-button.is-expanded{position:fixed;z-index:220;inset:6%;width:88%;height:88%;margin:auto;box-shadow:0 0 0 100vmax rgba(10,30,43,.88);cursor:zoom-out}.gallery-button.is-expanded img{object-fit:contain;background:#132b39}
+.field{width:100%;border:1px solid #dce8eb;border-radius:11px;background:#fff;padding:12px 15px;color:var(--ink);outline:none}.field:focus{border-color:var(--teal);box-shadow:0 0 0 3px #58b7ae25}
+.field-label{display:block;margin-bottom:7px;font-weight:700;font-size:13px;color:var(--navy)}.booking-steps{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;border-bottom:1px solid #e5eff1;padding-bottom:18px}.booking-step{display:flex;align-items:center;gap:7px;color:#9aaab0;font-weight:800;font-size:13px}.booking-step.is-active{color:var(--teal)}.booking-step small{font-size:12px}.booking-legend{font-size:21px;font-weight:800;color:var(--navy);margin-bottom:22px}.booking-actions{display:flex;gap:10px;margin-top:24px}.booking-actions .btn{flex:1}.booking-panel>.btn{width:100%;margin-top:25px}.mobile-action-bar{display:none}.floating-whatsapp{position:fixed;left:22px;bottom:22px;z-index:120;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 25px #173b5540;border:0;cursor:pointer}.floating-whatsapp svg{width:25px;height:25px}
+.service-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:22px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}.service-modal.is-open{visibility:visible;opacity:1}.service-modal-backdrop{position:absolute;inset:0;background:rgba(10,30,43,.72);backdrop-filter:blur(7px)}.service-modal-panel{position:relative;z-index:1;width:min(100%,760px);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;box-shadow:0 28px 90px rgba(10,30,43,.3);transform:translateY(18px);transition:transform .3s}.service-modal.is-open .service-modal-panel{transform:translateY(0)}.service-modal-close{position:absolute;top:16px;left:16px;width:42px;height:42px;min-height:42px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--navy);box-shadow:0 6px 18px rgba(23,59,85,.16);z-index:2;display:grid;place-items:center;cursor:pointer}.service-modal-image{width:100%;height:245px;object-fit:cover}.service-modal-content{padding:27px 30px 30px}.service-modal-content h2{margin:10px 0 8px}.service-modal-points{display:grid;gap:12px;margin:20px 0 25px;padding:0;list-style:none;color:#526a75;line-height:1.8}.service-modal-points li{display:flex;align-items:flex-start;gap:9px}.service-modal-points svg{flex:none;margin-top:4px;color:var(--teal)}.service-modal-actions{display:flex;gap:10px}.service-modal-actions .btn{flex:1}.faq-item{border-bottom:1px solid #e2ebee}.faq-answer{line-height:1.9;color:#60737d;padding-bottom:19px}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:19px 0;font-weight:700;color:var(--navy)}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:"+";font-size:24px;line-height:1}.faq-item[open] summary:after{content:"−"}
+#map{height:360px;border-radius:18px;z-index:0}.footer-link{display:block;color:#cbdce5;text-decoration:none;margin:10px 0;font-size:13px}.footer-link:hover{color:white}
+.reveal{animation:rise .65s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none}
+@media(max-width:1023px){.desktop-nav{display:none}.section-pad{padding-block:82px}.site-shell .hero{padding:76px 0 88px}.hero-photo{height:470px}.hero .title{font-size:clamp(2.5rem,7vw,4rem)}}
+@media(max-width:640px){.content-width{width:min(100% - 32px,1200px)}.hero{padding:44px 0 60px}.hero-photo{height:310px;border-radius:75px 16px 55px 16px}.hero-image-wrap{padding-left:16px}.floating-note{right:0;padding:10px;font-size:11px}.section-pad{padding-block:60px}.stat + .stat{border:0}#map{height:290px}.gallery-button.is-expanded{inset:4%;width:92%;height:92%}}
+@media(max-width:640px){
+html{scroll-padding-top:72px}
+.content-width{width:calc(100% - 28px);max-width:none}
+.section-pad{padding-block:48px}
+.header-wrap nav.content-width{min-height:64px;padding-block:10px}
+.brand-mark{width:36px;height:36px;border-radius:11px}
+.header-wrap .btn{min-height:42px;padding:8px 14px;font-size:12px;border-radius:11px}
+#mobile-toggle{min-width:44px;min-height:44px;display:grid;place-items:center;padding:8px}
+#mobile-menu{padding-bottom:14px}
+#mobile-menu>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:12px}
+#mobile-menu .nav-link{display:flex;align-items:center;min-height:44px;padding:8px 11px;background:#f3f8fa;border-radius:10px;font-size:12px}
+#mobile-menu .nav-link:last-child{background:#173B55;color:#fff}
+.site-shell .hero{padding:42px 0 48px;background:linear-gradient(160deg,#fff 30%,#f3f8fa 100%)}
+.hero .content-width{display:flex;flex-direction:column;gap:24px}
+.hero .reveal:first-child{order:2;text-align:right}
+.hero-image-wrap{order:1;width:calc(100% - 8px);margin-inline:auto;padding:0 0 18px 12px}
+.hero-image-wrap:before{inset:16px 0 0 18px;border-radius:68px 14px 48px 14px}
+.hero-photo{height:264px;border-radius:68px 14px 48px 14px;box-shadow:0 18px 38px rgba(23,59,85,.15)}
+.floating-note{bottom:0;right:-4px;padding:9px 12px;border-radius:12px;font-size:11px}
+.hero .title{font-size:clamp(2.1rem,11vw,3rem);line-height:1.3;margin-top:14px;margin-bottom:14px;max-width:13ch}
+.hero .body-copy{font-size:14px;line-height:1.95}
+.hero .btn{width:100%;min-height:50px}
+.hero .flex.flex-wrap.gap-3{display:grid;grid-template-columns:1fr;gap:9px;margin-top:22px}
+.hero .flex.flex-wrap.gap-x-6{margin-top:22px;gap:9px 14px;font-size:11px}
+.hero .flex.flex-wrap.gap-x-6 span{white-space:nowrap}
+.section-pad > .content-width > h2,.section-pad > .content-width > .title{margin-bottom:1.5rem}
+.eyebrow{font-size:11px}.title{line-height:1.4}.body-copy{font-size:14px;line-height:1.9}
+.stat{padding-inline:5px}.stat strong{font-size:24px!important}.stat span{display:block;font-size:10px!important;line-height:1.6}
+#about .content-width,#doctor .content-width{display:flex;flex-direction:column;gap:28px}
+#about .relative{order:1}
+#about .relative img{height:245px!important;border-radius:58px 14px 48px 14px}
+#about .content-width>div:last-child{order:2}
+#about .btn{width:100%}
+#services .max-w-2xl{margin-bottom:24px}
+.service-card{grid-template-columns:96px 1fr;border-radius:15px}
+.service-photo{height:100%;min-height:150px}
+.service-card .p-6{padding:15px 13px 16px}
+.service-card h3{font-size:14px!important;line-height:1.55}
+.service-card .body-copy{font-size:11px;line-height:1.7;margin-block:7px}
+#doctor .lg\:order-2{order:1}#doctor .lg\:order-1{order:2}
+#doctor img{height:270px!important;border-radius:58px 14px 48px 14px}
+#gallery .gallery-button{height:150px!important;border-radius:12px}
+#gallery .btn{width:100%;margin-top:20px}
+#reviews article{padding:17px;border-radius:15px}
+.field{min-height:50px;padding:12px 13px;font-size:14px}
+.field-label{font-size:12px;margin-bottom:6px}
+#submit-booking{min-height:54px;font-size:14px;margin-top:18px}
+#contact .bg-white{padding:18px;border-radius:16px}
+#contact .bg-white .btn{flex:1;min-height:50px;padding-inline:10px;font-size:12px}
+#map{height:240px;margin-top:18px;border-radius:14px}
+.service-modal{align-items:end;padding:0}.service-modal-panel{width:100%;max-height:92%;border-radius:24px 24px 0 0}.service-modal-image{height:190px}.service-modal-content{padding:22px 18px 26px}.service-modal-actions{flex-direction:column}.service-modal-actions .btn{width:100%}
+.faq-item summary{min-height:54px;padding:16px 0;font-size:13px}.faq-answer{font-size:13px;padding-bottom:15px}
+[data-template-id="final-section"] .content-width{display:flex;flex-direction:column;gap:0}
+[data-template-id="final-section"] .py-16{padding-block:42px}
+[data-template-id="final-section"] img{height:190px}
+footer{padding-top:42px!important}
+}
+@media(max-width:640px){.mobile-action-bar{position:fixed;display:flex;gap:8px;bottom:0;left:0;right:0;z-index:110;padding:8px 12px;background:#ffffffee;backdrop-filter:blur(14px);box-shadow:0 -8px 25px rgba(23,59,85,.12)}.mobile-action-bar .btn{flex:1;min-height:46px;font-size:12px}.floating-whatsapp{left:16px;bottom:76px;width:50px;height:50px}.booking-card{padding:18px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}*,*:before,*:after{transition:none!important}}
+#booking{position:fixed;inset:0;z-index:260;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,30,43,.72);backdrop-filter:blur(7px);overflow:auto}#booking.is-open{display:flex}#booking>.content-width{width:min(100%,680px);display:block;margin:auto}#booking>.content-width>div:first-child{display:none}#booking-form{width:100%;max-height:92vh;overflow:auto;border-radius:24px;padding:28px!important}#booking-form .booking-steps{display:none}#booking-form .booking-panel{display:contents!important}#booking-form .booking-panel legend{display:none}#booking-form .booking-next,#booking-form .booking-back{display:none}#booking-form #submit-booking{display:flex!important;width:100%;margin-top:12px}
+#services .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;max-width:none;padding:8px 3px 22px;scrollbar-width:none}#services .grid::-webkit-scrollbar{display:none}#services .service-card{display:block;flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start;min-width:0}#services .service-photo{height:230px;min-height:0}
+@media(max-width:1023px){#services .service-card{flex-basis:calc((100% - 36px)/3)}}
+@media(max-width:767px){.desktop-nav{display:none!important}#mobile-toggle{display:grid!important}#services .service-card{flex-basis:82%}#booking{padding:10px}#booking-form{padding:22px 16px!important;max-height:94vh}#booking-form .field-label,#booking-form .field{display:block;margin-bottom:14px}}
+@media(min-width:768px){#mobile-toggle,#mobile-menu{display:none!important}.desktop-nav{display:flex!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body>
+<div class="site-shell w-full">
+<header class="header-wrap">
+ <nav class="content-width flex items-center justify-between gap-5 py-3" aria-label="التنقل الرئيسي"><a href="#home" class="flex items-center gap-3 no-underline"> <span class="brand-mark"><i data-lucide="smile" width="22" height="22"></i></span> <span data-template-id="brand-name" class="canva-text font-extrabold text-[#173B55]"></span> </a>
+  <div class="desktop-nav flex items-center gap-5"><a class="nav-link" data-template-id="nav-home" href="#home"></a> <a class="nav-link" data-template-id="nav-about" href="#about"></a> <a class="nav-link" data-template-id="nav-services" href="#services"></a> <a class="nav-link" data-template-id="nav-doctor" href="#doctor"></a> <a class="nav-link" data-template-id="nav-gallery" href="#gallery"></a> <a class="nav-link" data-template-id="nav-reviews" href="#reviews"></a> <a class="nav-link" data-template-id="nav-contact" href="#contact"></a></div>
+  <div class="flex items-center gap-2"><a href="#booking" data-template-id="nav-book" class="btn btn-primary hidden sm:inline-flex"></a> <button id="mobile-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden rounded-xl border border-[#dce8eb] p-2 text-[#173B55]"><i data-lucide="menu" width="23" height="23"></i></button></div>
+ </nav>
+ <nav id="mobile-menu" aria-label="التنقل على الهاتف" class="hidden lg:hidden content-width pb-5">
+  <div class="grid grid-cols-2 gap-3 pt-2 border-t border-[#e3edef]"><a class="nav-link" data-template-id="mobile-home" href="#home"></a><a class="nav-link" data-template-id="mobile-about" href="#about"></a> <a class="nav-link" data-template-id="mobile-services" href="#services"></a><a class="nav-link" data-template-id="mobile-doctor" href="#doctor"></a> <a class="nav-link" data-template-id="mobile-gallery" href="#gallery"></a><a class="nav-link" data-template-id="mobile-reviews" href="#reviews"></a> <a class="nav-link" data-template-id="mobile-contact" href="#contact"></a><a class="nav-link" data-template-id="mobile-book" href="#booking"></a></div>
+ </nav>
+</header>
+<main>
+<section id="home" class="hero">
+ <div class="content-width grid lg:grid-cols-2 items-center gap-12 lg:gap-16">
+  <div class="reveal"><span data-template-id="hero-eyebrow" class="canva-text eyebrow"></span>
+   <h1 data-template-id="hero-title" class="canva-text title mt-5 mb-6"></h1>
+   <p data-template-id="hero-description" class="canva-text body-copy max-w-xl"></p>
+   <div class="flex flex-wrap gap-3 mt-8"><a href="#booking" data-template-id="hero-book" class="btn btn-primary"></a> <a href="#services" data-template-id="hero-services" class="btn btn-outline"></a></div>
+   <div class="flex flex-wrap gap-x-6 gap-y-2 mt-10 text-[#526a75] text-xs font-bold"><span class="flex items-center gap-2"><i data-lucide="check" width="16" height="16"></i><span data-template-id="trust-one"></span></span> <span class="flex items-center gap-2"><i data-lucide="check" width="16" height="16"></i><span data-template-id="trust-two"></span></span> <span class="flex items-center gap-2"><i data-lucide="check" width="16" height="16"></i><span data-template-id="trust-three"></span></span></div>
+  </div>
+  <div class="hero-image-wrap reveal" style="animation-delay:.12s"><img data-template-id="hero-image" class="hero-photo w-full">
+   <div class="floating-note flex items-center gap-3"><span class="feature-icon !w-9 !h-9"><i data-lucide="heart" width="18" height="18"></i></span><span data-template-id="hero-image-note" class="font-bold text-[#173B55]"></span></div>
+  </div>
+ </div>
+</section>
+<section class="border-y border-[#e7eff1] py-8" aria-label="بيانات العيادة">
+ <div class="content-width grid grid-cols-2 md:grid-cols-4 gap-y-7">
+  <div class="stat text-center px-3"><strong data-template-id="stat-one-value" class="block text-[#173B55] text-3xl"></strong><span data-template-id="stat-one-label" class="text-[#7B8991] text-xs"></span></div>
+  <div class="stat text-center px-3"><strong data-template-id="stat-two-value" class="block text-[#173B55] text-3xl"></strong><span data-template-id="stat-two-label" class="text-[#7B8991] text-xs"></span></div>
+  <div class="stat text-center px-3"><strong data-template-id="stat-three-value" class="block text-[#173B55] text-3xl"></strong><span data-template-id="stat-three-label" class="text-[#7B8991] text-xs"></span></div>
+  <div class="stat text-center px-3"><strong data-template-id="stat-four-value" class="block text-[#173B55] text-3xl"></strong><span data-template-id="stat-four-label" class="text-[#7B8991] text-xs"></span></div>
+ </div>
+</section>
+<section id="about" class="section-pad">
+ <div class="content-width grid lg:grid-cols-2 items-center gap-12 lg:gap-20">
+  <div class="relative"><img data-template-id="about-image" class="photo-rounded w-full h-[350px] sm:h-[470px]"><div class="absolute -bottom-5 -left-3 w-24 h-24 rounded-full bg-[#D9C6A5] opacity-35 -z-10"></div></div>
+  <div><span data-template-id="about-eyebrow" class="eyebrow"></span>
+   <h2 data-template-id="about-title" class="title text-3xl mt-4 mb-5"></h2>
+   <p data-template-id="about-description" class="body-copy"></p>
+   <div class="mt-7 grid sm:grid-cols-2 gap-3 text-[#173B55] font-bold text-sm"><span data-template-id="about-point-one" class="border-r-2 border-[#58B7AE] pr-3"></span> <span data-template-id="about-point-two" class="border-r-2 border-[#58B7AE] pr-3"></span> <span data-template-id="about-point-three" class="border-r-2 border-[#58B7AE] pr-3"></span> <span data-template-id="about-point-four" class="border-r-2 border-[#58B7AE] pr-3"></span></div>
+   <a href="#contact" data-template-id="about-button" class="btn btn-outline mt-9"></a>
+  </div>
+ </div>
+</section>
+<section id="services" class="section-pad soft-section">
+ <div class="content-width">
+  <div class="max-w-2xl mb-10"><span data-template-id="services-eyebrow" class="eyebrow"></span>
+   <h2 data-template-id="services-title" class="title text-3xl mt-4 mb-4"></h2>
+   <p data-template-id="services-subtitle" class="body-copy"></p>
+   <p data-template-id="services-notice" class="text-sm font-bold text-[#9a7544] mt-2"></p>
+  </div>
+  <div class="services-carousel-wrap relative">
+   <div class="hidden md:flex items-center justify-end gap-2 mb-4"><button type="button" data-services-prev class="btn btn-outline !min-h-[44px] !w-[44px] !p-0" aria-label="الخدمات السابقة"><i data-lucide="arrow-right" width="19" height="19"></i></button> <button type="button" data-services-next class="btn btn-outline !min-h-[44px] !w-[44px] !p-0" aria-label="الخدمات التالية"><i data-lucide="arrow-left" width="19" height="19"></i></button></div>
+   <div id="services-track" class="grid gap-4 max-w-4xl">
+    <article class="service-card"><img data-template-id="service-image-1" class="service-photo" loading="lazy"><div class="p-6"><h3 data-template-id="service-title-1" class="title"></h3><p data-template-id="service-desc-1" class="body-copy text-sm my-3"></p><button type="button" class="service-arrow" data-service="تجميل الأسنان"><span data-template-id="service-link-1"></span><i data-lucide="arrow-up-left" width="17" height="17"></i></button></div></article>
+    <article class="service-card"><img data-template-id="service-image-2" class="service-photo" loading="lazy"><div class="p-6"><h3 data-template-id="service-title-2" class="title"></h3><p data-template-id="service-desc-2" class="body-copy text-sm my-3"></p><button type="button" class="service-arrow" data-service="تبييض الأسنان"><span data-template-id="service-link-2"></span><i data-lucide="arrow-up-left" width="17" height="17"></i></button></div></article>
+    <article class="service-card"><img data-template-id="service-image-3" class="service-photo" loading="lazy"><div class="p-6"><h3 data-template-id="service-title-3" class="title"></h3><p data-template-id="service-desc-3" class="body-copy text-sm my-3"></p><button type="button" class="service-arrow" data-service="زراعة الأسنان"><span data-template-id="service-link-3"></span><i data-lucide="arrow-up-left" width="17" height="17"></i></button></div></article>
+    <article class="service-card"><img data-template-id="service-image-4" class="service-photo" loading="lazy"><div class="p-6"><h3 data-template-id="service-title-4" class="title"></h3><p data-template-id="service-desc-4" class="body-copy text-sm my-3"></p><button type="button" class="service-arrow" data-service="تقويم الأسنان"><span data-template-id="service-link-4"></span><i data-lucide="arrow-up-left" width="17" height="17"></i></button></div></article>
+    <article class="service-card"><img data-template-id="service-image-5" class="service-photo" loading="lazy"><div class="p-6"><h3 data-template-id="service-title-5" class="title"></h3><p data-template-id="service-desc-5" class="body-copy text-sm my-3"></p><button type="button" class="service-arrow" data-service="تنظيف الأسنان"><span data-template-id="service-link-5"></span><i data-lucide="arrow-up-left" width="17" height="17"></i></button></div></article>
+    <article class="service-card"><img data-template-id="service-image-6" class="service-photo" loading="lazy"><div class="p-6"><h3 data-template-id="service-title-6" class="title"></h3><p data-template-id="service-desc-6" class="body-copy text-sm my-3"></p><button type="button" class="service-arrow" data-service="علاج العصب"><span data-template-id="service-link-6"></span><i data-lucide="arrow-up-left" width="17" height="17"></i></button></div></article>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section-pad">
+ <div class="content-width"><span data-template-id="why-eyebrow" class="eyebrow"></span>
+  <h2 data-template-id="why-title" class="title text-3xl mt-4 mb-10"></h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+   <div><div class="feature-icon mb-5"><i data-lucide="heart-handshake"></i></div><h3 data-template-id="feature-title-1" class="title text-xl"></h3><p data-template-id="feature-desc-1" class="body-copy text-sm mt-2"></p></div>
+   <div><div class="feature-icon mb-5"><i data-lucide="scan-line"></i></div><h3 data-template-id="feature-title-2" class="title text-xl"></h3><p data-template-id="feature-desc-2" class="body-copy text-sm mt-2"></p></div>
+   <div><div class="feature-icon mb-5"><i data-lucide="shield-check"></i></div><h3 data-template-id="feature-title-3" class="title text-xl"></h3><p data-template-id="feature-desc-3" class="body-copy text-sm mt-2"></p></div>
+   <div><div class="feature-icon mb-5"><i data-lucide="sparkles"></i></div><h3 data-template-id="feature-title-4" class="title text-xl"></h3><p data-template-id="feature-desc-4" class="body-copy text-sm mt-2"></p></div>
+  </div>
+ </div>
+</section>
+<section id="doctor" class="section-pad soft-section">
+ <div class="content-width grid lg:grid-cols-2 items-center gap-12 lg:gap-20">
+  <div class="lg:order-2"><img data-template-id="doctor-image" class="photo-rounded w-full h-[380px] sm:h-[510px]" loading="lazy"></div>
+  <div class="lg:order-1"><span data-template-id="doctor-eyebrow" class="eyebrow"></span>
+   <h2 data-template-id="doctor-title" class="title text-3xl mt-4 mb-7"></h2>
+   <h3 data-template-id="doctor-name" class="title text-xl mb-2"></h3>
+   <p data-template-id="doctor-specialty" class="font-bold text-[#398f89]"></p>
+   <p data-template-id="doctor-bio" class="body-copy mt-5"></p>
+   <div class="border-t border-[#d7e5e8] mt-6 pt-5 space-y-3"><p data-template-id="doctor-qualifications" class="text-sm text-[#60737d]"></p><p data-template-id="doctor-experience" class="text-sm text-[#60737d]"></p></div>
+   <a data-template-id="doctor-button" class="btn btn-primary mt-7" href="#booking"></a>
+  </div>
+ </div>
+</section>
+<section id="gallery" class="section-pad">
+ <div class="content-width">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8"><div><span data-template-id="gallery-eyebrow" class="eyebrow"></span><h2 data-template-id="gallery-title" class="title text-3xl mt-4"></h2></div><p data-template-id="gallery-note" class="text-sm text-[#7B8991]"></p></div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><button type="button" class="gallery-button h-64 lg:h-[390px] lg:col-span-2" aria-label="تكبير الصورة"><img data-template-id="gallery-image-1" loading="lazy"></button> <button type="button" class="gallery-button h-64 lg:h-[390px]" aria-label="تكبير الصورة"><img data-template-id="gallery-image-2" loading="lazy"></button> <button type="button" class="gallery-button h-64 lg:h-[390px]" aria-label="تكبير الصورة"><img data-template-id="gallery-image-3" loading="lazy"></button></div>
+  <a href="#contact" data-template-id="gallery-button" class="btn btn-outline mt-7"></a>
+ </div>
+</section>
+<section id="reviews" class="section-pad soft-section">
+ <div class="content-width"><span data-template-id="reviews-eyebrow" class="eyebrow"></span>
+  <h2 data-template-id="reviews-title" class="title text-3xl mt-4 mb-2"></h2>
+  <p data-template-id="reviews-notice" class="text-sm text-[#9a7544] mb-8"></p>
+  <div class="grid md:grid-cols-3 gap-5">
+   <article class="bg-white rounded-2xl p-7"><span class="text-[#58B7AE] text-3xl" aria-hidden="true">“</span><p data-template-id="review-text-1" class="body-copy mt-2 mb-5"></p><p data-template-id="review-name-1" class="font-bold text-[#173B55]"></p></article>
+   <article class="bg-white rounded-2xl p-7"><span class="text-[#58B7AE] text-3xl" aria-hidden="true">“</span><p data-template-id="review-text-2" class="body-copy mt-2 mb-5"></p><p data-template-id="review-name-2" class="font-bold text-[#173B55]"></p></article>
+   <article class="bg-white rounded-2xl p-7"><span class="text-[#58B7AE] text-3xl" aria-hidden="true">“</span><p data-template-id="review-text-3" class="body-copy mt-2 mb-5"></p><p data-template-id="review-name-3" class="font-bold text-[#173B55]"></p></article>
+  </div>
+ </div>
+</section>
+<section id="booking" class="section-pad">
+ <div class="content-width grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16 items-start">
+  <div class="lg:sticky lg:top-28"><span data-template-id="booking-eyebrow" class="eyebrow"></span>
+   <h2 data-template-id="booking-title" class="title text-3xl mt-4 mb-5"></h2>
+   <p data-template-id="booking-description" class="body-copy"></p>
+   <div class="mt-8 rounded-2xl bg-[#F3F8FA] p-5 border-r-4 border-[#58B7AE]"><p data-template-id="booking-disclaimer" class="text-sm leading-loose text-[#526a75]"></p></div>
+  </div>
+  <form id="booking-form" class="booking-card bg-white rounded-2xl p-5 sm:p-8 shadow-[0_20px_60px_rgba(23,59,85,.1)] border border-[#e9f0f1]">
+   <fieldset class="booking-panel" data-step="1">
+    <legend data-template-id="booking-step-one" class="booking-legend"></legend>
+    <label data-template-id="service-label" class="field-label" for="preferred-service"></label>
+    <select id="preferred-service" class="field" required><option value="" data-template-id="service-option-empty"></option><option value="استشارة عامة" data-template-id="service-option-general"></option><option value="تنظيف الأسنان" data-template-id="service-option-5"></option><option value="تبييض الأسنان" data-template-id="service-option-2"></option><option value="زراعة الأسنان" data-template-id="service-option-3"></option><option value="تقويم الأسنان" data-template-id="service-option-4"></option><option value="تجميل الأسنان" data-template-id="service-option-1"></option><option value="خدمات أخرى" data-template-id="service-option-other"></option><option value="علاج العصب" data-template-id="service-option-6"></option></select>
+   </fieldset>
+   <fieldset class="booking-panel" data-step="2">
+    <div class="grid sm:grid-cols-2 gap-5">
+     <div><label data-template-id="name-label" class="field-label" for="patient-name"></label><input id="patient-name" required maxlength="100" autocomplete="name" class="field" type="text"></div>
+     <div><label data-template-id="phone-label" class="field-label" for="patient-phone"></label><input id="patient-phone" required maxlength="25" autocomplete="tel" inputmode="tel" class="field" type="tel"></div>
+    </div>
+    <label data-template-id="patient-type-label" class="field-label mt-5" for="patient-type"></label>
+    <select id="patient-type" class="field" required><option value="جديد" data-template-id="patient-type-new"></option><option value="متابعة" data-template-id="patient-type-returning"></option></select>
+   </fieldset>
+   <fieldset class="booking-panel" data-step="3">
+    <div class="grid sm:grid-cols-2 gap-5">
+     <div><label data-template-id="date-label" class="field-label" for="preferred-date"></label><input id="preferred-date" required class="field" type="date"></div>
+     <div><label data-template-id="time-label" class="field-label" for="preferred-time"></label><select id="preferred-time" class="field" required><option value="صباحاً" data-template-id="time-morning"></option><option value="مساءً" data-template-id="time-evening"></option></select></div>
+    </div>
+    <label data-template-id="message-label" class="field-label mt-5" for="additional-message"></label>
+    <textarea id="additional-message" maxlength="1000" rows="3" class="field resize-y"></textarea>
+    <div class="booking-actions"><button type="submit" id="submit-booking" data-template-id="booking-submit" class="btn btn-primary"></button></div>
+   </fieldset>
+   <button type="button" data-whatsapp data-template-id="booking-whatsapp" class="btn btn-outline w-full mt-3"></button>
+   <p id="booking-status" role="status" aria-live="polite" class="mt-4 text-sm font-bold hidden"></p>
+  </form>
+ </div>
+</section>
+<section id="contact" class="section-pad soft-section">
+ <div class="content-width"><span data-template-id="contact-eyebrow" class="eyebrow"></span>
+  <h2 data-template-id="contact-title" class="title text-3xl mt-4 mb-9"></h2>
+  <div class="grid lg:grid-cols-2 gap-9 items-start">
+   <div class="bg-white rounded-2xl p-6 sm:p-8 space-y-6">
+    <div class="flex gap-4"><i data-lucide="map-pin" class="text-[#398f89] shrink-0"></i><div><h3 data-template-id="address-heading" class="font-bold text-[#173B55]"></h3><p data-template-id="address-value" class="text-[#60737d]"></p></div></div>
+    <div class="flex gap-4"><i data-lucide="phone" class="text-[#398f89] shrink-0"></i><div><h3 data-template-id="phone-heading" class="font-bold text-[#173B55]"></h3><p data-template-id="phone-value" class="text-[#60737d]"></p></div></div>
+    <div class="flex gap-4"><i data-lucide="message-circle" class="text-[#398f89] shrink-0"></i><div><h3 data-template-id="whatsapp-heading" class="font-bold text-[#173B55]"></h3><p data-template-id="whatsapp-value" class="text-[#60737d]"></p></div></div>
+    <div class="flex gap-4"><i data-lucide="clock-3" class="text-[#398f89] shrink-0"></i><div><h3 data-template-id="hours-heading" class="font-bold text-[#173B55]"></h3><p data-template-id="hours-value" class="text-[#60737d]"></p></div></div>
+    <div class="flex flex-wrap gap-3 pt-2"><button id="directions-button" type="button" data-template-id="directions-button-label" class="btn btn-outline"></button><button type="button" data-whatsapp data-template-id="contact-whatsapp-button" class="btn btn-primary"></button></div>
+    <p id="contact-status" class="text-sm text-[#9a7544] font-bold hidden" role="status"></p>
+   </div>
+   <iframe id="map" style="width:100%;height:360px;border:0;border-radius:18px"
+  loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+  src="<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47049.9986064367!2d31.25849255!3d30.059488450000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2sCairo%2C%20Cairo%20Governorate!5e1!3m2!1sen!2seg!4v1793726623098!5m2!1sen!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+</section>
+<section id="faq" class="section-pad">
+ <div class="content-width max-w-[870px]"><span data-template-id="faq-eyebrow" class="eyebrow"></span>
+  <h2 data-template-id="faq-title" class="title text-3xl mt-4 mb-8"></h2>
+  <details class="faq-item"><summary data-template-id="faq-q-1"></summary><p data-template-id="faq-a-1" class="faq-answer"></p></details>
+  <details class="faq-item"><summary data-template-id="faq-q-2"></summary><p data-template-id="faq-a-2" class="faq-answer"></p></details>
+  <details class="faq-item"><summary data-template-id="faq-q-3"></summary><p data-template-id="faq-a-3" class="faq-answer"></p></details>
+  <details class="faq-item"><summary data-template-id="faq-q-4"></summary><p data-template-id="faq-a-4" class="faq-answer"></p></details>
+  <details class="faq-item"><summary data-template-id="faq-q-5"></summary><p data-template-id="faq-a-5" class="faq-answer"></p></details>
+  <details class="faq-item"><summary data-template-id="faq-q-6"></summary><p data-template-id="faq-a-6" class="faq-answer"></p></details>
+ </div>
+</section>
+<div id="service-modal" class="service-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+ <div class="service-modal-backdrop" data-modal-close></div>
+ <div class="service-modal-panel" tabindex="-1">
+  <button type="button" class="service-modal-close" data-modal-close aria-label="إغلاق التفاصيل"><i data-lucide="x" width="22" height="22"></i></button>
+  <div id="service-modal-images">
+   <img data-modal-image="تجميل الأسنان" data-template-id="service-image-1" class="service-modal-image" loading="lazy"><img data-modal-image="تبييض الأسنان" data-template-id="service-image-2" class="service-modal-image hidden" loading="lazy"><img data-modal-image="زراعة الأسنان" data-template-id="service-image-3" class="service-modal-image hidden" loading="lazy"><img data-modal-image="تقويم الأسنان" data-template-id="service-image-4" class="service-modal-image hidden" loading="lazy"><img data-modal-image="تنظيف الأسنان" data-template-id="service-image-5" class="service-modal-image hidden" loading="lazy"><img data-modal-image="علاج العصب" data-template-id="service-image-6" class="service-modal-image hidden" loading="lazy">
+  </div>
+  <div class="service-modal-content">
+   <span class="eyebrow">تفاصيل الخدمة</span>
+   <h2 id="service-modal-title" class="title text-2xl"></h2>
+   <p id="service-modal-intro" class="body-copy"></p>
+   <ul class="service-modal-points">
+    <li><i data-lucide="check-circle-2" width="18" height="18"></i><span id="service-modal-involves"></span></li>
+    <li><i data-lucide="check-circle-2" width="18" height="18"></i><span id="service-modal-benefit"></span></li>
+    <li><i data-lucide="check-circle-2" width="18" height="18"></i><span id="service-modal-before"></span></li>
+   </ul>
+   <div class="service-modal-actions"><a href="#booking" id="service-modal-book" class="btn btn-primary">احجز استشارة</a> <button type="button" id="service-modal-whatsapp" class="btn btn-outline">تواصل عبر واتساب</button></div>
+  </div>
+ </div>
+</div>
+<section class="bg-[#173B55] text-white overflow-hidden">
+ <div class="content-width grid md:grid-cols-[1fr_.75fr] items-center gap-8">
+  <div class="py-16 md:py-20"><span data-template-id="final-eyebrow" class="text-[#D9C6A5] font-bold"></span>
+   <h2 data-template-id="final-title" class="font-extrabold leading-tight mt-4 mb-4 text-3xl"></h2>
+   <p data-template-id="final-description" class="text-[#d6e4e9] leading-loose"></p>
+   <div class="flex flex-wrap gap-3 mt-7"><a href="#booking" data-template-id="final-book" class="btn bg-white text-[#173B55]"></a><button data-whatsapp type="button" data-template-id="final-whatsapp" class="btn border border-[#87b9ba] text-white"></button></div>
+  </div>
+  <img data-template-id="final-image" class="w-full h-72 md:h-[360px] object-cover rounded-t-[100px] self-end" loading="lazy">
+ </div>
+</section>
+</main>
+<footer class="bg-[#102f45] text-[#cbdce5] pt-16 pb-6">
+ <div class="content-width grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+  <div><h2 data-template-id="footer-brand" class="text-white font-extrabold text-2xl mb-4"></h2><p data-template-id="footer-description" class="text-sm leading-loose"></p></div>
+  <div><h3 data-template-id="footer-nav-heading" class="text-white font-bold mb-4"></h3><a data-template-id="footer-link-about" class="footer-link" href="#about"></a><a data-template-id="footer-link-services" class="footer-link" href="#services"></a><a data-template-id="footer-link-doctor" class="footer-link" href="#doctor"></a><a data-template-id="footer-link-contact" class="footer-link" href="#contact"></a></div>
+  <div><h3 data-template-id="footer-services-heading" class="text-white font-bold mb-4"></h3><p data-template-id="footer-services-note" class="text-sm leading-loose"></p></div>
+  <div><h3 data-template-id="footer-contact-heading" class="text-white font-bold mb-4"></h3><p data-template-id="footer-address" class="text-sm mb-3"></p><p data-template-id="footer-phone" class="text-sm mb-3"></p><p data-template-id="footer-hours" class="text-sm"></p></div>
+ </div>
+ <div class="content-width border-t border-white/15 pt-5"><p data-template-id="copyright" class="text-xs"></p></div>
+</footer>
+<div class="mobile-action-bar"><a href="#booking" data-template-id="mobile-book-action" class="btn btn-primary"></a><a href="tel:" id="mobile-call" data-template-id="mobile-call-action" class="btn btn-outline"></a></div>
+<button type="button" data-whatsapp class="floating-whatsapp" aria-label="تواصل عبر واتساب"><i data-lucide="message-circle"></i></button>
+</div>
+
+<script>
+// ====== عدّل البيانات دي قبل النشر ======
+const clinicContact = { phone: "", whatsapp: "", mapsUrl: "" }; // مثال: whatsapp: "201001234567"
+const whatsappMessage = "مرحباً، أرغب في حجز موعد في عيادة الأسنان.";
+
+// ====== المحتوى (كان بيتحط من كانفا) ======
+const PX = "https://images.pexels.com/photos/";
+const C = {
+"brand-name":"[اسم العيادة]","nav-home":"الرئيسية","nav-about":"عن العيادة","nav-services":"خدماتنا","nav-doctor":"الأطباء","nav-gallery":"معرض الصور","nav-reviews":"آراء المرضى","nav-contact":"تواصل معنا","nav-book":"احجز موعدك",
+"mobile-home":"الرئيسية","mobile-about":"عن العيادة","mobile-services":"خدماتنا","mobile-doctor":"الأطباء","mobile-gallery":"معرض الصور","mobile-reviews":"آراء المرضى","mobile-contact":"تواصل معنا","mobile-book":"احجز موعدك","mobile-book-action":"احجز موعدك","mobile-call-action":"اتصل بنا",
+"hero-eyebrow":"عناية تبدأ بالإنصات إليك","hero-title":"ابتسامتك تستحق عناية مختلفة","hero-description":"نقدم لك رعاية متكاملة لأسنانك، مع اهتمام خاص براحتك واحتياجاتك في كل خطوة.","hero-book":"احجز موعدك الآن","hero-services":"اكتشف خدماتنا","trust-one":"رعاية تراعي احتياجاتك","trust-two":"اهتمام بالتفاصيل","trust-three":"راحة المريض أولاً","hero-image-note":"تجربة أكثر هدوءاً",
+"hero-image":{src:PX+"3845766/pexels-photo-3845766.jpeg?auto=compress&cs=tinysrgb&w=1600",alt:"طبيبة أسنان داخل عيادة حديثة"},
+"stat-one-value":"—","stat-one-label":"سنوات الخبرة · بانتظار البيانات","stat-two-value":"—","stat-two-label":"عدد الحالات · بانتظار البيانات","stat-three-value":"—","stat-three-label":"عدد الخدمات · بانتظار التأكيد","stat-four-value":"—","stat-four-label":"رضا المرضى · بانتظار البيانات",
+"about-eyebrow":"عن العيادة","about-title":"رعاية متكاملة لابتسامة صحية","about-description":"نؤمن بأن العناية الجيدة تبدأ بفهم احتياجات كل مريض. نحرص على شرح الخيارات العلاجية بوضوح، والاهتمام بالراحة والنظافة طوال الزيارة. أضف هنا وصف العيادة الفعلي قبل النشر.","about-point-one":"نهج يركز على المريض","about-point-two":"خطة علاج تناسب احتياجاتك","about-point-three":"اهتمام بالنظافة","about-point-four":"تواصل واضح ومطمئن","about-button":"تعرف على عيادتنا",
+"about-image":{src:PX+"6627534/pexels-photo-6627534.jpeg?auto=compress&cs=tinysrgb&w=1280",alt:"غرفة علاج أسنان مجهزة في عيادة حديثة"},
+"services-eyebrow":"الخدمات","services-title":"خدماتنا لابتسامة أكثر صحة وجمالاً","services-subtitle":"تعرّف إلى أمثلة من خدمات طب الأسنان العلاجية والتجميلية.","services-notice":"خدمات نموذجية: احتفظ فقط بالخدمات التي تقدمها العيادة فعلاً قبل نشر الموقع.",
+"service-title-1":"تجميل الأسنان","service-title-2":"تبييض الأسنان","service-title-3":"زراعة الأسنان","service-title-4":"تقويم الأسنان","service-title-5":"تنظيف الأسنان","service-title-6":"علاج العصب",
+"service-desc-1":"خيارات تجميلية تُناقَش وفق احتياجات كل حالة.","service-desc-2":"تعرف على الخيارات المهنية المتاحة للعناية بلون الأسنان.","service-desc-3":"استشارة بشأن تعويض الأسنان المفقودة والخيارات المناسبة.","service-desc-4":"مناقشة خيارات تحسين اصطفاف الأسنان بحسب التقييم.","service-desc-5":"عناية دورية وتنظيف للمساعدة في الحفاظ على صحة الفم.","service-desc-6":"تقييم الأسنان التي قد تحتاج إلى علاج لبّ السن.",
+"service-link-1":"عرض المزيد","service-link-2":"عرض المزيد","service-link-3":"عرض المزيد","service-link-4":"عرض المزيد","service-link-5":"عرض المزيد","service-link-6":"عرض المزيد",
+"service-image-1":{src:PX+"3762453/pexels-photo-3762453.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"تجميل الأسنان"},
+"service-image-2":{src:PX+"6627342/pexels-photo-6627342.jpeg?auto=compress&cs=tinysrgb&w=1000",alt:"تبييض الأسنان"},
+"service-image-3":{src:PX+"6627613/pexels-photo-6627613.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"زراعة الأسنان"},
+"service-image-4":{src:PX+"6627562/pexels-photo-6627562.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"تقويم الأسنان"},
+"service-image-5":{src:PX+"3845624/pexels-photo-3845624.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"تنظيف الأسنان"},
+"service-image-6":{src:PX+"6627534/pexels-photo-6627534.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"علاج العصب"},
+"why-eyebrow":"أسلوبنا في الرعاية","why-title":"ليه تختار عيادتنا؟",
+"feature-title-1":"خبرة واهتمام","feature-title-2":"تقنيات مناسبة","feature-title-3":"اهتمام بالنظافة","feature-title-4":"راحة واهتمام",
+"feature-desc-1":"رعاية تستمع إلى احتياجات كل مريض وتراعي أسئلته.","feature-desc-2":"ناقش مع العيادة الأجهزة والتقنيات المتاحة لديها.","feature-desc-3":"الاهتمام بنظافة بيئة الرعاية وسلامة المرضى.","feature-desc-4":"نسعى لتجربة زيارة هادئة وواضحة الخطوات.",
+"doctor-eyebrow":"تعرف على طبيبك","doctor-title":"رعاية تبدأ بالثقة","doctor-name":"[اسم الطبيب]","doctor-specialty":"طب الأسنان · أضف التخصص الفعلي","doctor-bio":"[أضف السيرة المهنية المعتمدة للطبيب ونهجه في رعاية المرضى.]","doctor-qualifications":"المؤهلات: [أضف المؤهلات الموثقة]","doctor-experience":"سنوات الخبرة: [أضف العدد الموثق]","doctor-button":"احجز استشارتك",
+"doctor-image":{src:PX+"11768114/pexels-photo-11768114.jpeg",alt:"صورة نموذجية لطبيب أسنان؛ استبدلها بصورة الطبيب الفعلية"},
+"gallery-eyebrow":"المعرض","gallery-title":"ابتسامات تستحق أن تُرى","gallery-note":"صور توضيحية؛ استبدلها بصور العيادة المصرّح بنشرها.","gallery-button":"تواصل لمعرفة المزيد",
+"gallery-image-1":{src:PX+"6627534/pexels-photo-6627534.jpeg?auto=compress&cs=tinysrgb&w=1280",alt:"صورة توضيحية لغرفة علاج أسنان"},
+"gallery-image-2":{src:PX+"3845766/pexels-photo-3845766.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"صورة توضيحية لأجواء عيادة الأسنان"},
+"gallery-image-3":{src:PX+"6627613/pexels-photo-6627613.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"صورة توضيحية لتجهيزات طب الأسنان"},
+"reviews-eyebrow":"آراء المرضى","reviews-title":"تجارب مرضانا","reviews-notice":"النصوص التالية أماكن مخصصة للمراجعات الحقيقية المصرّح بنشرها؛ ليست شهادات مرضى.",
+"review-text-1":"[أضف هنا مراجعة حقيقية بعد موافقة صاحبها على النشر.]","review-text-2":"[أضف هنا مراجعة حقيقية بعد موافقة صاحبها على النشر.]","review-text-3":"[أضف هنا مراجعة حقيقية بعد موافقة صاحبها على النشر.]",
+"review-name-1":"[اسم المريض بعد موافقته]","review-name-2":"[اسم المريض بعد موافقته]","review-name-3":"[اسم المريض بعد موافقته]",
+"booking-eyebrow":"طلب موعد","booking-title":"ابدأ رحلتك نحو ابتسامة أفضل","booking-description":"أرسل بياناتك والخدمة التي ترغب في الاستفسار عنها، وسيتواصل معك فريق العيادة لترتيب الزيارة.","booking-disclaimer":"إرسال الطلب لا يعني تأكيد الموعد. الخدمات المذكورة أمثلة تحتاج إلى تأكيد العيادة قبل النشر.",
+"booking-step-one":"اختر خدمة الأسنان","booking-step-two":"بيانات المريض","booking-step-three":"الموعد المفضل",
+"service-label":"الخدمة المفضلة","service-option-empty":"اختر خدمة","service-option-general":"استشارة عامة","service-option-1":"تجميل الأسنان","service-option-2":"تبييض الأسنان","service-option-3":"زراعة الأسنان","service-option-4":"تقويم الأسنان","service-option-5":"تنظيف الأسنان","service-option-6":"علاج العصب","service-option-other":"استفسار عن خدمة أخرى",
+"name-label":"اسم المريض","phone-label":"رقم الهاتف","patient-type-label":"نوع المريض","patient-type-new":"مريض جديد","patient-type-returning":"مريض متابع","date-label":"التاريخ المفضل","time-label":"الوقت المفضل","time-morning":"صباحاً","time-evening":"مساءً","message-label":"رسالة إضافية",
+"booking-submit":"إرسال طلب الحجز","booking-whatsapp":"احجز عبر واتساب",
+"contact-eyebrow":"تواصل معنا","contact-title":"موقعنا.. أقرب إليك","address-heading":"العنوان","address-value":"[عنوان العيادة]","phone-heading":"الهاتف","phone-value":"[رقم الهاتف]","whatsapp-heading":"واتساب","whatsapp-value":"[رقم واتساب]","hours-heading":"مواعيد العمل","hours-value":"[مواعيد العمل]","directions-button-label":"احصل على الاتجاهات","contact-whatsapp-button":"تواصل عبر واتساب",
+"map-notice":"الخريطة تعرض القاهرة للتوضيح فقط، ولا تحدد موقع العيادة. أضف رابط الموقع الفعلي قبل النشر.",
+"faq-eyebrow":"الأسئلة الشائعة","faq-title":"أسئلة بنسمعها كتير",
+"faq-q-1":"إزاي أحجز موعد؟","faq-q-2":"إيه مواعيد العمل؟","faq-q-3":"هل لازم أحجز قبل الزيارة؟","faq-q-4":"فين مكان العيادة؟","faq-q-5":"إيه الخدمات المتاحة؟","faq-q-6":"إزاي أتواصل مع العيادة؟",
+"faq-a-1":"املأ نموذج طلب الموعد، وسيتواصل معك فريق العيادة لترتيب التفاصيل. إرسال الطلب لا يؤكد الحجز.","faq-a-2":"تُضاف مواعيد العمل المعتمدة من العيادة في قسم التواصل عند توفرها.","faq-a-3":"يُفضّل إرسال طلب موعد مسبقاً لمعرفة التوافر وتنظيم زيارتك.","faq-a-4":"سيظهر العنوان ورابط الاتجاهات الصحيحان بعد إضافتهما من العيادة. الخريطة الحالية توضيحية.","faq-a-5":"الخدمات المعروضة أمثلة. تواصل مع العيادة للتأكد من الخدمات المتاحة قبل ترتيب الزيارة.","faq-a-6":"يمكنك إرسال طلب من النموذج. ستتوفر وسائل الاتصال المباشر عند إضافة أرقام العيادة المعتمدة.",
+"final-eyebrow":"الخطوة التالية","final-title":"ابتسامتك تبدأ بخطوة","final-description":"أرسل طلب موعدك اليوم وابدأ حواراً واضحاً حول احتياجاتك لصحة أسنانك.","final-book":"احجز موعدك الآن","final-whatsapp":"تواصل معنا عبر واتساب",
+"final-image":{src:PX+"3762453/pexels-photo-3762453.jpeg?auto=compress&cs=tinysrgb&w=800",alt:"ابتسامة طبيعية في صورة توضيحية"},
+"footer-brand":"[اسم العيادة]","footer-description":"[وصف مختصر ومعتمد للعيادة ونهجها في العناية بالمرضى.]","footer-nav-heading":"روابط سريعة","footer-link-about":"عن العيادة","footer-link-services":"الخدمات","footer-link-doctor":"الطبيب","footer-link-contact":"التواصل","footer-services-heading":"الخدمات","footer-services-note":"تصفح الخدمات النموذجية أعلاه، وتأكد من الخدمات المتاحة لدى العيادة قبل الحجز.","footer-contact-heading":"بيانات التواصل","footer-address":"[عنوان العيادة]","footer-phone":"[رقم الهاتف]","footer-hours":"[مواعيد العمل]","copyright":"© 2026 [اسم العيادة]. جميع الحقوق محفوظة."
+};
+Object.keys(C).forEach(id=>{
+  document.querySelectorAll('[data-template-id="'+id+'"]').forEach(el=>{
+    const v=C[id];
+    if(typeof v==="string") el.textContent=v;
+    else { el.src=v.src; el.alt=v.alt; }
+  });
+});
+
+// ====== السلوك ======
+if (clinicContact.phone) document.getElementById('mobile-call').href = `tel:${clinicContact.phone}`;
+const mobileToggle = document.getElementById("mobile-toggle");
+const mobileMenu = document.getElementById("mobile-menu");
+mobileToggle.addEventListener("click", () => {
+  const open = mobileMenu.classList.toggle("hidden") === false;
+  mobileToggle.setAttribute("aria-expanded", String(open));
+});
+const contactStatus = document.getElementById("contact-status");
+function contactMessage(m){ contactStatus.textContent=m; contactStatus.classList.remove("hidden"); }
+document.getElementById('mobile-call').addEventListener('click', e => { if(!clinicContact.phone){ e.preventDefault(); contactMessage('رقم الهاتف غير متاح بعد.'); } });
+mobileMenu.querySelectorAll("a").forEach(l=>l.addEventListener("click",()=>{mobileMenu.classList.add("hidden");mobileToggle.setAttribute("aria-expanded","false");}));
+
+function openWhatsApp(text){
+  const number = clinicContact.whatsapp.replace(/\D/g,"");
+  if(number){ window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`,"_blank","noopener,noreferrer"); return true; }
+  return false;
+}
+document.querySelectorAll("[data-whatsapp]").forEach(b=>b.addEventListener("click",()=>{
+  if(!openWhatsApp(whatsappMessage)){ contactMessage("رقم واتساب غير متاح بعد. ضعه في clinicContact داخل الملف."); document.getElementById("contact").scrollIntoView({behavior:"smooth"}); }
+}));
+document.getElementById("directions-button").addEventListener("click",()=>{
+  if(clinicContact.mapsUrl && /^https:\/\//.test(clinicContact.mapsUrl)) window.open(clinicContact.mapsUrl,"_blank","noopener,noreferrer");
+  else contactMessage("لم يُحدَّد عنوان العيادة بعد؛ الخريطة المعروضة توضيحية فقط.");
+});
+
+const serviceDetails = {
+ "تجميل الأسنان":["خيارات تجميلية تُناقش بعد تقييم شكل الأسنان والابتسامة.","قد يستفيد منها من يرغب في تحسين مظهر الابتسامة بعد معرفة الخيارات المناسبة.","النتيجة والخطة تختلفان حسب الحالة، ويجب مناقشة التوقعات مع الطبيب قبل البدء."],
+ "تبييض الأسنان":["إجراء يهدف إلى تحسين لون الأسنان بخيارات مهنية مناسبة للحالة.","قد يناسب من يرغب في ابتسامة أكثر إشراقاً بعد الفحص.","قد توجد حساسية مؤقتة، ويحدد الطبيب الخيار والمدة الملائمان."],
+ "زراعة الأسنان":["خطة لتعويض الأسنان المفقودة بعد تقييم العظم واللثة.","قد يستفيد منها من فقد سناً ويرغب في مناقشة خيارات التعويض.","تحتاج إلى فحص شامل ومناقشة مدة العلاج والتوقعات قبل القرار."],
+ "تقويم الأسنان":["تقييم وخطة لتحسين اصطفاف الأسنان والإطباق تدريجياً.","قد يناسب من لديه تزاحم أو فراغات بعد فحص الطبيب.","تختلف المدة والأجهزة حسب الحالة، وتلزم المتابعة المنتظمة."],
+ "تنظيف الأسنان":["تنظيف مهني للمساعدة في إزالة التراكمات والعناية بصحة الفم.","قد يفيد من يرغب في عناية دورية أو لديه تراكمات ظاهرة.","يحدد الطبيب الحاجة والتكرار المناسبين بعد الفحص."],
+ "علاج العصب":["علاج يهدف إلى التعامل مع السن المتأثر من الداخل والحفاظ عليه عند الإمكان.","قد يفيد عند وجود ألم أو حساسية مستمرة بعد تقييم الطبيب.","يحتاج إلى تشخيص دقيق ومناقشة عدد الزيارات والعناية اللاحقة."]
+};
+const serviceModal = document.getElementById("service-modal");
+let selectedService = "";
+function openServiceModal(service){
+  selectedService = service;
+  const d = serviceDetails[service];
+  document.getElementById("service-modal-title").textContent = service;
+  document.getElementById("service-modal-intro").textContent = d[0];
+  document.getElementById("service-modal-involves").textContent = d[0];
+  document.getElementById("service-modal-benefit").textContent = d[1];
+  document.getElementById("service-modal-before").textContent = d[2];
+  document.querySelectorAll("[data-modal-image]").forEach(i=>i.classList.toggle("hidden", i.dataset.modalImage !== service));
+  serviceModal.classList.add("is-open"); serviceModal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+}
+function closeServiceModal(){ serviceModal.classList.remove("is-open"); serviceModal.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+document.querySelectorAll("[data-service]").forEach(b=>b.addEventListener("click",()=>openServiceModal(b.dataset.service)));
+document.querySelectorAll(".service-card").forEach(card=>{
+  const s = card.querySelector("[data-service]")?.dataset.service;
+  if(s){ const b=document.createElement("button"); b.type="button"; b.className="btn btn-primary mt-3 w-full"; b.textContent="احجز موعد"; b.addEventListener("click",()=>openBooking(s)); card.querySelector(".p-6").appendChild(b); }
+});
+document.querySelectorAll("[data-modal-close]").forEach(i=>i.addEventListener("click",closeServiceModal));
+document.getElementById("service-modal-book").addEventListener("click",e=>{e.preventDefault();closeServiceModal();openBooking(selectedService);});
+document.getElementById("service-modal-whatsapp").addEventListener("click",()=>{
+  if(!openWhatsApp(`مرحباً، أرغب في الاستفسار عن خدمة ${selectedService} وحجز موعد للاستشارة.`)){ closeServiceModal(); contactMessage("رقم واتساب غير متاح بعد."); }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){ if(serviceModal.classList.contains("is-open")) closeServiceModal(); document.querySelectorAll(".gallery-button").forEach(i=>i.classList.remove("is-expanded")); }});
+document.querySelectorAll(".gallery-button").forEach(b=>b.addEventListener("click",()=>{
+  const ex=b.classList.contains("is-expanded");
+  document.querySelectorAll(".gallery-button").forEach(i=>i.classList.remove("is-expanded"));
+  if(!ex) b.classList.add("is-expanded");
+}));
+
+
+if (window.lucide) lucide.createIcons();
+
+// ====== الحجز ======
+const bookingModal = document.getElementById("booking");
+const form = document.getElementById("booking-form");
+const serviceSelect = document.getElementById("preferred-service");
+function openBooking(service=""){
+  if(service) serviceSelect.value = service;
+  bookingModal.classList.add("is-open"); document.body.style.overflow="hidden";
+}
+function closeBooking(){ bookingModal.classList.remove("is-open"); document.body.style.overflow=""; }
+document.querySelectorAll('a[href="#booking"]').forEach(l=>l.addEventListener("click",e=>{e.preventDefault();openBooking();}));
+bookingModal.addEventListener("click",e=>{if(e.target===bookingModal)closeBooking();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bookingModal.classList.contains("is-open"))closeBooking();});
+const servicesTrack = document.getElementById("services-track");
+document.querySelector("[data-services-prev]")?.addEventListener("click",()=>servicesTrack.scrollBy({left:-360,behavior:"smooth"}));
+document.querySelector("[data-services-next]")?.addEventListener("click",()=>servicesTrack.scrollBy({left:360,behavior:"smooth"}));
+const dateInput = document.getElementById("preferred-date");
+dateInput.min = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const bookingStatus = document.getElementById("booking-status");
+function showBookingStatus(t,ok){ bookingStatus.textContent=t; bookingStatus.classList.remove("hidden"); bookingStatus.style.color = ok?"#277b75":"#a13f3f"; }
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!form.reportValidity()) return;
+  const phone = document.getElementById("patient-phone").value.trim();
+  if(!/^[+٠-٩0-9()\-\s]{7,25}$/.test(phone)){ showBookingStatus("يرجى إدخال رقم هاتف صالح.",false); return; }
+  const msg = [
+    "طلب حجز موعد جديد:",
+    "الاسم: "+document.getElementById("patient-name").value.trim(),
+    "الهاتف: "+phone,
+    "الخدمة: "+serviceSelect.value,
+    "نوع المريض: "+document.getElementById("patient-type").value,
+    "التاريخ المفضل: "+dateInput.value,
+    "الوقت المفضل: "+document.getElementById("preferred-time").value,
+    "ملاحظات: "+(document.getElementById("additional-message").value.trim()||"-")
+  ].join("\n");
+  if(openWhatsApp(msg)){ form.reset(); showBookingStatus("تم تجهيز طلبك على واتساب. الحجز غير مؤكد حتى تتواصل معك العيادة.",true); }
+  else showBookingStatus("لم يُضف رقم واتساب العيادة بعد (clinicContact.whatsapp داخل الملف)، لذلك لا يمكن إرسال الطلب.",false);
+});
+</script>
+<div data-zakio-demo style="position:fixed;bottom:12px;left:12px;z-index:2147483000;background:#0F1A22;color:#fff;font:700 12px Cairo,system-ui,sans-serif;padding:6px 12px;border-radius:999px;opacity:.92">نموذج · ZAKIO</div><script data-zakio-hook>(function(){var W="https://client-editor.moamr535.workers.dev",P="demo-clinic";
+function post(p,b){try{return fetch(W+p,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b),keepalive:true})}catch(e){}}
+post("/api/visit",{page:P});
+document.addEventListener("submit",function(ev){var f=ev.target;if(!f||f.tagName!=="FORM")return;ev.preventDefault();ev.stopImmediatePropagation();
+var o={name:"",phone:"",email:"",message:"",website:""},extra=[];
+Array.prototype.forEach.call(f.elements,function(el){if(!el.name&&!el.id&&el.type!=="tel"&&el.type!=="email")return;var t=(el.type||"").toLowerCase();if(t==="submit"||t==="button"||t==="hidden"||t==="password"||t==="file")return;if((t==="checkbox"||t==="radio")&&!el.checked)return;var v=String(el.value||"").trim();if(!v)return;var k=((el.name||"")+" "+(el.id||"")+" "+(el.getAttribute("placeholder")||"")).toLowerCase();
+if(t==="email"||/mail|ايميل|إيميل|بريد/.test(k)){if(!o.email)o.email=v;else extra.push(v)}
+else if(t==="tel"||/phone|mobile|tel|whats|هاتف|موبايل|تليفون|واتس|رقم/.test(k)){if(!o.phone)o.phone=v;else extra.push(v)}
+else if(/name|اسم/.test(k)&&!o.name){o.name=v}
+else if(el.tagName==="TEXTAREA"||/msg|message|note|رسال|ملاحظ/.test(k)){o.message+=(o.message?"\n":"")+v}
+else{extra.push(((el.getAttribute("placeholder")||el.name||el.id||"")+": "+v).replace(/^: /,""))}});
+if(extra.length)o.message=(o.message?o.message+"\n":"")+extra.join(" | ");
+var btn=f.querySelector("[type=submit],button");var old=btn?btn.textContent:"";if(btn){btn.disabled=true}
+function done(ok,msg){if(btn){btn.disabled=false;}
+if(ok){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="padding:18px;border-radius:12px;background:#E8F6EF;color:#0B4F44;font-weight:700;text-align:center;margin:8px 0";d.textContent="وصلنا طلبك. هنكلمك قريب ✓";f.style.display="none";f.parentNode.insertBefore(d,f.nextSibling)}else{alert(msg)}}
+fetch(W+"/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({page:P},o))}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&j.ok)done(true);else if(j.error==="need_contact")done(false,"اكتب رقم موبايلك أو إيميلك علشان نرد عليك.");else done(false,"حصلت مشكلة، جرّب تاني أو كلمنا على الواتساب.")})}).catch(function(){done(false,"مفيش اتصال. جرّب تاني.")});
+},true);})();</script></body>
+</html>
