@@ -189,9 +189,10 @@ input:focus,textarea:focus{outline:2px solid var(--a-soft);border-color:var(--a)
 #imp .im button{font-family:inherit;font-size:.78rem;font-weight:700;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer}
 #imp .sec{font-size:.78rem;font-weight:800;color:var(--a);margin:10px 2px 0}
 #imp .lim{font-size:.74rem;color:#6B5518;background:#FFF8E6;border:1px solid #F3E2B4;border-radius:10px;padding:8px 10px}
+#imp .tabs{display:flex;gap:6px;flex-wrap:wrap}#imp .tabs button{font-family:inherit;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}#imp .tabs button.on{background:var(--a);color:#fff;border-color:var(--a)}#imp .cr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}#imp .cr button{font-family:inherit;font-size:.76rem;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}#imp .cl{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--ink2)}#imp .cl input{width:30px;height:24px;border:0;padding:0;background:none}#imp .tx,#imp .fs{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-family:inherit;font-size:.88rem}#imp .hint{font-size:.7rem;color:var(--mute);margin-top:4px}#imp .bt{font-size:.88rem;cursor:pointer}
 @media(min-width:960px){#imp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#imp .pv iframe{height:calc(100vh - 150px)}}
 </style>
-<main id="imp"><section class="pv"><iframe id="impFrame" title="معاينة"></iframe></section><section class="lst"><div class="tools"><input id="impQ" type="search" placeholder="دوّر على نص أو صورة"></div><div class="lim">بتعدّل النصوص والصور اللي بتظهر في الصفحة. التعديل على الشكل نفسه (الألوان والترتيب) مش متاح من هنا.</div><div id="impList"></div></section></main>
+<main id="imp"><section class="pv"><iframe id="impFrame" title="معاينة"></iframe></section><section class="lst"><div class="tools"><input id="impQ" type="search" placeholder="دوّر على نص"></div><div id="impTabs" class="tabs"><button class="on" data-t="text">النصوص</button><button data-t="img">الصور</button><button data-t="link">الروابط</button><button data-t="block">العناصر المتكررة</button><button data-t="font">الخط</button></div><div class="lim">بتعدّل النصوص والصور والروابط والألوان، وتنسخ أو تحذف العناصر المتكررة (كروت، قوائم). ترتيب الأقسام وتصميمها نفسه مش متاح من هنا.</div><div id="impList"></div></section></main>
 <div class="savebar" id="savebar" hidden>
   <div class="st" id="state">لسه مفيش تعديل</div>
   <button class="save" id="save" type="button">حفظ التعديل</button>
@@ -498,9 +499,10 @@ $('save').onclick = async () => {
 };
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
-/* ---------- imported pages: edit text and images in place ---------- */
-const IMP = { doc: null, items: [], snap: new Map() };
+/* ---------- imported pages: edit text, images, links, colors, and repeated blocks in place ---------- */
+const IMP = { doc: null, items: [], snap: new Map(), tab: 'text', newDups: [], font: '', fontDirty: false };
 const IMP_SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE','SVG','TEXTAREA','HEAD','TITLE','OPTION','IFRAME','CODE']);
+const IMP_FONTS = ['Cairo','Tajawal','Almarai','IBM Plex Sans Arabic','Noto Kufi Arabic'];
 function impPath(el, d) {
   if (el.id && /^[A-Za-z][\w-]*$/.test(el.id) && d.querySelectorAll('#' + el.id).length === 1) return '#' + el.id;
   const parts = [];
@@ -514,41 +516,48 @@ function impPath(el, d) {
   parts.unshift('body');
   return parts.join('>');
 }
-function impSection(el) {
-  let n = el;
-  while (n && n.nodeType === 1) { if (n.tagName === 'SECTION' || n.tagName === 'HEADER' || n.tagName === 'FOOTER' || n.tagName === 'NAV') { return n.getAttribute('aria-label') || n.id || n.tagName.toLowerCase(); } n = n.parentNode; }
-  return '';
-}
-const IMP_SEC = { header: 'الهيدر', nav: 'القائمة', footer: 'الفوتر', hero: 'الواجهة' };
+const impOk = el => !el.closest('[data-zakio-demo],svg,script,style,noscript,template,head');
+function impRgb2hex(c) { const m = String(c).match(/\d+(\.\d+)?/g); if (!m || m.length < 3) return '#000000'; return '#' + m.slice(0, 3).map(x => Math.round(+x).toString(16).padStart(2, '0')).join(''); }
 function impCollect(d) {
   const items = [];
   const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
-  const seen = new Map();
   let n;
   while ((n = w.nextNode())) {
     if (!/\S/.test(n.nodeValue)) continue;
     const el = n.parentNode;
-    if (!el || IMP_SKIP.has(el.tagName.toUpperCase()) || el.closest('[data-zakio-demo],svg,script,style,noscript,template')) continue;
+    if (!el || IMP_SKIP.has(el.tagName.toUpperCase()) || !impOk(el)) continue;
     const kids = Array.prototype.filter.call(el.childNodes, c => c.nodeType === 3 && /\S/.test(c.nodeValue));
-    const t = kids.indexOf(n);
-    items.push({ k: 'text', node: n, el, p: impPath(el, d), t, sec: impSection(el) });
+    items.push({ k: 'text', node: n, el, p: impPath(el, d), t: kids.indexOf(n) });
   }
-  d.querySelectorAll('img').forEach(el => { const src = el.getAttribute('src'); if (src && !/^data:image\/gif/.test(src) && !el.closest('[data-zakio-demo]')) items.push({ k: 'img', el, p: impPath(el, d), t: 0, sec: impSection(el) }); });
+  d.querySelectorAll('img').forEach(el => { const src = el.getAttribute('src'); if (src && !/^data:image\/gif/.test(src) && impOk(el)) items.push({ k: 'img', el, p: impPath(el, d), t: 0 }); });
   let bgc = 0;
   d.querySelectorAll('body *').forEach(el => {
-    if (bgc > 60 || IMP_SKIP.has(el.tagName.toUpperCase()) || el.tagName === 'IMG') return;
+    if (bgc > 60 || IMP_SKIP.has(el.tagName.toUpperCase()) || el.tagName === 'IMG' || !impOk(el)) return;
     const b = d.defaultView.getComputedStyle(el).backgroundImage;
     const m = b && b.match(/url\(["']?([^"')]+)["']?\)/);
-    if (m && !/^data:image\/(svg|gif)/.test(m[1])) { bgc++; items.push({ k: 'bg', el, p: impPath(el, d), t: 0, sec: impSection(el), url: m[1] }); }
+    if (m && !/^data:image\/(svg|gif)/.test(m[1])) { bgc++; items.push({ k: 'bg', el, p: impPath(el, d), t: 0, url: m[1] }); }
+  });
+  d.querySelectorAll('a[href]').forEach(el => { if (impOk(el) && !el.closest('#mobile-menu')) items.push({ k: 'link', el, p: impPath(el, d), t: 0 }); });
+  /* repeated blocks: siblings that share a tag and class (cards, list items, rows) */
+  const seen = new Set();
+  d.querySelectorAll('body *').forEach(el => {
+    const par = el.parentNode;
+    if (!par || par === d.body || par === d.documentElement || seen.has(el) || !impOk(el) || IMP_SKIP.has(el.tagName.toUpperCase())) return;
+    const sig = el.tagName + '|' + el.className;
+    const same = Array.prototype.filter.call(par.children, c => c.tagName + '|' + c.className === sig);
+    if (same.length < 2 || (!el.className && el.tagName !== 'LI')) return;
+    same.forEach(c => seen.add(c));
+    same.forEach(c => { if (/\S/.test(c.textContent) || c.querySelector('img')) items.push({ k: 'block', el: c, p: impPath(c, d), t: 0, clone: c.hasAttribute('data-zk-clone') }); });
   });
   return items;
 }
-function impVal(it) { return it.k === 'text' ? it.node.nodeValue : it.k === 'img' ? (it.el.currentSrc || it.el.getAttribute('src')) : it.url; }
+function impVal(it) { return it.k === 'text' ? it.node.nodeValue : it.k === 'img' ? (it.el.currentSrc || it.el.getAttribute('src')) : it.k === 'bg' ? it.url : it.k === 'link' ? it.el.getAttribute('href') : ''; }
 function impStateText() {
-  const c = IMP.items.filter(i => i.dirty).length;
+  const c = IMP.items.filter(i => i.dirty || i.edits && i.edits.size).length + IMP.newDups.length + (IMP.fontDirty ? 1 : 0);
   $('state').innerHTML = c ? `<b>${c}</b> تعديل لسه ما اتحفظش` : 'لسه مفيش تعديل';
   $('save').disabled = !c;
 }
+function impTouch(it, w) { it.dirty = true; if (w) w.classList.add('chg'); impStateText(); }
 function impShrink(file) {
   return new Promise((res, rej) => {
     const r = new FileReader();
@@ -556,34 +565,109 @@ function impShrink(file) {
     r.onerror = rej; r.readAsDataURL(file);
   });
 }
+function impEdit(it, kind, attrName, val) { (it.edits = it.edits || new Map()).set(kind + '|' + (attrName || ''), { k: kind, a: attrName || undefined, v: val }); }
+function impMk(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function impColorRow(it, w, withBg) {
+  const row = impMk('div', 'cr');
+  const cs = getComputedStyle ? it.el.ownerDocument.defaultView.getComputedStyle(it.el) : null;
+  const mkc = (label, prop) => {
+    const l = impMk('label', 'cl', label); const i = document.createElement('input'); i.type = 'color'; i.value = impRgb2hex(cs[prop]);
+    i.oninput = () => { it.el.style[prop] = i.value; impEdit(it, 'css', prop, i.value); impTouch(it, w); };
+    l.appendChild(i); return l;
+  };
+  row.appendChild(mkc('لون النص', 'color'));
+  if (withBg) row.appendChild(mkc('لون الخلفية', 'backgroundColor'));
+  if (!withBg) {
+    const mkb = (t, dlt) => { const b = impMk('button', '', t); b.type = 'button'; b.onclick = () => { const cur = parseFloat(it.el.ownerDocument.defaultView.getComputedStyle(it.el).fontSize) || 16; const nv = Math.max(8, Math.min(140, Math.round(cur + dlt))) + 'px'; it.el.style.fontSize = nv; impEdit(it, 'css', 'fontSize', nv); impTouch(it, w); }; return b; };
+    row.append(mkb('A−', -2), mkb('A+', 2));
+  }
+  return row;
+}
 function impRender() {
   const box = $('impList'); box.innerHTML = '';
-  let lastSec = null;
-  IMP.items.forEach((it, idx) => {
-    if (it.sec !== lastSec) { lastSec = it.sec; const h = document.createElement('div'); h.className = 'sec'; h.textContent = IMP_SEC[it.sec] || (it.sec ? '' : ''); if (h.textContent) box.appendChild(h); }
-    const w = document.createElement('div'); w.className = 'it'; w.dataset.i = idx;
+  const tab = IMP.tab;
+  if (tab === 'font') {
+    const w = impMk('div', 'it'); w.append(impMk('label', '', 'خط الصفحة كلها'));
+    const sel = document.createElement('select'); sel.className = 'fs';
+    [['', 'زي ما هو']].concat(IMP_FONTS.map(f => [f, f])).forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); });
+    sel.value = IMP.font;
+    sel.onchange = () => { IMP.font = sel.value; IMP.fontDirty = true; impTouch({}, w); impApplyFontPreview(); };
+    w.append(sel, impMk('div', 'hint', 'الخط ده بيتطبق على النصوص. الأيقونات بتفضل زي ما هي.'));
+    box.appendChild(w); return;
+  }
+  const q = $('impQ').value.trim().toLowerCase();
+  IMP.items.filter(it => (tab === 'text' && it.k === 'text') || (tab === 'img' && (it.k === 'img' || it.k === 'bg')) || (tab === 'link' && it.k === 'link') || (tab === 'block' && it.k === 'block')).forEach(it => {
+    const w = impMk('div', 'it' + (it.dirty ? ' chg' : ''));
     if (it.k === 'text') {
-      const lb = document.createElement('label'); lb.textContent = 'نص';
+      if (q && !it.node.nodeValue.toLowerCase().includes(q)) return;
       const ta = document.createElement('textarea'); ta.value = it.node.nodeValue.trim(); ta.rows = Math.min(6, Math.max(1, Math.ceil(ta.value.length / 38)));
-      ta.oninput = () => { const lead = it.node.nodeValue.match(/^\s*/)[0], tail = it.node.nodeValue.match(/\s*$/)[0]; it.node.nodeValue = lead + ta.value + tail; it.dirty = ta.value !== IMP.snap.get(it); w.classList.toggle('chg', it.dirty); impStateText(); };
+      ta.oninput = () => { const lead = it.node.nodeValue.match(/^\s*/)[0], tail = it.node.nodeValue.match(/\s*$/)[0]; it.node.nodeValue = lead + ta.value + tail; impEdit(it, 'text', '', it.node.nodeValue); impTouch(it, w); };
       ta.onfocus = () => { try { it.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); it.el.style.outline = '2px solid #0F6B5C'; } catch (e) {} };
       ta.onblur = () => { it.el.style.outline = ''; };
-      w.append(lb, ta);
-    } else {
-      const lb = document.createElement('label'); lb.textContent = it.k === 'img' ? 'صورة' : 'صورة خلفية';
-      const row = document.createElement('div'); row.className = 'im';
-      const th = document.createElement('img'); th.src = IMP.snap.get(it); th.alt = '';
+      w.append(impMk('label', '', 'نص'), ta, impColorRow(it, w, false));
+    } else if (it.k === 'img' || it.k === 'bg') {
+      const row = impMk('div', 'im');
+      const th = document.createElement('img'); th.src = IMP.snap.get(it) || impVal(it); th.alt = '';
       const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/png,image/jpeg,image/webp'; inp.hidden = true;
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'غيّر الصورة'; b.onclick = () => inp.click();
-      inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const u = await impShrink(f); it.newVal = u; it.dirty = true; th.src = u; if (it.k === 'img') { it.el.removeAttribute('srcset'); it.el.setAttribute('src', u); } else it.el.style.backgroundImage = 'url("' + u + '")'; w.classList.add('chg'); impStateText(); try { it.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } catch (e) { toast('الصورة دي مش شغالة. جرّب صورة تانية.', true); } };
-      row.append(th, b, inp); w.append(lb, row);
+      const b = impMk('button', '', 'غيّر الصورة'); b.type = 'button'; b.onclick = () => inp.click();
+      inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const u = await impShrink(f); impEdit(it, it.k, '', u); th.src = u; if (it.k === 'img') { it.el.removeAttribute('srcset'); it.el.setAttribute('src', u); } else it.el.style.backgroundImage = 'url("' + u + '")'; impTouch(it, w); try { it.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } catch (e) { toast('الصورة دي مش شغالة. جرّب صورة تانية.', true); } };
+      row.append(th, b, inp); w.append(impMk('label', '', it.k === 'img' ? 'صورة' : 'صورة خلفية'), row);
+      if (it.k === 'img') {
+        const al = document.createElement('input'); al.type = 'text'; al.className = 'tx'; al.placeholder = 'وصف الصورة (alt)'; al.value = it.el.getAttribute('alt') || '';
+        al.oninput = () => { it.el.setAttribute('alt', al.value); impEdit(it, 'attr', 'alt', al.value); impTouch(it, w); };
+        w.appendChild(al);
+      }
+    } else if (it.k === 'link') {
+      const txt = (it.el.textContent || '').trim().slice(0, 40) || 'رابط';
+      if (q && !(txt + (it.el.getAttribute('href') || '')).toLowerCase().includes(q)) return;
+      const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'tx'; inp.dir = 'ltr'; inp.value = it.el.getAttribute('href') || '';
+      const msg = impMk('div', 'hint', 'يقبل: https:// أو tel: أو mailto: أو #قسم');
+      inp.oninput = () => { const v = inp.value.trim(); const ok = /^(https:\/\/[^\s"'<>\\]+|tel:[+0-9 ()\-]+|mailto:[^\s"'<>\\]+|#[\w\-]*|[\w.\/\-]+)$/.test(v); inp.style.borderColor = ok ? '' : '#B3261E'; if (!ok) return; it.el.setAttribute('href', v); impEdit(it, 'attr', 'href', v); impTouch(it, w); };
+      w.append(impMk('label', '', 'رابط: ' + txt), inp, msg);
+    } else if (it.k === 'block') {
+      const hid = it.el.getAttribute('data-zk-hid') === '1' || it.el.style.display === 'none';
+      const txt = (it.el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70) || '(صورة)';
+      if (q && !txt.toLowerCase().includes(q)) return;
+      const t = impMk('div', 'bt', txt); if (hid) t.style.opacity = .45;
+      const row = impMk('div', 'cr');
+      const bd = impMk('button', '', hid ? 'رجّعه' : 'احذف'); bd.type = 'button';
+      bd.onclick = () => { const nh = !(it.el.getAttribute('data-zk-hid') === '1'); if (nh) { it.el.style.setProperty('display', 'none', 'important'); it.el.setAttribute('data-zk-hid', '1'); } else { it.el.style.removeProperty('display'); it.el.removeAttribute('data-zk-hid'); } impEdit(it, 'del', '', nh ? '1' : '0'); impTouch(it); impRender(); };
+      const bc = impMk('button', '', 'انسخه'); bc.type = 'button';
+      bc.onclick = () => impDup(it);
+      row.append(bc, bd);
+      const l = impMk('label', 'cl', 'لون الخلفية'); const ci = document.createElement('input'); ci.type = 'color'; ci.value = impRgb2hex(it.el.ownerDocument.defaultView.getComputedStyle(it.el).backgroundColor);
+      ci.oninput = () => { it.el.style.backgroundColor = ci.value; impEdit(it, 'css', 'backgroundColor', ci.value); impTouch(it, w); };
+      l.appendChild(ci); row.appendChild(l);
+      w.append(impMk('label', '', it.clone ? 'عنصر منسوخ' : 'عنصر متكرر'), t, row);
+      t.onclick = () => { try { it.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} };
     }
     box.appendChild(w);
   });
+  if (!box.children.length) box.appendChild(impMk('div', 'hint', 'مفيش حاجة هنا.'));
 }
-function impFilter() {
-  const q = $('impQ').value.trim().toLowerCase();
-  $('impList').querySelectorAll('.it').forEach(w => { const ta = w.querySelector('textarea'); w.style.display = !q || (ta && ta.value.toLowerCase().includes(q)) ? '' : 'none'; });
+function impApplyFontPreview() {
+  const d = IMP.doc; if (!d) return;
+  let st = d.getElementById('zk-font');
+  if (!IMP.font) { if (st) st.textContent = ''; return; }
+  if (!st) { st = d.createElement('style'); st.id = 'zk-font'; d.head.appendChild(st); }
+  if (!d.getElementById('zk-font-link-' + IMP.font.replace(/ /g, '_'))) { const l = d.createElement('link'); l.id = 'zk-font-link-' + IMP.font.replace(/ /g, '_'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + IMP.font.replace(/ /g, '+') + ':wght@400;500;700&display=swap'; d.head.appendChild(l); }
+  st.textContent = 'body,body :where(p,h1,h2,h3,h4,h5,h6,a,li,button,input,textarea,select,label,div,span):not([class*="fa"]):not([class*="icon"]):not([class*="lucide"]){font-family:"' + IMP.font + '",system-ui,sans-serif!important}';
+}
+function impDup(it) {
+  const el = it.el, par = el.parentNode;
+  if (!par || par === IMP.doc.body) return;
+  const path = it.p;
+  const c = el.cloneNode(true); c.removeAttribute('id');
+  c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); c.querySelectorAll('script').forEach(n => n.remove());
+  c.setAttribute('data-zk-clone', '1'); par.appendChild(c);
+  IMP.newDups.push({ k: 'dup', p: path, v: '1' });
+  /* new elements only add items at the end of their parent, so every saved path stays valid */
+  const fresh = impCollect(IMP.doc);
+  const old = new Map(); IMP.items.forEach(i => old.set(i.k + '|' + (i.node || i.el).constructor.name + '|' + i.p + '|' + i.t, i));
+  IMP.items = fresh.map(f => { const o = IMP.items.find(i => i.k === f.k && i.el === f.el && i.node === f.node); if (o) { o.p = f.p; o.t = f.t; return o; } IMP.snap.set(f, impVal(f)); f.fresh = true; return f; });
+  impStateText(); impRender();
+  try { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  toast('اتنسخ العنصر في آخر القسم. عدّل نصه وصورته من التبويبات.');
 }
 async function startImported(rec) {
   $('boot').hidden = true; $('gate').hidden = true; $('pick').hidden = true; $('app').hidden = true;
@@ -596,24 +680,28 @@ async function startImported(rec) {
   await new Promise(r => setTimeout(r, 2800));
   const d = fr.contentDocument;
   IMP.doc = d;
-  /* the editor works on the page's own text, so freeze the page's behaviour while editing */
   const st = d.createElement('style'); st.textContent = '*{scroll-behavior:auto!important}[data-zakio-demo]{display:none!important}'; d.head.appendChild(st);
+  const fe = (rec.edits || []).find(e => e.k === 'font'); IMP.font = fe ? fe.v : '';
   IMP.items = impCollect(d);
   IMP.items.forEach(it => IMP.snap.set(it, impVal(it)));
   impRender();
-  $('impQ').oninput = impFilter;
+  $('impQ').oninput = impRender;
+  document.querySelectorAll('#impTabs button').forEach(b => { b.onclick = () => { IMP.tab = b.dataset.t; document.querySelectorAll('#impTabs button').forEach(x => x.classList.toggle('on', x === b)); impRender(); }; });
   $('save').onclick = impSave;
   impStateText();
 }
 async function impSave() {
-  const ch = IMP.items.filter(i => i.dirty);
-  if (!ch.length) return;
+  const edits = [];
+  IMP.newDups.forEach(e => edits.push(e));
+  IMP.items.forEach(it => { if (it.edits) it.edits.forEach(e => edits.push({ p: it.p, t: it.t, k: e.k, a: e.a, v: e.v })); });
+  if (IMP.fontDirty) edits.push({ k: 'font', v: IMP.font });
+  if (!edits.length) return;
   $('save').disabled = true; $('state').textContent = 'بنحفظ…';
-  const edits = ch.map(i => ({ p: i.p, k: i.k, t: i.t, v: i.k === 'text' ? i.node.nodeValue : (i.newVal || impVal(i)) }));
   const r = await api('/api/save', authBody({ edits }));
   if (r.status === 200 && r.body.ok) {
-    ch.forEach(i => { i.dirty = false; IMP.snap.set(i, i.k === 'text' ? i.node.nodeValue : impVal(i)); });
-    $('impList').querySelectorAll('.chg').forEach(w => w.classList.remove('chg'));
+    IMP.newDups = []; IMP.fontDirty = false;
+    IMP.items.forEach(it => { it.dirty = false; it.edits = null; IMP.snap.set(it, impVal(it)); });
+    impRender();
     toast('اتحفظ. التعديل هيظهر على الصفحة خلال دقيقة تقريبًا.');
   } else if (r.status === 413) { toast('الصورة كبيرة. جرّب صورة أصغر.', true); }
   else { toast('معرفناش نحفظ. جرّب تاني.', true); }
