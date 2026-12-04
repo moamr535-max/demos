@@ -386,6 +386,7 @@ async function loadPage() {
   if (r.status === 403 || r.status === 404) return dead();
   if (r.status !== 200 || !r.body.record) return dead('مش قادرين نوصل للسيرفر دلوقتي. جرّب تحدّث الصفحة بعد شوية.');
   record = r.body.record;
+  if (record.source === 'imported') return dead('الصفحة دي مصمّمة خصيصًا ليك، والتعديل عليها بيتم من عندنا. كلّمنا على الواتساب وهنعدّلها. طلبات العملاء بتوصلك على لوحة المتابعة.');
   if (record.slug && !SLUG) history.replaceState(null, '', `${location.pathname}?p=${record.slug}`);
   await fillForm(record);
   $('boot').hidden = true; $('gate').hidden = true; $('pick').hidden = true;
