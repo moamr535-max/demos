@@ -495,10 +495,10 @@ form.addEventListener("submit",e=>{
   else showBookingStatus("لم يُضف رقم واتساب العيادة بعد (clinicContact.whatsapp داخل الملف)، لذلك لا يمكن إرسال الطلب.",false);
 });
 </script>
-<div data-zakio-demo style="position:fixed;bottom:12px;left:12px;z-index:2147483000;background:#0F1A22;color:#fff;font:700 12px Cairo,system-ui,sans-serif;padding:6px 12px;border-radius:999px;opacity:.92">نموذج · ZAKIO</div><script data-zakio-hook>(function(){var W="https://client-editor.moamr535.workers.dev",P="demo-clinic";
+<div data-zakio-demo style="position:fixed;bottom:12px;left:12px;z-index:2147483000;background:#0F1A22;color:#fff;font:700 12px Cairo,system-ui,sans-serif;padding:6px 12px;border-radius:999px;opacity:.92">نموذج · ZAKIO</div><script src="zk-edits.js"></script><script data-zakio-hook>(function(){var W="https://client-editor.moamr535.workers.dev",P="demo-clinic";
 function post(p,b){try{return fetch(W+p,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b),keepalive:true})}catch(e){}}
-post("/api/visit",{page:P});
-document.addEventListener("submit",function(ev){var f=ev.target;if(!f||f.tagName!=="FORM")return;ev.preventDefault();ev.stopImmediatePropagation();
+var ED=/[?&]edit=1/.test(location.search);if(!ED)post("/api/visit",{page:P});
+document.addEventListener("submit",function(ev){var f=ev.target;if(!f||f.tagName!=="FORM")return;ev.preventDefault();ev.stopImmediatePropagation();if(ED)return;
 var o={name:"",phone:"",email:"",message:"",website:""},extra=[];
 Array.prototype.forEach.call(f.elements,function(el){if(!el.name&&!el.id&&el.type!=="tel"&&el.type!=="email")return;var t=(el.type||"").toLowerCase();if(t==="submit"||t==="button"||t==="hidden"||t==="password"||t==="file")return;if((t==="checkbox"||t==="radio")&&!el.checked)return;var v=String(el.value||"").trim();if(!v)return;var k=((el.name||"")+" "+(el.id||"")+" "+(el.getAttribute("placeholder")||"")).toLowerCase();
 if(t==="email"||/mail|ايميل|إيميل|بريد/.test(k)){if(!o.email)o.email=v;else extra.push(v)}
