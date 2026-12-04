@@ -5,9 +5,16 @@
   "slug": "demo-clinic",
   "name": "نموذج - عيادة الأسنان",
   "themeLabel": "مستورد",
-  "saved": "2026-12-04T23:00:10.779Z",
+  "saved": "2026-12-04T23:15:32.061Z",
   "data": {
     "name": "نموذج - عيادة الأسنان"
   },
-  "edits": []
+  "edits": [
+    {
+      "p": "#home>div:nth-child(1)>div:nth-child(1)>h1:nth-child(2)",
+      "k": "text",
+      "t": 0,
+      "v": "ابتسامتك تستحق عناية استثنائية"
+    }
+  ]
 }

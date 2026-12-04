@@ -1,4 +1,4 @@
-window.__ZK_EDITS=[];
+window.__ZK_EDITS=[{"p":"#home>div:nth-child(1)>div:nth-child(1)>h1:nth-child(2)","k":"text","t":0,"v":"ابتسامتك تستحق عناية استثنائية"}];
 (function(){var E=window.__ZK_EDITS||[];
 function tn(el){var o=[],c=el.childNodes;for(var i=0;i<c.length;i++){if(c[i].nodeType===3&&/\S/.test(c[i].nodeValue))o.push(c[i]);}return o;}
 function apply(){E.forEach(function(e){var el;try{el=document.querySelector(e.p);}catch(x){return;}if(!el)return;
