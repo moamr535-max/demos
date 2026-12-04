@@ -172,6 +172,26 @@ input:focus,textarea:focus{outline:2px solid var(--a-soft);border-color:var(--a)
   </section>
 </main>
 
+<style>
+#imp{display:none;grid-template-columns:1fr;gap:14px;padding:14px;max-width:1280px;margin-inline:auto}
+#imp.on{display:grid}
+#imp .pv{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:sticky;top:70px;align-self:start}
+#imp .pv iframe{width:100%;height:60vh;border:0;display:block}
+#imp .lst{display:grid;gap:10px;align-content:start}
+#imp .tools{display:flex;gap:8px;align-items:center;position:sticky;top:60px;z-index:5;background:var(--bg);padding:6px 0}
+#imp .tools input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:inherit}
+#imp .it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+#imp .it.chg{border-color:var(--a);box-shadow:0 0 0 2px var(--a-soft)}
+#imp .it label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mute);margin-bottom:5px}
+#imp .it textarea{width:100%;font-family:inherit;font-size:.92rem;padding:8px 10px;border:1px solid var(--line);border-radius:9px;resize:vertical;min-height:40px}
+#imp .im{display:flex;gap:10px;align-items:center}
+#imp .im img,#imp .im .th{width:84px;height:62px;object-fit:cover;border-radius:9px;background:var(--a-soft);flex:0 0 auto;border:1px solid var(--line)}
+#imp .im button{font-family:inherit;font-size:.78rem;font-weight:700;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#imp .sec{font-size:.78rem;font-weight:800;color:var(--a);margin:10px 2px 0}
+#imp .lim{font-size:.74rem;color:#6B5518;background:#FFF8E6;border:1px solid #F3E2B4;border-radius:10px;padding:8px 10px}
+@media(min-width:960px){#imp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#imp .pv iframe{height:calc(100vh - 150px)}}
+</style>
+<main id="imp"><section class="pv"><iframe id="impFrame" title="معاينة"></iframe></section><section class="lst"><div class="tools"><input id="impQ" type="search" placeholder="دوّر على نص أو صورة"></div><div class="lim">بتعدّل النصوص والصور اللي بتظهر في الصفحة. التعديل على الشكل نفسه (الألوان والترتيب) مش متاح من هنا.</div><div id="impList"></div></section></main>
 <div class="savebar" id="savebar" hidden>
   <div class="st" id="state">لسه مفيش تعديل</div>
   <button class="save" id="save" type="button">حفظ التعديل</button>
@@ -386,7 +406,7 @@ async function loadPage() {
   if (r.status === 403 || r.status === 404) return dead();
   if (r.status !== 200 || !r.body.record) return dead('مش قادرين نوصل للسيرفر دلوقتي. جرّب تحدّث الصفحة بعد شوية.');
   record = r.body.record;
-  if (record.source === 'imported') return dead('الصفحة دي مصمّمة خصيصًا ليك، والتعديل عليها بيتم من عندنا. كلّمنا على الواتساب وهنعدّلها. طلبات العملاء بتوصلك على لوحة المتابعة.');
+  if (record.source === 'imported') return startImported(record);
   if (record.slug && !SLUG) history.replaceState(null, '', `${location.pathname}?p=${record.slug}`);
   await fillForm(record);
   $('boot').hidden = true; $('gate').hidden = true; $('pick').hidden = true;
@@ -477,6 +497,128 @@ $('save').onclick = async () => {
   }
 };
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- imported pages: edit text and images in place ---------- */
+const IMP = { doc: null, items: [], snap: new Map() };
+const IMP_SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE','SVG','TEXTAREA','HEAD','TITLE','OPTION','IFRAME','CODE']);
+function impPath(el, d) {
+  if (el.id && /^[A-Za-z][\w-]*$/.test(el.id) && d.querySelectorAll('#' + el.id).length === 1) return '#' + el.id;
+  const parts = [];
+  let n = el;
+  while (n && n.nodeType === 1 && n !== d.body) {
+    if (n.id && /^[A-Za-z][\w-]*$/.test(n.id) && d.querySelectorAll('#' + n.id).length === 1) { parts.unshift('#' + n.id); return parts.join('>'); }
+    const i = Array.prototype.indexOf.call(n.parentNode.children, n) + 1;
+    parts.unshift(n.tagName.toLowerCase() + ':nth-child(' + i + ')');
+    n = n.parentNode;
+  }
+  parts.unshift('body');
+  return parts.join('>');
+}
+function impSection(el) {
+  let n = el;
+  while (n && n.nodeType === 1) { if (n.tagName === 'SECTION' || n.tagName === 'HEADER' || n.tagName === 'FOOTER' || n.tagName === 'NAV') { return n.getAttribute('aria-label') || n.id || n.tagName.toLowerCase(); } n = n.parentNode; }
+  return '';
+}
+const IMP_SEC = { header: 'الهيدر', nav: 'القائمة', footer: 'الفوتر', hero: 'الواجهة' };
+function impCollect(d) {
+  const items = [];
+  const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+  const seen = new Map();
+  let n;
+  while ((n = w.nextNode())) {
+    if (!/\S/.test(n.nodeValue)) continue;
+    const el = n.parentNode;
+    if (!el || IMP_SKIP.has(el.tagName.toUpperCase()) || el.closest('[data-zakio-demo],svg,script,style,noscript,template')) continue;
+    const kids = Array.prototype.filter.call(el.childNodes, c => c.nodeType === 3 && /\S/.test(c.nodeValue));
+    const t = kids.indexOf(n);
+    items.push({ k: 'text', node: n, el, p: impPath(el, d), t, sec: impSection(el) });
+  }
+  d.querySelectorAll('img').forEach(el => { const src = el.getAttribute('src'); if (src && !/^data:image\/gif/.test(src) && !el.closest('[data-zakio-demo]')) items.push({ k: 'img', el, p: impPath(el, d), t: 0, sec: impSection(el) }); });
+  let bgc = 0;
+  d.querySelectorAll('body *').forEach(el => {
+    if (bgc > 60 || IMP_SKIP.has(el.tagName.toUpperCase()) || el.tagName === 'IMG') return;
+    const b = d.defaultView.getComputedStyle(el).backgroundImage;
+    const m = b && b.match(/url\(["']?([^"')]+)["']?\)/);
+    if (m && !/^data:image\/(svg|gif)/.test(m[1])) { bgc++; items.push({ k: 'bg', el, p: impPath(el, d), t: 0, sec: impSection(el), url: m[1] }); }
+  });
+  return items;
+}
+function impVal(it) { return it.k === 'text' ? it.node.nodeValue : it.k === 'img' ? (it.el.currentSrc || it.el.getAttribute('src')) : it.url; }
+function impStateText() {
+  const c = IMP.items.filter(i => i.dirty).length;
+  $('state').innerHTML = c ? `<b>${c}</b> تعديل لسه ما اتحفظش` : 'لسه مفيش تعديل';
+  $('save').disabled = !c;
+}
+function impShrink(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => { const m = 1600, k = Math.min(1, m / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.86)); }; im.onerror = () => rej(new Error('bad')); im.src = r.result; };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function impRender() {
+  const box = $('impList'); box.innerHTML = '';
+  let lastSec = null;
+  IMP.items.forEach((it, idx) => {
+    if (it.sec !== lastSec) { lastSec = it.sec; const h = document.createElement('div'); h.className = 'sec'; h.textContent = IMP_SEC[it.sec] || (it.sec ? '' : ''); if (h.textContent) box.appendChild(h); }
+    const w = document.createElement('div'); w.className = 'it'; w.dataset.i = idx;
+    if (it.k === 'text') {
+      const lb = document.createElement('label'); lb.textContent = 'نص';
+      const ta = document.createElement('textarea'); ta.value = it.node.nodeValue.trim(); ta.rows = Math.min(6, Math.max(1, Math.ceil(ta.value.length / 38)));
+      ta.oninput = () => { const lead = it.node.nodeValue.match(/^\s*/)[0], tail = it.node.nodeValue.match(/\s*$/)[0]; it.node.nodeValue = lead + ta.value + tail; it.dirty = ta.value !== IMP.snap.get(it); w.classList.toggle('chg', it.dirty); impStateText(); };
+      ta.onfocus = () => { try { it.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); it.el.style.outline = '2px solid #0F6B5C'; } catch (e) {} };
+      ta.onblur = () => { it.el.style.outline = ''; };
+      w.append(lb, ta);
+    } else {
+      const lb = document.createElement('label'); lb.textContent = it.k === 'img' ? 'صورة' : 'صورة خلفية';
+      const row = document.createElement('div'); row.className = 'im';
+      const th = document.createElement('img'); th.src = IMP.snap.get(it); th.alt = '';
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/png,image/jpeg,image/webp'; inp.hidden = true;
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'غيّر الصورة'; b.onclick = () => inp.click();
+      inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const u = await impShrink(f); it.newVal = u; it.dirty = true; th.src = u; if (it.k === 'img') { it.el.removeAttribute('srcset'); it.el.setAttribute('src', u); } else it.el.style.backgroundImage = 'url("' + u + '")'; w.classList.add('chg'); impStateText(); try { it.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } catch (e) { toast('الصورة دي مش شغالة. جرّب صورة تانية.', true); } };
+      row.append(th, b, inp); w.append(lb, row);
+    }
+    box.appendChild(w);
+  });
+}
+function impFilter() {
+  const q = $('impQ').value.trim().toLowerCase();
+  $('impList').querySelectorAll('.it').forEach(w => { const ta = w.querySelector('textarea'); w.style.display = !q || (ta && ta.value.toLowerCase().includes(q)) ? '' : 'none'; });
+}
+async function startImported(rec) {
+  $('boot').hidden = true; $('gate').hidden = true; $('pick').hidden = true; $('app').hidden = true;
+  $('topName').textContent = rec.name || 'تعديل الصفحة';
+  $('imp').classList.add('on'); $('savebar').hidden = false;
+  const fr = $('impFrame');
+  $('openLive').onclick = () => window.open(`${PAGE_BASE}/${rec.slug}/`, '_blank');
+  fr.src = `${PAGE_BASE}/${rec.slug}/?edit=1&t=${Date.now()}`;
+  await new Promise(r => { fr.onload = r; });
+  await new Promise(r => setTimeout(r, 2800));
+  const d = fr.contentDocument;
+  IMP.doc = d;
+  /* the editor works on the page's own text, so freeze the page's behaviour while editing */
+  const st = d.createElement('style'); st.textContent = '*{scroll-behavior:auto!important}[data-zakio-demo]{display:none!important}'; d.head.appendChild(st);
+  IMP.items = impCollect(d);
+  IMP.items.forEach(it => IMP.snap.set(it, impVal(it)));
+  impRender();
+  $('impQ').oninput = impFilter;
+  $('save').onclick = impSave;
+  impStateText();
+}
+async function impSave() {
+  const ch = IMP.items.filter(i => i.dirty);
+  if (!ch.length) return;
+  $('save').disabled = true; $('state').textContent = 'بنحفظ…';
+  const edits = ch.map(i => ({ p: i.p, k: i.k, t: i.t, v: i.k === 'text' ? i.node.nodeValue : (i.newVal || impVal(i)) }));
+  const r = await api('/api/save', authBody({ edits }));
+  if (r.status === 200 && r.body.ok) {
+    ch.forEach(i => { i.dirty = false; IMP.snap.set(i, i.k === 'text' ? i.node.nodeValue : impVal(i)); });
+    $('impList').querySelectorAll('.chg').forEach(w => w.classList.remove('chg'));
+    toast('اتحفظ. التعديل هيظهر على الصفحة خلال دقيقة تقريبًا.');
+  } else if (r.status === 413) { toast('الصورة كبيرة. جرّب صورة أصغر.', true); }
+  else { toast('معرفناش نحفظ. جرّب تاني.', true); }
+  impStateText();
+}
 </script>
 </body>
 </html>
