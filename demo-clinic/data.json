@@ -5,48 +5,16 @@
   "slug": "demo-clinic",
   "name": "نموذج - عيادة الأسنان",
   "themeLabel": "مستورد",
-  "saved": "2026-12-04T23:46:46.691Z",
+  "saved": "2026-12-04T23:17:36.893Z",
   "data": {
     "name": "نموذج - عيادة الأسنان"
   },
   "edits": [
     {
-      "p": "body>div:nth-child(1)>header:nth-child(1)>nav:nth-child(1)>div:nth-child(2)>a:nth-child(1)",
-      "k": "dup",
-      "t": 0,
-      "v": "1"
-    },
-    {
       "p": "#home>div:nth-child(1)>div:nth-child(1)>h1:nth-child(2)",
       "k": "text",
       "t": 0,
       "v": "ابتسامتك تستحق عناية مختلفة"
-    },
-    {
-      "p": "body>div:nth-child(1)>header:nth-child(1)>nav:nth-child(1)>a:nth-child(1)>span:nth-child(2)",
-      "k": "text",
-      "t": 0,
-      "v": "TEST V2"
-    },
-    {
-      "p": "body>div:nth-child(1)>header:nth-child(1)>nav:nth-child(1)>a:nth-child(1)>span:nth-child(2)",
-      "k": "css",
-      "t": 0,
-      "a": "fontSize",
-      "v": "18px"
-    },
-    {
-      "p": "body>div:nth-child(1)>header:nth-child(1)>nav:nth-child(1)>a:nth-child(1)",
-      "k": "attr",
-      "t": 0,
-      "a": "href",
-      "v": "https://example.com/x"
-    },
-    {
-      "p": "",
-      "k": "font",
-      "t": 0,
-      "v": "Tajawal"
     }
   ]
 }
