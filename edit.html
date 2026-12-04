@@ -74,6 +74,14 @@ input:focus,textarea:focus{outline:2px solid var(--a-soft);border-color:var(--a)
   .formcol{min-width:0}
 }
 [hidden]{display:none!important}
+.gl{list-style:none;margin:16px auto 0;padding:0;display:grid;gap:8px;text-align:start;max-width:30ch;font-size:.84rem;color:var(--ink2)}
+.gl li{display:flex;gap:8px;align-items:center}.gl li:before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--a-soft);color:var(--a);font-size:.7rem;font-weight:800;flex:0 0 auto}
+#gate>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:0 8px 30px rgba(15,40,35,.06);max-width:380px}
+#imp .tabs{position:sticky;top:104px;z-index:4;background:var(--bg);padding:4px 0;overflow-x:auto;flex-wrap:nowrap}#imp .tabs button{white-space:nowrap;flex:0 0 auto}
+#imp .tabs b{display:inline-block;min-width:18px;margin-inline-start:5px;padding:0 5px;border-radius:999px;background:rgba(0,0,0,.08);font-size:.68rem}#imp .tabs button.on b{background:rgba(255,255,255,.25)}
+#imp .empty{text-align:center;color:var(--mute);font-size:.85rem;padding:26px 10px;border:1px dashed var(--line);border-radius:12px;background:#fff}
+#discard{font-family:inherit;font-weight:700;font-size:.82rem;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;margin-inline-start:8px}#discard:disabled{opacity:.4;cursor:default}
+@media(max-width:959px){#imp .pv iframe{height:34vh}#imp .pv{top:56px;z-index:6}}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -112,6 +120,7 @@ input:focus,textarea:focus{outline:2px solid var(--a-soft);border-color:var(--a)
   <div>
     <h1>سجّل الدخول عشان تعدّل صفحتك</h1>
     <p>بنستخدم إيميلك بس عشان نتأكد إنك صاحب الصفحة. مفيش باسورد ولا لينك سري.</p>
+    <ul class="gl"><li>غيّر النصوص والصور والروابط</li><li>التعديل بيظهر على صفحتك في دقيقة</li><li>تقدر ترجع لأي تعديل قبل ما تحفظ</li></ul>
     <div id="gbtn" style="display:flex;justify-content:center;margin-top:18px"></div>
     <div id="gateMsg" style="font-size:.82rem;color:var(--mute);margin-top:14px;max-width:38ch"></div>
     <a class="wa" id="waGate" href="#" target="_blank" rel="noopener">محتاج مساعدة؟ كلمني</a>
@@ -195,7 +204,7 @@ input:focus,textarea:focus{outline:2px solid var(--a-soft);border-color:var(--a)
 <main id="imp"><section class="pv"><iframe id="impFrame" title="معاينة"></iframe></section><section class="lst"><div class="tools"><input id="impQ" type="search" placeholder="دوّر على نص"></div><div id="impTabs" class="tabs"><button class="on" data-t="text">النصوص</button><button data-t="img">الصور</button><button data-t="link">الروابط</button><button data-t="block">العناصر المتكررة</button><button data-t="font">الخط</button></div><div class="lim">بتعدّل النصوص والصور والروابط والألوان، وتنسخ أو تحذف العناصر المتكررة (كروت، قوائم). ترتيب الأقسام وتصميمها نفسه مش متاح من هنا.</div><div id="impList"></div></section></main>
 <div class="savebar" id="savebar" hidden>
   <div class="st" id="state">لسه مفيش تعديل</div>
-  <button class="save" id="save" type="button">حفظ التعديل</button>
+  <div style="display:flex;align-items:center"><button id="discard" type="button" hidden>تراجع عن الكل</button><button class="save" id="save" type="button">حفظ التعديل</button></div>
 </div>
 
 <div class="toast" id="toast"><span></span></div>
@@ -547,7 +556,7 @@ function impCollect(d) {
     const same = Array.prototype.filter.call(par.children, c => c.tagName + '|' + c.className === sig);
     if (same.length < 2 || (!el.className && el.tagName !== 'LI')) return;
     same.forEach(c => seen.add(c));
-    same.forEach(c => { if (/\S/.test(c.textContent) || c.querySelector('img')) items.push({ k: 'block', el: c, p: impPath(c, d), t: 0, clone: c.hasAttribute('data-zk-clone') }); });
+    same.forEach(c => { if (c.closest('nav,header,footer,[role=navigation]')) return; const tl = (c.textContent || '').trim().length; if (tl >= 12 || c.querySelector('img')) items.push({ k: 'block', el: c, p: impPath(c, d), t: 0, clone: c.hasAttribute('data-zk-clone') }); });
   });
   return items;
 }
@@ -556,6 +565,7 @@ function impStateText() {
   const c = IMP.items.filter(i => i.dirty || i.edits && i.edits.size).length + IMP.newDups.length + (IMP.fontDirty ? 1 : 0);
   $('state').innerHTML = c ? `<b>${c}</b> تعديل لسه ما اتحفظش` : 'لسه مفيش تعديل';
   $('save').disabled = !c;
+  const dc = $('discard'); if (dc) { dc.hidden = !c; }
 }
 function impTouch(it, w) { it.dirty = true; if (w) w.classList.add('chg'); impStateText(); }
 function impShrink(file) {
@@ -643,7 +653,13 @@ function impRender() {
     }
     box.appendChild(w);
   });
-  if (!box.children.length) box.appendChild(impMk('div', 'hint', 'مفيش حاجة هنا.'));
+  if (!box.children.length) box.appendChild(impMk('div', 'empty', ({text:'مفيش نصوص مطابقة للبحث.',img:'مفيش صور في الصفحة دي.',link:'مفيش روابط في الصفحة دي.',block:'الصفحة دي مفيهاش عناصر متكررة (كروت أو قوايم) تقدر تنسخها أو تحذفها.'})[tab] || 'مفيش حاجة هنا.'));
+  impCounts();
+}
+function impCounts() {
+  const n = { text: 0, img: 0, link: 0, block: 0 };
+  IMP.items.forEach(i => { if (i.k === 'text') n.text++; else if (i.k === 'img' || i.k === 'bg') n.img++; else if (i.k === 'link') n.link++; else if (i.k === 'block') n.block++; });
+  document.querySelectorAll('#impTabs button').forEach(b => { const t = b.dataset.t; if (!n.hasOwnProperty(t)) return; let c = b.querySelector('b'); if (!c) { c = document.createElement('b'); b.appendChild(c); } c.textContent = n[t]; });
 }
 function impApplyFontPreview() {
   const d = IMP.doc; if (!d) return;
@@ -670,6 +686,7 @@ function impDup(it) {
   toast('اتنسخ العنصر في آخر القسم. عدّل نصه وصورته من التبويبات.');
 }
 async function startImported(rec) {
+  IMP.newDups = []; IMP.fontDirty = false; IMP.snap = new Map(); IMP.items = [];
   $('boot').hidden = true; $('gate').hidden = true; $('pick').hidden = true; $('app').hidden = true;
   $('topName').textContent = rec.name || 'تعديل الصفحة';
   $('imp').classList.add('on'); $('savebar').hidden = false;
@@ -688,6 +705,8 @@ async function startImported(rec) {
   $('impQ').oninput = impRender;
   document.querySelectorAll('#impTabs button').forEach(b => { b.onclick = () => { IMP.tab = b.dataset.t; document.querySelectorAll('#impTabs button').forEach(x => x.classList.toggle('on', x === b)); impRender(); }; });
   $('save').onclick = impSave;
+  $('discard').onclick = () => { if (confirm('تلغي كل التعديلات اللي لسه ما اتحفظتش؟')) startImported(rec); };
+  impCounts();
   impStateText();
 }
 async function impSave() {
