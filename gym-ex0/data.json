@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "saved": "2026-12-05T22:36:01.028Z",
+  "slug": "gym-ex0",
+  "name": "جيم اهمد",
+  "theme": "refgym",
+  "themeLabel": "جيم داكن (IRON HOUSE)",
+  "data": {
+    "name": "جيم اهمد",
+    "type": "gym",
+    "city": "",
+    "phone": "1014521191",
+    "phoneText": "10 14521191",
+    "address": "",
+    "hours": "",
+    "slug": "gym-ex0",
+    "theme": "refgym",
+    "color": "",
+    "font": "cairo",
+    "radius": "sharp",
+    "h1": "",
+    "sub": "",
+    "cta": "",
+    "badge": "",
+    "photo": "",
+    "services": null,
+    "sections": {
+      "services": true,
+      "why": true,
+      "steps": true,
+      "reviews": true,
+      "band": true,
+      "faq": true
+    },
+    "real": true,
+    "demo": false
+  }
+}
