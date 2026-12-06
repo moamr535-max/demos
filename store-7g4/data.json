@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "saved": "2026-12-06T00:22:11.188Z",
+  "saved": "2026-12-06T00:23:16.779Z",
   "slug": "store-7g4",
   "name": "متجر كامل",
   "theme": "calm",
@@ -32,7 +32,7 @@
       "band": true,
       "faq": true
     },
-    "real": false,
-    "demo": true
+    "real": true,
+    "demo": false
   }
 }
