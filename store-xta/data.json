@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "saved": "2026-12-06T17:35:07.257Z",
+  "slug": "store-xta",
+  "name": "متجر كامل",
+  "theme": "bold",
+  "themeLabel": "بولد (أصفر)",
+  "data": {
+    "name": "متجر كامل",
+    "type": "clinic",
+    "city": "",
+    "phone": "1014525191",
+    "phoneText": "1014525191",
+    "address": "",
+    "hours": "",
+    "slug": "store-xta",
+    "theme": "bold",
+    "color": "",
+    "font": "cairo",
+    "radius": "sharp",
+    "h1": "",
+    "sub": "",
+    "cta": "",
+    "badge": "",
+    "photo": "photo.jpg",
+    "services": null,
+    "sections": {
+      "services": true,
+      "why": true,
+      "steps": true,
+      "reviews": true,
+      "band": true,
+      "faq": true
+    },
+    "real": true,
+    "demo": false
+  }
+}

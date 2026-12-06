@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر كامل | مدينتك</title>
+<meta name="description" content="فريق طبي متخصص، مواعيد منظمة، ومتابعة بعد الزيارة. احجز ميعادك في دقيقة على الواتساب.">
+<meta name="theme-color" content="#FFD400">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#FFD400;--a2:#E0B800;--gold:#FF7A59;--bg:#FFFBEA;--card:#FFFFFF;--soft:#FFF2B8;--line:#111111;--ink:#111111;--ink2:#3A3A3A;--mute:#666666;--foot:#111111;--footText:#CFCFCF;--r:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.25;font-weight:800}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:calc(var(--r) * .6);font-weight:700;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-p{background:var(--a);color:#fff}
+.btn-o{background:var(--card);border-color:var(--line);color:var(--a)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) * .7);padding:15px 18px;margin-bottom:9px}
+.faq summary{font-weight:700;font-size:.93rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-weight:700;font-size:1.2rem;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq details p{font-size:.87rem;color:var(--mute);line-height:1.9;padding-top:8px}
+.sticky{display:none}
+@media(max-width:600px){
+  .sticky{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:60;background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--line);padding:10px 14px;gap:10px;backdrop-filter:blur(8px)}
+  .sticky .btn{flex:1}
+  body{padding-bottom:72px}
+}
+.ph{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--a),var(--a2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;min-height:220px}
+.ph:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.22),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px)}
+.ph span{position:relative;z-index:1;width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:1.8rem;font-weight:800}
+.ph b,.ph small{position:relative;z-index:1}
+.ph .tag{position:absolute;z-index:1;bottom:12px;inset-inline-start:14px;font-style:normal;font-size:.62rem;background:rgba(0,0,0,.3);padding:3px 10px;border-radius:999px}
+.shot{height:100%}.shot img{width:100%;height:100%;object-fit:cover}
+:root{--bd:#111;--sh:#111}
+body{background:var(--bg)}
+.ph{color:#111111}.ph span{border-color:currentColor}
+.btn{border-radius:0;border:3px solid var(--bd);font-weight:800;box-shadow:5px 5px 0 var(--sh);transition:.12s;padding:13px 26px}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--sh)}
+.btn-p{background:var(--a);color:#111111}
+.btn-o{background:var(--card);color:var(--ink)}
+header{background:var(--bg);border-bottom:3px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:12px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;text-transform:uppercase}
+.logo i{width:40px;height:40px;background:var(--a);color:#111111;border:3px solid var(--bd);display:grid;place-items:center;font-style:normal;font-weight:900}
+.logo small{display:block;font-size:.62rem;font-weight:700;color:var(--mute);text-transform:none}
+.nav .sp{flex:1}
+.hero{padding:54px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.kick{display:inline-block;background:var(--ink);color:var(--bg);padding:6px 14px;font-size:.78rem;font-weight:800;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:1.1;font-weight:900;letter-spacing:-.02em}
+h1 mark{background:var(--a);color:#111111;padding:0 10px}
+.sub{font-size:1.05rem;color:var(--ink2);margin:18px 0 28px;max-width:520px;font-weight:600}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.pbox{border:3px solid var(--bd);box-shadow:12px 12px 0 var(--a);aspect-ratio:4/4.3;background:var(--card);position:relative}
+.pbox .tagx{position:absolute;top:-16px;inset-inline-end:-10px;background:var(--gold);color:#111;border:3px solid var(--bd);padding:4px 14px;font-weight:900;font-size:.8rem;transform:rotate(3deg);z-index:2}
+.ticker{background:var(--a);color:#111111;border-block:3px solid var(--bd);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:0;animation:tk 28s linear infinite;padding:12px 0}
+.ticker span{font-weight:900;font-size:1.05rem;padding-inline:26px;text-transform:uppercase}
+.ticker span:after{content:"✦";margin-inline-start:52px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+section{padding:70px 0}
+.head{margin-bottom:38px}
+.eb{display:inline-block;background:var(--ink);color:var(--bg);padding:4px 12px;font-size:.74rem;font-weight:800;margin-bottom:12px}
+h2{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:900;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:3px solid var(--bd);box-shadow:8px 8px 0 var(--sh);padding:26px;transition:.15s}
+.card:nth-child(3n+2){background:var(--gold);color:#111}.card:nth-child(3n+2) p{color:#222}
+.card:hover{transform:translate(4px,4px);box-shadow:3px 3px 0 var(--sh)}
+.card .ic{width:48px;height:48px;background:var(--a);color:#111111;border:3px solid var(--bd);display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:1.15rem;margin-bottom:6px;font-weight:900}.card p{font-size:.88rem;color:var(--ink2);font-weight:600}
+.sprice{border-radius:0!important;border:3px solid var(--bd)!important;color:inherit!important;background:var(--card);color:var(--ink)!important}
+.sec2{background:var(--soft);border-block:3px solid var(--bd)}
+.whys{display:grid;gap:0;border:3px solid var(--bd);background:var(--card)}
+.why{display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:center;padding:20px 22px;border-bottom:3px solid var(--bd)}
+.why:last-child{border-bottom:0}
+.why .tick{width:46px;height:46px;background:var(--a);color:#111111;border:3px solid var(--bd);display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+.why b{font-size:1.05rem;font-weight:900;display:block}.why p{font-size:.86rem;color:var(--ink2);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:3px solid var(--bd);background:var(--card)}
+.step{padding:24px 20px;border-inline-start:3px solid var(--bd)}.step:first-child{border:0}
+.step .n{font-size:2.6rem;font-weight:900;color:var(--a);line-height:1;-webkit-text-stroke:2px var(--bd);margin-bottom:10px}
+.step h3{font-size:1rem;margin-bottom:4px;font-weight:900}.step p{font-size:.84rem;color:var(--ink2);font-weight:600}
+.revs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.rev{background:var(--card);border:3px solid var(--bd);box-shadow:8px 8px 0 var(--a);padding:26px}
+.rev .q{color:var(--a);letter-spacing:3px;margin-bottom:8px;-webkit-text-stroke:1px var(--bd)}
+.rev blockquote{font-size:.97rem;font-weight:700;margin-bottom:16px}
+.rev figcaption{display:flex;gap:12px;align-items:center}.rev .av{width:40px;height:40px;background:var(--gold);color:#111;border:3px solid var(--bd);display:grid;place-items:center;font-weight:900}
+.rev b{display:block;font-size:.88rem}.rev small{font-size:.74rem;color:var(--mute)}
+.band{background:var(--a);color:#111111;border:3px solid var(--bd);box-shadow:12px 12px 0 var(--sh);padding:56px 36px}
+.band h2{margin-bottom:10px}.band p{max-width:540px;margin-bottom:24px;font-weight:700}
+.band .btn{background:var(--card);color:var(--ink)}
+.faq{max-width:800px}.faq details{border:3px solid var(--bd);border-radius:0;box-shadow:5px 5px 0 var(--sh);background:var(--card);margin-bottom:16px}
+.faq summary{font-weight:900}
+footer{background:var(--foot);color:var(--footText);border-top:3px solid var(--bd);padding:46px 0 22px;margin-top:40px}
+.fw{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer b{display:block;color:var(--gold);margin-bottom:6px;text-transform:uppercase}footer p,footer a{font-size:.85rem;line-height:2}
+.copy{width:100%;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:.74rem}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-inline-start:0}.step:nth-child(n+3){border-top:3px solid var(--bd)}.revs{grid-template-columns:1fr}}
+@media(max-width:600px){.cards,.steps{grid-template-columns:1fr}.step{border-inline-start:0;border-top:3px solid var(--bd)}.step:first-child{border-top:0}h1{font-size:2rem}section{padding:46px 0}.pbox{box-shadow:7px 7px 0 var(--a);aspect-ratio:4/3.3}.band{padding:36px 22px;box-shadow:7px 7px 0 var(--sh)}.why{grid-template-columns:54px 1fr}.btn{box-shadow:4px 4px 0 var(--sh)}}
+</style></head><body>
+<header><div class="wrap"><div class="nav"><a href="#top" class="logo"><i>م</i><span>متجر كامل<small>مدينتك</small></span></a><span class="sp"></span><a class="btn btn-p" style="padding:8px 16px;font-size:.8rem;box-shadow:3px 3px 0 var(--sh)" href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%83%D8%A7%D9%85%D9%84">احجز ميعادك</a></div></div></header>
+<div class="hero" id="top"><div class="wrap">
+  <div><span class="kick">عيادة في مدينتك</span><h1>متجر كامل — رعاية طبية تبدأ بالاستماع</h1><p class="sub">فريق طبي متخصص، مواعيد منظمة، ومتابعة بعد الزيارة. احجز ميعادك في دقيقة على الواتساب.</p>
+  <div class="cta"><a class="btn btn-p" href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%83%D8%A7%D9%85%D9%84">احجز ميعادك</a><a class="btn btn-o" href="#services">شوف التخصصات</a></div></div>
+  <div class="pbox"><span class="tagx">مدينتك</span><div class="shot"><img src="photo.jpg" alt="متجر كامل"></div></div>
+</div></div>
+<div class="ticker"><div><span>فحص وتشخيص</span><span>علاج ومتابعة</span><span>استشارة سريعة</span><span>فحص وتشخيص</span><span>علاج ومتابعة</span><span>استشارة سريعة</span><span>فحص وتشخيص</span><span>علاج ومتابعة</span><span>استشارة سريعة</span><span>فحص وتشخيص</span><span>علاج ومتابعة</span><span>استشارة سريعة</span></div></div>
+<section id="services"><div class="wrap"><div class="head"><div class="eb">الخدمات</div><h2>التخصصات والخدمات</h2></div><div class="cards"><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><h3>فحص وتشخيص</h3><p>فحص شامل وتشخيص دقيق، مع خطة علاج واضحة مكتوبة لك.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="0">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D8%AD%D8%B5%20%D9%88%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5">اطلب</a></div></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-2.4 5 5 0 0 0-8.8 2.4c0 4.3 5.6 8.4 8.8 10.4 3.2-2 8.8-6.1 8.8-10.4Z"/></svg></div><h3>علاج ومتابعة</h3><p>جلسات علاج ومتابعة دورية، وتقرير بكل زيارة يوصلك على الواتساب.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="1">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B9%D9%84%D8%A7%D8%AC%20%D9%88%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9">اطلب</a></div></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>استشارة سريعة</h3><p>استشارة قصيرة للحالات البسيطة، بدون انتظار وبدون حجز مسبق.</p><div class="svc-act"><button type="button" class="btn btn-o btn-sm" data-svc="2">عرض الخدمة</button><a class="btn btn-p btn-sm" href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9">اطلب</a></div></article></div></div></section>
+<section class="sec2"><div class="wrap"><div class="head"><div class="eb">ليه إحنا</div><h2>ليه المرضى بيثقوا فينا</h2></div><div class="whys"><div class="why"><span class="tick">✓</span><div><b>وقت محترم للميعاد</b><p>المواعيد بتلتزم — متوسط الانتظار أقل من ١٠ دقايق.</p></div></div><div class="why"><span class="tick">✓</span><div><b>شرح واضح قبل العلاج</b><p>بنشرح التشخيص والخطة والتكلفة قبل ما تبدأ أي خطوة.</p></div></div><div class="why"><span class="tick">✓</span><div><b>متابعة بعد الزيارة</b><p>بنتابع معاك بعد الزيارة، وبنرد على استفساراتك على الواتساب.</p></div></div></div></div></section>
+<section><div class="wrap"><div class="head"><div class="eb">الخطوات</div><h2>زيارتك خطوة بخطوة</h2></div><div class="steps"><div class="step"><div class="n">01</div><h3>احجز على الواتساب</h3><p>ابعت اسمك والخدمة اللي محتاجها، وبنأكدلك الميعاد.</p></div><div class="step"><div class="n">02</div><h3>تأكيد قبل الزيارة</h3><p>بنفكرك قبل الميعاد بيوم، وبنقولك تجهيزات الزيارة.</p></div><div class="step"><div class="n">03</div><h3>الزيارة والخطة</h3><p>الكشف والشرح والتكلفة قبل أي إجراء.</p></div><div class="step"><div class="n">04</div><h3>متابعة بعد الزيارة</h3><p>تقرير ومتابعة على الواتساب.</p></div></div></div></section>
+
+<section><div class="wrap"><div class="band"><h2>احجز ميعادك دلوقتي</h2><p>ابعتلنا اسمك والخدمة اللي محتاجها على الواتساب، وهنرد عليك بمواعيد متاحة في نفس اليوم.</p><a class="btn" href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%83%D8%A7%D9%85%D9%84">كلمنا على واتساب</a></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="head"><div class="eb">أسئلة متكررة</div><h2>أسئلة بتتكرر</h2></div><div class="faq"><details><summary>محتاج أحجز قبلها؟</summary><p>الحجز على الواتساب أفضل عشان تضمن ميعادك، بس بنستقبل حالات بدون حجز لو فيه مكان.</p></details><details><summary>بتقبلوا تأمين؟</summary><p>بنقبل عدد من شركات التأمين — كلمنا على الواتساب وهنقولك لو شركتك ضمنهم.</p></details><details><summary>العيادة فين؟</summary><p>العيادة في مدينتك — العنوان بالتفصيل بيتبعتلك مع تأكيد الميعاد.</p></details></div></div></section>
+<footer><div class="wrap fw"><div><b>متجر كامل</b><p>مدينتك<br>واتساب: 1014525191</p></div><div><b>تواصل</b><p><a href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85">واتساب</a></p></div><div class="copy">© 2026 متجر كامل </div></div></footer>
+<div class="sticky"><a class="btn btn-p" href="https://wa.me/1014525191?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%83%D8%A7%D9%85%D9%84">احجز ميعادك</a></div>
+<div id="svcDlg" class="svc-dlg" aria-hidden="true"><div class="svc-box" role="dialog" aria-modal="true"><button type="button" class="svc-x" aria-label="إغلاق">×</button><div class="svc-eb">تفاصيل الخدمة</div><h3 id="svcT"></h3><p id="svcX"></p><a id="svcWa" class="btn btn-p" href="#">اطلب على واتساب</a></div></div>
+<script>
+window.__SVC=[{"t":"فحص وتشخيص","x":"فحص شامل وتشخيص دقيق، مع خطة علاج واضحة مكتوبة لك."},{"t":"علاج ومتابعة","x":"جلسات علاج ومتابعة دورية، وتقرير بكل زيارة يوصلك على الواتساب."},{"t":"استشارة سريعة","x":"استشارة قصيرة للحالات البسيطة، بدون انتظار وبدون حجز مسبق."}];
+window.__WA="1014525191";
+(function(){
+  var d=document.getElementById('svcDlg'), t=document.getElementById('svcT'), x=document.getElementById('svcX'), w=document.getElementById('svcWa');
+  function close(){ d.classList.remove('on'); d.setAttribute('aria-hidden','true'); }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-svc]');
+    if(b){ var s=window.__SVC[+b.dataset.svc]||{}; t.textContent=s.t||''; x.textContent=s.x||'';
+      w.href='https://wa.me/'+window.__WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب '+(s.t||''));
+      d.classList.add('on'); d.setAttribute('aria-hidden','false'); return; }
+    if(e.target.closest('.svc-x') || e.target===d){ close(); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<style>#gallery{display:none}.svc-dlg{position:fixed;inset:0;z-index:200;background:rgba(8,14,18,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.svc-dlg.on{display:flex}
+.svc-box{background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;max-width:460px;width:100%;padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.svc-box .svc-eb{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--a,#0F6B5C);margin-bottom:8px}
+.svc-box h3{font-size:1.2rem;margin-bottom:8px}
+.svc-box p{font-size:.92rem;color:var(--ink2,#555);line-height:1.9;margin-bottom:18px}
+.svc-box .btn{width:100%}
+.svc-x{position:absolute;top:12px;inset-inline-start:14px;border:0;background:transparent;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--mute,#888)}
+.svc-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-sm{padding:9px 14px;font-size:.82rem;border-radius:calc(var(--r,14px) * .5)}</style>
+</body></html>
