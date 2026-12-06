@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "saved": "2026-12-06T00:22:11.188Z",
+  "slug": "store-7g4",
+  "name": "متجر كامل",
+  "theme": "calm",
+  "themeLabel": "هادئ (أخضر مريمي)",
+  "data": {
+    "name": "متجر كامل",
+    "type": "clinic",
+    "city": "",
+    "phone": "1014525191",
+    "phoneText": "1014525191",
+    "address": "",
+    "hours": "",
+    "slug": "store-7g4",
+    "theme": "calm",
+    "color": "",
+    "font": "plex",
+    "radius": "soft",
+    "h1": "",
+    "sub": "",
+    "cta": "",
+    "badge": "",
+    "photo": "",
+    "services": null,
+    "sections": {
+      "services": true,
+      "why": true,
+      "steps": true,
+      "reviews": true,
+      "band": true,
+      "faq": true
+    },
+    "real": false,
+    "demo": true
+  }
+}
